@@ -1,0 +1,42 @@
+# Poor Fantasy palette v2 (2026-11-29). Paste into Canva Brand Kit > Colours, one palette per group.
+# Base sampled from millbrook.png (palette only); accents from the approved pictures.
+
+SKY & LIGHT
+#F6CB9A
+#D3BCC4
+#DAB196
+#D2A56A
+
+EARTH & WOOD
+#A88D61
+#916F56
+#CE724D
+#645136
+#5A342D
+
+STONE & ROOF
+#7E3A30
+#685E52
+#A89C99
+#475568
+
+NATURE
+#857D42
+#5D6538
+#3B4435
+
+BACKDROP & SHADOW
+#82948D
+#3A3A44
+#191312
+
+ACCENTS (one per image only)
+#CA8D20
+#F8CA62
+#E5A756
+#83241F
+#415C3A
+#304570
+#7E8141
+#F8CC4F
+#D3959F

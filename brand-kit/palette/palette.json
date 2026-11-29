@@ -1,0 +1,174 @@
+{
+  "name": "Poor Fantasy",
+  "version": "v2 2026-11-29",
+  "source": "Base colours sampled from assets/pictures-scenes/millbrook.png (palette only, not its rendering style), merged with the approved 200x200 Canva pictures. Accents sampled from the approved pictures. Approximate; the 64-colour sprite palette is still open.",
+  "groups": [
+    {
+      "group": "Sky & light",
+      "colours": [
+        {
+          "name": "Sunset sky",
+          "hex": "#F6CB9A",
+          "use": "Environment light, skies, warm highlights"
+        },
+        {
+          "name": "Dusk haze",
+          "hex": "#D3BCC4",
+          "use": "Upper sky, distant hills"
+        },
+        {
+          "name": "Plaster / parchment",
+          "hex": "#DAB196",
+          "use": "Walls, paper, lit skin"
+        },
+        {
+          "name": "Wheat path",
+          "hex": "#D2A56A",
+          "use": "Roads, fields, sunlit wood"
+        }
+      ]
+    },
+    {
+      "group": "Earth & wood",
+      "colours": [
+        {
+          "name": "Field stone",
+          "hex": "#A88D61",
+          "use": "Light stone, dry ground"
+        },
+        {
+          "name": "Leather",
+          "hex": "#916F56",
+          "use": "Aprons, timber, belts"
+        },
+        {
+          "name": "Terracotta",
+          "hex": "#CE724D",
+          "use": "Clay, copper, warm skin"
+        },
+        {
+          "name": "Olive umber",
+          "hex": "#645136",
+          "use": "Earth mid-shadow"
+        },
+        {
+          "name": "Timber brown",
+          "hex": "#5A342D",
+          "use": "Beams, dark wood, beards"
+        }
+      ]
+    },
+    {
+      "group": "Stone & roof",
+      "colours": [
+        {
+          "name": "Roof red",
+          "hex": "#7E3A30",
+          "use": "Clay roof tiles, banners"
+        },
+        {
+          "name": "Wall stone",
+          "hex": "#685E52",
+          "use": "Stone walls, cobbles"
+        },
+        {
+          "name": "Pale stone",
+          "hex": "#A89C99",
+          "use": "Lit stone, plaster in shade"
+        },
+        {
+          "name": "Slate roof",
+          "hex": "#475568",
+          "use": "Slate roofs, water in shade"
+        }
+      ]
+    },
+    {
+      "group": "Nature",
+      "colours": [
+        {
+          "name": "Field gold",
+          "hex": "#857D42",
+          "use": "Crops, dry grass"
+        },
+        {
+          "name": "Foliage",
+          "hex": "#5D6538",
+          "use": "Trees, hedges"
+        },
+        {
+          "name": "Foliage shadow",
+          "hex": "#3B4435",
+          "use": "Forest, deep leaves"
+        }
+      ]
+    },
+    {
+      "group": "Backdrop & shadow",
+      "colours": [
+        {
+          "name": "Grey-teal backdrop",
+          "hex": "#82948D",
+          "use": "Portrait background (keep)"
+        },
+        {
+          "name": "Slate violet",
+          "hex": "#3A3A44",
+          "use": "Cool shadow (shadows shift cool)"
+        },
+        {
+          "name": "Outline brown-black",
+          "hex": "#191312",
+          "use": "Darkest value / outlines; never pure black"
+        }
+      ]
+    }
+  ],
+  "accents": [
+    {
+      "name": "Brass (Odo's spigot)",
+      "hex": "#CA8D20",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    },
+    {
+      "name": "Lamp flame (Ilse)",
+      "hex": "#F8CA62",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    },
+    {
+      "name": "Dawn light (shrine)",
+      "hex": "#E5A756",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    },
+    {
+      "name": "Crimson wax (Reeve)",
+      "hex": "#83241F",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    },
+    {
+      "name": "Emerald kerchief (innkeeper)",
+      "hex": "#415C3A",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    },
+    {
+      "name": "Cobalt glass (shopkeeper)",
+      "hex": "#304570",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    },
+    {
+      "name": "Troll green (skin)",
+      "hex": "#7E8141",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    },
+    {
+      "name": "Troll eyes (glowing yellow)",
+      "hex": "#F8CC4F",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    },
+    {
+      "name": "Blossom pink (Millbrook)",
+      "hex": "#D3959F",
+      "rule": "Max ONE accent per image; it is the only vivid colour."
+    }
+  ]
+}
