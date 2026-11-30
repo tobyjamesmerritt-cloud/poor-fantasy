@@ -320,6 +320,7 @@ export class WorldScene extends Phaser.Scene {
       name: loc.name,
       kind: KIND_LABEL[loc.kind],
       description: loc.description,
+      picture: content.picture,
       actions: [
         enter ? { label: 'Enter', command: enter } : { label: 'Enter — not designed yet' },
         { label: 'Leave', command: { type: 'leavePlace' } },

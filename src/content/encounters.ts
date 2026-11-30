@@ -124,6 +124,7 @@ export function resolveEncounter(e: EncounterDef, ctx: FightContext = { partySiz
 export interface LocationContent {
   map?: string; // public/assets/maps/<map>.json; fights live in the map's spots layer
   intro?: string;
+  picture?: string; // assets.json `pictures` id for the world-map place panel (absent = placeholder portrait)
   sight?: number; // squares seen on the overhead map (fog of war); default towns 5, dungeons 1
   wander?: LocationWander; // random encounters per step inside (rules/wandering.ts)
   // places inside another location (not on the world map):

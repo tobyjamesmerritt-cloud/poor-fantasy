@@ -426,6 +426,9 @@
     "enc-bats": {
       "url": "assets/scenes/encounter/enc-bats.png"
     },
+    "millbrook": {
+      "url": "assets/scenes/millbrook/millbrook.png"
+    },
     "inn-interior-marta": {
       "url": "assets/scenes/millbrook/inn-interior-marta.png"
     },
