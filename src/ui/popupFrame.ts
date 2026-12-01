@@ -14,6 +14,7 @@
  */
 import type { SpriteCss } from './hud';
 import { ViewStack } from './viewStack';
+import { playSound } from '../audio/sound';
 
 export interface PopupChoice {
   label: string;
@@ -109,8 +110,10 @@ export class PopupFrame {
 
   /** Swap a view in over the base, in this same frame. */
   push(view: PopupView): void {
+    const opening = !this.dlg.open; // a popup over nothing: parchment sound (place panels have their door sound instead)
     this.stack.push(view);
     this.render();
+    if (opening) playSound('ui-open');
   }
 
   /** Back to the base view (or close, if there is none). */

@@ -7,6 +7,7 @@ import { TEST_PORTRAIT } from './testPortrait';
 import { pictureUrl } from './localPictures';
 import type { Command, CommandBus } from '../engine/commands';
 import { PopupFrame } from './popupFrame';
+import { setPlaceAmbience } from '../audio/sound';
 
 export type Side = 'party' | 'enemy';
 
@@ -236,7 +237,8 @@ export class Hud {
    * (restored by Toby, 2026-11-21); Esc / the ✕ button and walking away also dismiss it.
    */
   /** `picture` = a picture id (assets.json `pictures` or local/pictures); absent = the placeholder portrait. */
-  setPlace(place: { name: string; kind: string; description: string; picture?: string; actions: PlaceAction[] } | null): void {
+  setPlace(place: { name: string; kind: string; description: string; picture?: string; ambience?: string; actions: PlaceAction[] } | null): void {
+    setPlaceAmbience(place?.ambience ?? null); // the inn's bed plays while its panel is open
     if (!place) {
       this.frame.setBase(null);
       return;

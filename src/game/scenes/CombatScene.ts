@@ -37,6 +37,8 @@ import {
   type EffectKind,
 } from '../../rules/combat';
 import { areaSquares, castOptions, castSpell, spellOf, targetingOf, validTargets } from '../../rules/spells';
+import { playSound } from '../../audio/sound';
+import { hitCue, spellCue } from '../../audio/cues';
 import { spells } from '../../content/characters';
 import { assets, cellSize, cursorCss, spriteScale, spriteTexture } from '../../content/assets';
 import { buildUnits, encounters, type EncounterDef, type PartyMemberDef, resolveEncounter } from '../../content/encounters';
@@ -535,6 +537,10 @@ export class CombatScene extends Phaser.Scene {
     this.drawAim();
     this.history.push({ state: this.state, rng: this.rng.state });
     if (!castSpell(this.state, this.rng, spells, a.spellId, a.slot, a.picks)) this.history.pop();
+    else {
+      this.seenHits = this.state.hits?.length ?? 0; // the spell's own sound, not a weapon hit for each target
+      playSound(spellCue(a.spellId.replace(/^scroll:/, ''), spellOf(spells, a.spellId)));
+    }
     this.afterAction();
   }
 
@@ -633,6 +639,7 @@ export class CombatScene extends Phaser.Scene {
   private lastHp = new Map<string, number>(); // HP at the previous redraw → floating numbers (DND-66)
 
   private seenMisses = 0;
+  private seenHits = 0; // state.hits already sounded
 
   /** Damage (red) or healing (green) rising from a unit's square and fading out. */
   private floatNumber(u: { x: number; y: number }, delta: number): void {
@@ -679,6 +686,11 @@ export class CombatScene extends Phaser.Scene {
       if (t && !t.fled) this.floatText(t, 'Miss', '#d8dde6', 0.5);
     }
     this.seenMisses = misses.length;
+    const hits = state.hits ?? [];
+    if (hits.length < this.seenHits) this.seenHits = hits.length; // rewound
+    const fresh = hits.slice(this.seenHits);
+    if (fresh.length) playSound(hitCue(fresh[fresh.length - 1].type)); // a flurry of hits in one redraw (enemy turns) plays once
+    this.seenHits = hits.length;
     this.grid.setVisible(this.deps.prefs.get().grid);
     const active = state.outcome === 'ongoing' ? activeUnit(state) : undefined;
     this.antEdges = active?.side === 'party' && !this.busy && !this.aim ? this.movementEdges() : [];

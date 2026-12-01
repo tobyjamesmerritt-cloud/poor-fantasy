@@ -1,10 +1,235 @@
 {
-  "_note": "Audio manifest (docs/audio.md §9, audio-handoff-to-programming.md). cues: cue id -> files under public/assets/audio/ (variations), bus, loop. aliases: a cue id that has no track of its own yet -> the cue that plays for it. When a dedicated track lands, add it under cues and delete the alias; no code changes. Dialog music (quests.json dialog `music`) is PLANNED, not implemented.",
+  "_note": "Audio manifest (docs/audio.md §9, audio-handoff-to-programming.md). cues: cue id (music, ambience beds, one-shots) -> files under public/assets/audio/ (variations), bus, loop. aliases: a cue id that has no track of its own yet -> the cue that plays for it. When a dedicated track lands, add it under cues and delete the alias; no code changes. Dialog music (quests.json dialog `music`) is PLANNED, not implemented.",
   "cues": {
-    "mus-day": { "bus": "music", "loop": true, "files": ["music/mus-day_01.mp3"] },
-    "mus-night": { "bus": "music", "loop": true, "files": ["music/mus-night_01.mp3"] },
-    "mus-combat": { "bus": "music", "loop": true, "files": ["music/mus-combat_01.mp3"] },
-    "stg-levelup": { "bus": "music", "loop": false, "files": ["music/stg-levelup_01.mp3"] }
+    "mus-day": {
+      "bus": "music",
+      "loop": true,
+      "files": [
+        "music/mus-day_01.mp3"
+      ]
+    },
+    "mus-night": {
+      "bus": "music",
+      "loop": true,
+      "files": [
+        "music/mus-night_01.mp3"
+      ]
+    },
+    "mus-combat": {
+      "bus": "music",
+      "loop": true,
+      "files": [
+        "music/mus-combat_01.mp3"
+      ]
+    },
+    "stg-levelup": {
+      "bus": "music",
+      "loop": false,
+      "files": [
+        "music/stg-levelup_01.mp3"
+      ]
+    },
+    "amb-keep": {
+      "bus": "ambience",
+      "loop": true,
+      "files": [
+        "ambience/amb-keep_01.mp3"
+      ]
+    },
+    "amb-inn": {
+      "bus": "ambience",
+      "loop": true,
+      "files": [
+        "ambience/amb-inn_01.mp3",
+        "ambience/amb-inn_02.mp3",
+        "ambience/amb-inn_03.mp3",
+        "ambience/amb-inn_04.mp3"
+      ]
+    },
+    "amb-inn-quiet": {
+      "bus": "ambience",
+      "loop": true,
+      "files": [
+        "ambience/amb-inn-quiet_01.mp3",
+        "ambience/amb-inn-quiet_02.mp3"
+      ]
+    },
+    "amb-crowd-large": {
+      "bus": "ambience",
+      "loop": true,
+      "files": [
+        "ambience/amb-crowd-large_01.mp3"
+      ]
+    },
+    "ui-open": {
+      "bus": "ui",
+      "loop": false,
+      "files": [
+        "ui/ui-open_01.mp3"
+      ],
+      "cooldownMs": 250
+    },
+    "ui-page": {
+      "bus": "ui",
+      "loop": false,
+      "files": [
+        "ui/ui-page_01.mp3"
+      ]
+    },
+    "ui-coins": {
+      "bus": "ui",
+      "loop": false,
+      "files": [
+        "ui/ui-coins_01.mp3"
+      ],
+      "cooldownMs": 150
+    },
+    "sfx-door-wood": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-door-wood_01.mp3",
+        "sfx/sfx-door-wood_02.mp3"
+      ],
+      "cooldownMs": 400
+    },
+    "sfx-door-iron": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-door-iron_01.mp3",
+        "sfx/sfx-door-iron_02.mp3"
+      ],
+      "cooldownMs": 400
+    },
+    "sfx-door-locked": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-door-locked_01.mp3",
+        "sfx/sfx-door-locked_02.mp3"
+      ],
+      "cooldownMs": 400
+    },
+    "sfx-unlock": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-unlock_01.mp3"
+      ]
+    },
+    "sfx-chest-open": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-chest-open_01.mp3"
+      ]
+    },
+    "sfx-hit-slash": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-hit-slash_01.mp3"
+      ]
+    },
+    "sfx-hit-pierce": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-hit-pierce_01.mp3"
+      ]
+    },
+    "spl-fire-cast": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-fire-cast_01.mp3"
+      ]
+    },
+    "spl-fireball": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-fireball_01.mp3"
+      ]
+    },
+    "spl-frost": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-frost_01.mp3"
+      ]
+    },
+    "spl-lightning": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-lightning_01.mp3"
+      ]
+    },
+    "spl-radiant": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-radiant_01.mp3"
+      ]
+    },
+    "spl-necrotic": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-necrotic_01.mp3"
+      ]
+    },
+    "spl-force": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-force_01.mp3"
+      ]
+    },
+    "spl-heal": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-heal_01.mp3"
+      ]
+    },
+    "spl-buff": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-buff_01.mp3"
+      ]
+    },
+    "spl-mark": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-mark_01.mp3"
+      ]
+    },
+    "spl-teleport": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-teleport_01.mp3"
+      ]
+    },
+    "ui-alert": {
+      "bus": "ui",
+      "loop": false,
+      "files": [
+        "ui/ui-alert_01.mp3"
+      ]
+    },
+    "ui-text": {
+      "bus": "ui",
+      "loop": false,
+      "files": [
+        "ui/ui-text_01.mp3"
+      ]
+    }
   },
   "aliases": {
     "mus-title": "mus-day",
@@ -20,6 +245,8 @@
     "mus-dungeon-cave": "mus-combat",
     "mus-dungeon-keep": "mus-combat",
     "mus-dungeon-undercroft": "mus-combat",
-    "mus-combat-tough": "mus-combat"
+    "mus-combat-tough": "mus-combat",
+    "sfx-hit-blunt": "sfx-hit-slash",
+    "spl-poison": "spl-necrotic"
   }
 }

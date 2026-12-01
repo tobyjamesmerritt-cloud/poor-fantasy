@@ -247,6 +247,8 @@ export interface CombatState {
   log: string[];
   /** Ids of units an attack missed (or was parried against), in order — the scene floats a "Miss" for each new one. Display only. */
   misses?: string[];
+  /** Weapon hits in order (target id, first damage type, critical) — the scene plays a hit sound for each new one. Display only. */
+  hits?: { target: string; type: string; critical: boolean }[];
 }
 
 /** Conscious and able to act. */
@@ -1133,6 +1135,7 @@ function attack(state: CombatState, rng: Rng, attacker: Unit, target: Unit, reac
     dmg = Math.floor(dmg / 2);
     dodge = ` — Uncanny Dodge halves it`;
   }
+  (state.hits ??= []).push({ target: target.id, type: parts[0]?.type ?? wtype, critical: r.critical });
   const tags = r.hit && (sneak || slayer) ? ` [${notes.join(', ')}]` : adv;
   const wpn = action ? ` with ${action.name}` : '';
   hurt(state, rng, target, dmg, `${lead}${attacker.name} ${verb} ${target.name}${wpn} for ${dmg}${resisted ? ' (resisted / vulnerable)' : ''}${tags}${smite?.text ?? ''}${dodge}`, undefined, {

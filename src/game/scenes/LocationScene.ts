@@ -27,6 +27,7 @@ import {
   type Face,
   FACING_VECTORS,
   doorLocked,
+  doorTileAt,
   findPath4,
   isSeen,
   markSeen,
@@ -54,7 +55,7 @@ import {
   type ViewProp,
 } from '../../rules/location';
 import { floorPiece, riverPiece, turnedUV } from '../../rules/pathTiles';
-import { darkness, formatClock, MINUTES } from '../../rules/time';
+import { darkness, formatClock, isNight, MINUTES } from '../../rules/time';
 import { formatCoins, passTime } from '../../rules/party';
 import { healCost, templeHeal, templeRaise, type TemplePrices } from '../../rules/services';
 import servicesRaw from '../../content/services.json';
@@ -64,6 +65,7 @@ import { SITE_RISK } from '../../rules/rest';
 import { rosterEntries } from '../partyView';
 import type { Hud } from '../../ui/hud';
 import { commandForKey } from '../input/keyboard';
+import { playSound, playSoundOnce } from '../../audio/sound';
 import { preloadSheets, SoftFog } from '../spriteCss';
 
 export const LOCATION_VIEW = { width: 1024, height: 512 }; // two 512-px panes
@@ -279,6 +281,7 @@ export class LocationScene extends Phaser.Scene {
       case 'moveTo': {
         const lockedDoor = doorLocked(spotAt(this.map, cmd.x, cmd.y), this.deps.game.flags);
         if (lockedDoor) {
+          playSound('sfx-door-locked');
           this.say(`The door of ${spotAt(this.map, cmd.x, cmd.y)!.name} is locked.`);
           break;
         }
@@ -305,6 +308,7 @@ export class LocationScene extends Phaser.Scene {
     if (!next) {
       const ahead = tryStep(this.map, this.pose, d); // open but for a locked door?
       if (ahead && this.lockedAt(ahead.x, ahead.y)) {
+        playSound('sfx-door-locked');
         this.say(`The door of ${spotAt(this.map, ahead.x, ahead.y)!.name} is locked.`);
         this.cameras.main.shake(80, 0.004);
         return;
@@ -361,6 +365,7 @@ export class LocationScene extends Phaser.Scene {
 
   private moveTo(p: Pose): void {
     this.deps.hud.setPlace(null);
+    if (doorTileAt(this.map, p.x, p.y) && !doorTileAt(this.map, this.pose.x, this.pose.y)) playSound('sfx-door-iron');
     this.pose = p;
     this.deps.game.time += MINUTES.locationStep;
     for (const name of passTime(this.deps.game.party, statsOf(this.deps.game.roster), this.deps.game.time)) this.say(`${name} comes round (1 HP).`);
@@ -387,6 +392,8 @@ export class LocationScene extends Phaser.Scene {
       return;
     }
     if (spot.kind === 'building') {
+      if (spot.locked) playSoundOnce(`unlock:${this.deps.locationId}:${spot.id}`, 'sfx-unlock');
+      playSound('sfx-door-wood');
       this.say(`You step into ${spot.name}.`);
       return this.showSpotPanel(spot);
     }
@@ -417,6 +424,7 @@ export class LocationScene extends Phaser.Scene {
   private openChest(spot: Spot): void {
     if (this.looted(spot)) return this.say(`${spot.name}: empty now.`);
     this.deps.game.flags[`looted:${this.deps.locationId}:${spot.id}`] = true;
+    playSound('sfx-chest-open');
     const level = partyLevel(this.deps.game.roster);
     const haul = rollTreasure(chestTable(level), this.deps.rng);
     takeTreasure(this.deps.game, haul);
@@ -440,6 +448,7 @@ export class LocationScene extends Phaser.Scene {
         kind: BUILDING_LABEL[spot.building!] ?? 'Building',
         description: spotDescription(spot, this.deps.game.flags),
         picture: spotPicture(spot, this.deps.game.flags),
+        ambience: spot.building === 'inn' ? (isNight(this.deps.game.time) ? 'amb-inn-quiet' : 'amb-inn') : undefined,
         actions: [
           ...this.buildingActions(spot),
           { label: 'Leave', command: { type: 'leavePlace' } },

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { audioManifest, checkAudioManifest } from '../src/content/audioManifest';
 
@@ -22,6 +22,14 @@ describe('audio library (DND-34 / DND-106)', () => {
 
   it('every cue file exists', () => {
     for (const [id, c] of Object.entries(audioManifest.cues)) for (const f of c.files) expect(existsSync(`public/assets/audio/${f}`), `${id}: ${f}`).toBe(true);
+  });
+
+  it('every processed file under public/assets/audio is used by a cue (no orphans)', () => {
+    const used = new Set(Object.values(audioManifest.cues).flatMap((c) => c.files));
+    const all = ['music', 'ambience', 'sfx', 'ui', 'voice'].flatMap((d) =>
+      existsSync(`public/assets/audio/${d}`) ? readdirSync(`public/assets/audio/${d}`).filter((f) => f.endsWith('.mp3')).map((f) => `${d}/${f}`) : [],
+    );
+    expect(all.filter((f) => !used.has(f))).toEqual([]);
   });
 
   it('a cue the registry lists as processed lists the same files', () => {

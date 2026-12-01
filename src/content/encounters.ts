@@ -124,6 +124,7 @@ export function resolveEncounter(e: EncounterDef, ctx: FightContext = { partySiz
 export interface LocationContent {
   map?: string; // public/assets/maps/<map>.json; fights live in the map's spots layer
   intro?: string;
+  ambience?: string; // audio.json ambience cue that loops here (e.g. amb-keep); absent = none
   music?: string; // audio.json cue (or alias) that plays here; absent = town day/night, interior or the default dungeon track
   picture?: string; // assets.json `pictures` id for the world-map place panel (absent = placeholder portrait)
   sight?: number; // squares seen on the overhead map (fog of war); default towns 5, dungeons 1

@@ -10,7 +10,9 @@ import { SaveStore, SLOTS, type SlotId } from './ui/saveStore';
 import { STEP_OFF_FLAG } from './rules/world';
 import { formatClock, isNight } from './rules/time';
 import { loadTravelMap, type TiledMap } from './content/world';
-import { MusicPlayer } from './audio/director';
+import { AudioDirector } from './audio/director';
+import { playSound, setSoundSink } from './audio/sound';
+import { spellCue } from './audio/cues';
 import { musicCue, type MusicSituation } from './audio/music';
 import { CampScene } from './game/scenes/CampScene';
 import { CombatScene, TILE } from './game/scenes/CombatScene';
@@ -108,12 +110,17 @@ function wantedMusic(): string | null {
     tough: musicScene === 'combat' && encounters[encounter]?.scaling?.difficulty === 'high',
   });
 }
-const musicVolumes = () => {
+/** The location's own ambience bed (locations.json `ambience`); building panels (the inn) set theirs through audio/sound.ts. */
+function wantedAmbience(): string | null {
+  return musicScene === 'location' ? (locationContent[locationId]?.ambience ?? null) : null;
+}
+const audioVolumes = () => {
   const p = prefs.get();
-  return { master: p.masterVolume, music: p.musicVolume, muted: !p.soundOn };
+  return { master: p.masterVolume, music: p.musicVolume, effects: p.effectsVolume, muted: !p.soundOn };
 };
-const music = new MusicPlayer(`${import.meta.env.BASE_URL}assets/audio/`, musicVolumes(), wantedMusic);
-prefs.subscribe(() => music.setVolumes(musicVolumes()));
+const music = new AudioDirector(`${import.meta.env.BASE_URL}assets/audio/`, audioVolumes(), wantedMusic, wantedAmbience);
+setSoundSink(music);
+prefs.subscribe(() => music.setVolumes(audioVolumes()));
 const gameState = newGameState(seed);
 let newGameMode = true; // party screen: building a new party (full editing) vs. managing during play
 let partyReturn: ReturnScene = 'world';
@@ -762,6 +769,7 @@ bus.subscribe((cmd) => {
         spellsDialog.refresh(r.reason);
         break;
       }
+      playSound(spellCue(cmd.spellId.replace(/^scroll:/, ''), characterData.spells[cmd.spellId.replace(/^scroll:/, '')]));
       gameState.time += r.minutes;
       notices.push(...r.log);
       refreshScreen();
@@ -862,10 +870,18 @@ bus.subscribe((cmd) => {
       shopScreen.close();
       break;
     case 'shopBuy':
-      shopScreen.refresh(buy(gameState, cmd.ref, characterData) ?? '');
+      {
+        const err = buy(gameState, cmd.ref, characterData);
+        if (!err) playSound('ui-coins');
+        shopScreen.refresh(err ?? '');
+      }
       break;
     case 'shopSell':
-      shopScreen.refresh(sell(gameState, cmd.ref, characterData) ?? '');
+      {
+        const err = sell(gameState, cmd.ref, characterData);
+        if (!err) playSound('ui-coins');
+        shopScreen.refresh(err ?? '');
+      }
       break;
     case 'equipItem':
     case 'unequipItem': {
@@ -1021,6 +1037,7 @@ bus.subscribe((cmd) => {
         st.hitDice += 1;
       }
       persistLibrary();
+      playSound('stg-levelup');
       partyScreen.refresh(
         undefined,
         `${sheet.name} reaches level ${r.level}! +${r.hpGain} HP${cmd.hp === 'roll' ? ` (rolled ${r.roll})` : ''}.` +

@@ -6,6 +6,8 @@ export interface Cue {
   bus: Bus;
   loop: boolean;
   files: string[]; // relative to public/assets/audio/
+  volume?: number; // 0..1, default 1 (files are already loudness-normalised)
+  cooldownMs?: number; // one-shots: ignore repeats closer than this (default 60)
 }
 export interface AudioManifest {
   cues: Record<string, Cue>;
@@ -21,6 +23,7 @@ export function checkAudioManifest(m: AudioManifest): string[] {
     if (!ID.test(id)) errors.push(`cue "${id}": id must be lower-case kebab-case`);
     if (!BUSES.has(c.bus)) errors.push(`cue "${id}": unknown bus "${c.bus}"`);
     if (!c.files?.length) errors.push(`cue "${id}": needs at least one file`);
+    if (c.volume !== undefined && !(c.volume >= 0 && c.volume <= 1)) errors.push(`cue "${id}": volume must be 0..1`);
   }
   for (const [alias, target] of Object.entries(m.aliases)) {
     if (!ID.test(alias)) errors.push(`alias "${alias}": id must be lower-case kebab-case`);
