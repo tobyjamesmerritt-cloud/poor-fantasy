@@ -1,0 +1,115 @@
+id,bus,category,trigger,variations,loop,priority,status,source,licence,raw_file,files,notes
+mus-day,music,music,see notes,1,yes,P1,processed,ElevenLabs,ElevenLabs paid (commercial),day.mp3,music/mus-day_01.mp3,"bright mellow; serves town/wild day, interior, title (aliases)"
+mus-night,music,music,see notes,1,yes,P1,processed,ElevenLabs,ElevenLabs paid (commercial),night.mp3,music/mus-night_01.mp3,"v2 (no ostinato); serves town/wild night, camp (aliases)"
+mus-title,music,music,title / main menu,1,yes,P2,needed,,,,,
+mus-party,music,music,mode party (creation),1,yes,P3,needed,,,,,can reuse mus-title
+mus-town-day,music,music,location town + !isNight,2,yes,P1,needed,,,,,Millbrook / Fenwick
+mus-town-night,music,music,location town + isNight,1,yes,P2,needed,,,,,sparser arrangement
+mus-interior,music,music,shop / temple / brewery interior,1,yes,P2,needed,,,,,
+mus-inn,music,music,inn building panel,1,yes,P2,needed,,,,,lively jig
+mus-shrine,music,music,shrine-of-the-dawn,1,yes,P3,needed,,,,,reverent single flute
+mus-wild-day,music,music,world map + !isNight,2,yes,P1,needed,,,,,
+mus-wild-night,music,music,world map + isNight,1,yes,P2,needed,,,,,
+mus-dungeon-cave,music,music,hollow-cave + depths,1,yes,P2,needed,,,,,
+mus-dungeon-keep,music,music,old-keep + cellars,1,yes,P2,needed,,,,,undead flavour
+mus-dungeon-undercroft,music,music,shrine-undercroft,1,yes,P3,needed,,,,,
+mus-camp,music,music,mode camp,1,yes,P2,needed,,,,,fireside
+mus-combat,music,music,mode combat + dungeons (aliases),1,yes,P1,processed,ElevenLabs,ElevenLabs paid (commercial),combat.mp3,music/mus-combat_01.mp3,quietly heroic; serves combat + all dungeons (aliases)
+mus-combat-tough,music,music,combat difficulty high / boss,1,yes,P2,needed,,,,,
+stg-encounter,music,stinger,mode encounter (enter),2,no,P1,needed,,,,,≤3 s
+stg-victory,music,stinger,postCombat win,1,no,P1,needed,,,,,
+stg-defeat,music,stinger,party defeated,1,no,P2,needed,,,,,
+stg-levelup,music,stinger,level up confirmed,1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),MAGMisc-big_magical_winner_m-Elevenlabs.mp3,music/stg-levelup_01.mp3,clips +1.3 dBTP; check style
+stg-quest,music,stinger,quest stage complete,1,no,P2,needed,,,,,
+amb-town-day,ambience,ambience,town + day,1,yes,P1,needed,,,,,distant chatter cart birds
+amb-town-night,ambience,ambience,town + night,1,yes,P2,needed,,,,,crickets dog bark far
+amb-wild-day,ambience,ambience,world map + day,1,yes,P1,needed,,,,,wind birds
+amb-wild-night,ambience,ambience,world map + night,1,yes,P2,needed,,,,,owls crickets wind
+amb-cave,ambience,ambience,cave floors,1,yes,P2,needed,,,,,drips low wind
+amb-keep,ambience,ambience,keep / cellars,1,yes,P2,processed,ElevenLabs,ElevenLabs paid (commercial),dungeon-1.mp3,ambience/amb-keep_01.mp3,"first tavern batch take 1: faint distant murmur, reads as voices deep in a dungeon; also usable for cellars"
+amb-interior,ambience,ambience,room interiors,1,yes,P3,needed,,,,,hearth crackle
+amb-inn,ambience,ambience,inn,4,yes,P2,processed,ElevenLabs,ElevenLabs paid (commercial),tavern-1.mp3;tavern-2.mp3;tavern-3.mp3;tavern-4.mp3,ambience/amb-inn_01.mp3;ambience/amb-inn_02.mp3;ambience/amb-inn_03.mp3;ambience/amb-inn_04.mp3,happy cosy tavern walla; 4 takes played back-to-back in shuffled order with 2 s crossfades (no stitched loop)
+amb-inn-quiet,ambience,ambience,inn late at night / quiet interior,2,yes,P3,processed,ElevenLabs,ElevenLabs paid (commercial),tavern-quiet-2.mp3;tavern-quiet-3.mp3,ambience/amb-inn-quiet_01.mp3;ambience/amb-inn-quiet_02.mp3,"sparse subdued walla (first tavern batch, takes 2-3); shuffled like amb-inn"
+amb-crowd-large,ambience,ambience,large hall / market / arena (future),1,yes,P3,processed,ElevenLabs,ElevenLabs paid (commercial),crowd-large.mp3,ambience/amb-crowd-large_01.mp3,"big reverberant crowd (first tavern batch, take 4)"
+amb-river,ambience,ambience,near water tiles,1,yes,P3,needed,,,,,positional later
+amb-camp-fire,ambience,ambience,mode camp,1,yes,P2,needed,,,,,
+ui-click,ui,ui,any button / choice,4,no,P1,needed,,,,,soft wood tap; replace modern placeholder
+ui-hover,ui,ui,pointer over choice (desktop),3,no,P3,needed,,,,,very quiet; optional
+ui-open,ui,ui,popup frame opens,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),"UIMvmt-soft_paper_swipe,_ge-Elevenlabs.mp3",ui/ui-open_01.mp3,parchment unroll
+ui-close,ui,ui,popup frame closes / Back,2,no,P1,needed,,,,,
+ui-page,ui,ui,list page / Continue,3,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),"UIMvmt-Soft,_subtle_UI_text-Elevenlabs.mp3",ui/ui-page_01.mp3,-31 LUFS
+ui-error,ui,ui,disabled action / can't do,1,no,P2,needed,,,,,dull wood knock
+ui-alert,ui,ui,warning (wounded / OA warning),1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),"UIAlert-Ultra-clean,_premium-Elevenlabs.mp3",ui/ui-alert_01.mp3,off-style placeholder
+ui-coins,ui,ui,buy / sell / loot coins,3,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),UIClick-Classic_“money_recei-Elevenlabs.mp3,ui/ui-coins_01.mp3,need 2 more variations
+ui-equip,ui,ui,equip / unequip gear,2,no,P2,needed,,,,,leather + buckle
+ui-potion,ui,ui,drink potion,2,no,P2,needed,,,,,cork pop + gulp
+ui-save,ui,ui,game saved,1,no,P3,needed,,,,,quill scratch
+ui-journal,ui,ui,quest journal updated,1,no,P2,needed,,,,,
+ui-dice,ui,ui,skill check roll in dialog,3,no,P2,needed,,,,,bone dice on wood
+ui-text,ui,ui,dialog text reveal,1,no,P3,processed,ElevenLabs,ElevenLabs paid (commercial),"Soft,_subtle_UI_text_#2-1795958967332.mp3",ui/ui-text_01.mp3,optional; risk of fatigue
+sfx-step-stone,sfx,foley,step on stone floor,4,no,P1,needed,,,,,
+sfx-step-wood,sfx,foley,step on wood / interior,4,no,P2,needed,,,,,
+sfx-step-dirt,sfx,foley,step on grass / dirt / road,4,no,P1,needed,,,,,
+sfx-step-water,sfx,foley,step on bridge / shallows,3,no,P3,needed,,,,,
+sfx-bump,sfx,foley,walk into a wall,2,no,P1,needed,,,,,Gold Box thud
+sfx-turn,sfx,foley,turn in 3D view,2,no,P3,needed,,,,,cloth rustle; optional
+sfx-door-wood,sfx,world,enter building / wooden door,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),wood door open close.mp3;heavy wood door open close.mp3,sfx/sfx-door-wood_01.mp3;sfx/sfx-door-wood_02.mp3,
+sfx-door-iron,sfx,world,dungeon iron door,2,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),bolted iron door open close.mp3;heavy door open close.mp3,sfx/sfx-door-iron_01.mp3;sfx/sfx-door-iron_02.mp3,
+sfx-door-locked,sfx,world,locked door rattle,1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),door locked - not opening.mp3;heavy door locked - not opening.mp3,sfx/sfx-door-locked_01.mp3;sfx/sfx-door-locked_02.mp3,
+sfx-unlock,sfx,world,locked door opens (unlockFlag / key),1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),tumbler lock.mp3,sfx/sfx-unlock_01.mp3,lock tumbler click
+sfx-stairs,sfx,world,takeStairs,2,no,P2,needed,,,,,
+sfx-chest-open,sfx,world,chest looted,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),leather strap treasure chest.mp3,sfx/sfx-chest-open_01.mp3,
+sfx-camp-make,sfx,world,encamp,1,no,P3,needed,,,,,
+sfx-rest-done,sfx,world,long rest complete,1,no,P3,needed,,,,,
+sfx-swing,sfx,combat,melee attack starts,4,no,P1,needed,,,,,whoosh by weight later
+sfx-hit-slash,sfx,combat,hit slashing,4,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),sword strike.mp3,sfx/sfx-hit-slash_01.mp3,
+sfx-hit-pierce,sfx,combat,hit piercing,4,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),dagger strike.mp3,sfx/sfx-hit-pierce_01.mp3,
+sfx-hit-blunt,sfx,combat,hit bludgeoning,4,no,P1,needed,,,,,
+sfx-hit-armor,sfx,combat,hit on heavy armour / shield,3,no,P2,needed,,,,,
+sfx-miss,sfx,combat,attack misses,3,no,P1,needed,,,,,
+sfx-crit,sfx,combat,critical hit (layer),2,no,P2,needed,,,,,
+sfx-down,sfx,combat,party member drops to 0 HP,1,no,P1,needed,,,,,
+sfx-death-save,sfx,combat,death save roll,2,no,P3,needed,,,,,heartbeat
+sfx-flee,sfx,combat,flee / rout off edge,1,no,P3,needed,,,,,
+sfx-weapon-swap,sfx,combat,swapWeapon,2,no,P3,needed,,,,,
+sfx-dodge,sfx,combat,Dodge / Disengage,1,no,P3,needed,,,,,
+sfx-turn-start,ui,combat,your character's turn,1,no,P2,needed,,,,,very short brass tap
+sfx-feature-surge,sfx,combat,Action Surge / Second Wind,1,no,P3,needed,,,,,
+spl-fire-cast,sfx,spell,fire family cast,1,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),MAGElem-Fire_ignition_sound_-Elevenlabs.mp3,sfx/spl-fire-cast_01.mp3,
+spl-fire-impact,sfx,spell,fire family impact,2,no,P1,needed,,,,,
+spl-fireball,sfx,spell,fireball override,1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),MAGSpel-A_blazing_fireball_r-Elevenlabs.mp3,sfx/spl-fireball_01.mp3,clips +0.3
+spl-frost,sfx,spell,ray of frost / ice knife,2,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),MAGSpel-Massive_magical_snow-Elevenlabs.mp3,sfx/spl-frost_01.mp3,clips +1.0
+spl-lightning,sfx,spell,shocking grasp / lightning bolt / thunderwave / shatter,2,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),MAGSpel-Chain_lightning_zapp-Elevenlabs.mp3,sfx/spl-lightning_01.mp3,
+spl-radiant,sfx,spell,sacred flame / guiding bolt / smites,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),MAGShim-Epic_magical_reveal_-Elevenlabs.mp3,sfx/spl-radiant_01.mp3,
+spl-necrotic,sfx,spell,chill touch / inflict wounds,2,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),MAGSpel-A_dark_necromantic_s-Elevenlabs.mp3,sfx/spl-necrotic_01.mp3,clips +1.2
+spl-poison,sfx,spell,acid splash / poison spray / ray of sickness,2,no,P3,needed,,,,,
+spl-force,sfx,spell,magic missile (per dart),3,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),MAGSpel-One-shot_powerful_fa-Elevenlabs.mp3,sfx/spl-force_01.mp3,check fit
+spl-heal,sfx,spell,cure wounds / healing word / prayer,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),MAGShim-Pretty_elegant_magic-Elevenlabs.mp3,sfx/spl-heal_01.mp3,
+spl-buff,sfx,spell,bless / shield of faith / heroism / mage armor,2,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),"MAGShim-magical_whoosh,_gent-Elevenlabs.mp3",sfx/spl-buff_01.mp3,
+spl-mark,sfx,spell,hunter's mark / ensnaring strike,1,no,P3,processed,ElevenLabs,ElevenLabs paid (commercial),MAGEvil-A_1-second_fantasy_R-Elevenlabs.mp3,sfx/spl-mark_01.mp3,check fit
+spl-teleport,sfx,spell,misty step,1,no,P3,processed,ElevenLabs,ElevenLabs paid (commercial),MAGPoof-Create_a_ninja_vanis-Elevenlabs.mp3,sfx/spl-teleport_01.mp3,
+spl-color,sfx,spell,color spray,1,no,P3,needed,,,,,
+spl-fizzle,sfx,spell,target saves / spell fails,1,no,P3,needed,,,,,
+mon-rodent,sfx,monster,giant rat: aggro/attack/hurt/death,4,no,P1,needed,,,,,one file per action
+mon-spider,sfx,monster,giant spiders,4,no,P2,needed,,,,,
+mon-bat,sfx,monster,giant bat,4,no,P2,needed,,,,,
+mon-canine,sfx,monster,wolf / dire wolf / worg / gnoll,4,no,P1,needed,,,,,
+mon-humanoid,sfx,monster,bandit / captain / cultist,4,no,P1,needed,,,,,male and female sets
+mon-goblinoid,sfx,monster,goblin / hobgoblin / bugbear,4,no,P1,needed,,,,,
+mon-skeleton,sfx,monster,skeleton,4,no,P2,needed,,,,,bone rattle not voice
+mon-zombie,sfx,monster,zombie / ghoul / ghast,4,no,P2,needed,,,,,
+mon-troll,sfx,monster,troll,4,no,P2,needed,,,,,
+mon-ogre,sfx,monster,ogre,4,no,P2,needed,,,,,
+mon-insectoid,sfx,monster,ankheg,4,no,P3,needed,,,,,
+mon-reptile,sfx,monster,basilisk,4,no,P3,needed,,,,,
+vo-party-attack,voice,bark,party attacks (per voice type),3,no,P3,needed,,,,,grunts not words
+vo-party-hurt,voice,bark,party member hit,3,no,P2,needed,,,,,
+vo-party-down,voice,bark,party member drops,2,no,P2,needed,,,,,
+vo-party-victory,voice,bark,fight won,2,no,P3,needed,,,,,
+vo-narrator-intro,voice,narration,new game opening,1,no,P3,needed,,,,,only after intro text is final
+vo-odo-greet,voice,npc,Odo dialog opens,2,no,P3,needed,,,,,
+vo-ilse-greet,voice,npc,Mother Ilse dialog opens,2,no,P3,needed,,,,,
+vo-reeve-greet,voice,npc,Reeve dialog opens,2,no,P3,needed,,,,,
+vo-innkeeper-greet,voice,npc,innkeeper panel opens,2,no,P3,needed,,,,,
+vo-shopkeeper-greet,voice,npc,shop opens,2,no,P3,needed,,,,,
+vo-troll-greet,voice,npc,troll dialog opens,3,no,P3,needed,,,,,drunk / friendly / threatening to match portraits
