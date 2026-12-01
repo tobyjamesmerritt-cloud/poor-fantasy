@@ -32,6 +32,9 @@ export function initMenu(prefs: PrefsStore, help: HelpDialogs): void {
   const text = document.getElementById('pref-text') as HTMLSelectElement;
   const difficulty = document.getElementById('pref-difficulty') as HTMLSelectElement;
   const panel = document.getElementById('pref-panel') as HTMLSelectElement;
+  const sound = document.getElementById('pref-sound') as HTMLInputElement;
+  const master = document.getElementById('pref-master') as HTMLInputElement;
+  const music = document.getElementById('pref-music') as HTMLInputElement;
   const sync = () => {
     const p = prefs.get();
     grid.checked = p.grid;
@@ -39,6 +42,9 @@ export function initMenu(prefs: PrefsStore, help: HelpDialogs): void {
     text.value = p.textSize;
     difficulty.value = p.difficulty;
     panel.value = p.panelSide;
+    sound.checked = p.soundOn;
+    master.value = String(Math.round(p.masterVolume * 100));
+    music.value = String(Math.round(p.musicVolume * 100));
   };
   sync();
   grid.addEventListener('change', () => prefs.set('grid', grid.checked));
@@ -46,6 +52,9 @@ export function initMenu(prefs: PrefsStore, help: HelpDialogs): void {
   text.addEventListener('change', () => prefs.set('textSize', text.value as TextSize));
   difficulty.addEventListener('change', () => prefs.set('difficulty', difficulty.value as Difficulty));
   panel.addEventListener('change', () => prefs.set('panelSide', panel.value as PanelSide));
+  sound.addEventListener('change', () => prefs.set('soundOn', sound.checked));
+  master.addEventListener('input', () => prefs.set('masterVolume', Number(master.value) / 100));
+  music.addEventListener('input', () => prefs.set('musicVolume', Number(music.value) / 100));
 
   // About and Controls open in the shared popup frame
   document.getElementById('open-about')!.addEventListener('click', () => help.about());

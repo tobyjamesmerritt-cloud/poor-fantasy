@@ -8,7 +8,10 @@ import { HelpDialogs } from './ui/helpDialogs';
 import { SaveDialog } from './ui/saveDialog';
 import { SaveStore, SLOTS, type SlotId } from './ui/saveStore';
 import { STEP_OFF_FLAG } from './rules/world';
-import { formatClock } from './rules/time';
+import { formatClock, isNight } from './rules/time';
+import { loadTravelMap, type TiledMap } from './content/world';
+import { MusicPlayer } from './audio/director';
+import { musicCue, type MusicSituation } from './audio/music';
 import { CampScene } from './game/scenes/CampScene';
 import { CombatScene, TILE } from './game/scenes/CombatScene';
 import { LOCATION_VIEW, LocationScene } from './game/scenes/LocationScene';
@@ -86,6 +89,31 @@ let defeat: ReturnType<typeof afterDefeat> | null = null; // set when the party 
 const bus = new CommandBus();
 const hud = new Hud(bus);
 const prefs = new PrefsStore();
+
+// Music (DND-34): the player asks for a cue on every scene change and at each track end.
+let musicScene: MusicSituation['scene'] = 'title';
+/** Town / cave / ruins / interior for a location: its own style, else its world-map kind. */
+function placeOf(id: string): MusicSituation['place'] {
+  const style = locationContent[id]?.style;
+  if (style) return style;
+  const world = game.cache.tilemap.get('world')?.data as TiledMap | undefined;
+  return world ? loadTravelMap(world).locations.find((l) => l.id === id)?.kind : undefined;
+}
+function wantedMusic(): string | null {
+  return musicCue({
+    scene: musicScene,
+    night: isNight(gameState.time),
+    place: musicScene === 'location' ? placeOf(locationId) : undefined,
+    locationMusic: musicScene === 'location' ? locationContent[locationId]?.music : undefined,
+    tough: musicScene === 'combat' && encounters[encounter]?.scaling?.difficulty === 'high',
+  });
+}
+const musicVolumes = () => {
+  const p = prefs.get();
+  return { master: p.masterVolume, music: p.musicVolume, muted: !p.soundOn };
+};
+const music = new MusicPlayer(`${import.meta.env.BASE_URL}assets/audio/`, musicVolumes(), wantedMusic);
+prefs.subscribe(() => music.setVolumes(musicVolumes()));
 const gameState = newGameState(seed);
 let newGameMode = true; // party screen: building a new party (full editing) vs. managing during play
 let partyReturn: ReturnScene = 'world';
@@ -515,9 +543,11 @@ function show(key: SceneKey): void {
     notices = [];
     return n;
   };
+  musicScene = key;
   if (key === 'party') {
     for (const sc of game.scene.getScenes(true)) sc.scene.stop();
     layoutFor(key);
+    music.update();
     partyScreen.show(gameState, newGameMode);
     return;
   }
@@ -565,6 +595,7 @@ function show(key: SceneKey): void {
   // Stopping and starting the same scene in one tick would shut down the fresh copy; restart is ordered.
   if (running) game.scene.getScene(key)!.scene.restart(data);
   else game.scene.start(key, data);
+  music.update();
 }
 
 /** The whole party fell: rescued back near Millbrook, or (Hard / everyone dead) a fresh party starts over. */

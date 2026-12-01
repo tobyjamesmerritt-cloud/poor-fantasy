@@ -12,10 +12,13 @@ export interface Prefs {
   textSize: TextSize;
   difficulty: Difficulty; // applies from the next fight
   panelSide: PanelSide; // side panel (party, combat card) left or right of the game, on every screen
+  soundOn: boolean; // master mute (docs/audio.md §2)
+  masterVolume: number; // 0..1
+  musicVolume: number; // 0..1, the "Music & ambience" slider
 }
 
 const KEY = 'poor-fantasy.prefs';
-const DEFAULTS: Prefs = { grid: true, autoEndTurn: true, textSize: 'normal', difficulty: 'normal', panelSide: 'right' };
+const DEFAULTS: Prefs = { grid: true, autoEndTurn: true, textSize: 'normal', difficulty: 'normal', panelSide: 'right', soundOn: true, masterVolume: 0.8, musicVolume: 0.6 };
 const TEXT_PX: Record<TextSize, string> = { small: '15px', normal: '17px', large: '20px' };
 
 type Listener = (p: Prefs) => void;

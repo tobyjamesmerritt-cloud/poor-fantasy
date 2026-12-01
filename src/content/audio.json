@@ -1,0 +1,25 @@
+{
+  "_note": "Audio manifest (docs/audio.md §9, audio-handoff-to-programming.md). cues: cue id -> files under public/assets/audio/ (variations), bus, loop. aliases: a cue id that has no track of its own yet -> the cue that plays for it. When a dedicated track lands, add it under cues and delete the alias; no code changes. Dialog music (quests.json dialog `music`) is PLANNED, not implemented.",
+  "cues": {
+    "mus-day": { "bus": "music", "loop": true, "files": ["music/mus-day_01.mp3"] },
+    "mus-night": { "bus": "music", "loop": true, "files": ["music/mus-night_01.mp3"] },
+    "mus-combat": { "bus": "music", "loop": true, "files": ["music/mus-combat_01.mp3"] },
+    "stg-levelup": { "bus": "music", "loop": false, "files": ["music/stg-levelup_01.mp3"] }
+  },
+  "aliases": {
+    "mus-title": "mus-day",
+    "mus-party": "mus-day",
+    "mus-town-day": "mus-day",
+    "mus-wild-day": "mus-day",
+    "mus-interior": "mus-day",
+    "mus-inn": "mus-day",
+    "mus-shrine": "mus-day",
+    "mus-town-night": "mus-night",
+    "mus-wild-night": "mus-night",
+    "mus-camp": "mus-night",
+    "mus-dungeon-cave": "mus-combat",
+    "mus-dungeon-keep": "mus-combat",
+    "mus-dungeon-undercroft": "mus-combat",
+    "mus-combat-tough": "mus-combat"
+  }
+}
