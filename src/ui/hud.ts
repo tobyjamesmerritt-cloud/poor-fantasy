@@ -407,16 +407,19 @@ export class Hud {
     });
   }
 
-  private spellsOpen = true;
+  /** Casters whose spell list is unfolded: it starts folded and each caster keeps their own choice. */
+  private spellsOpenFor = new Set<string>();
 
   /** Spell list: pick a spell (and slot level), then targets on the grid. */
   private spellAction(card: ActiveCard): HTMLElement {
     const pips = (card.slots ?? []).map((s) => `L${s.level} ${'●'.repeat(s.left)}${'○'.repeat(s.max - s.left)}`).join('  ');
-    const head = el('button', 'spell-head', `✦ Spells ${this.spellsOpen ? '▾' : '▸'}`, el('span', 'slot-pips', pips)) as HTMLButtonElement;
+    const open = this.spellsOpenFor.has(card.name);
+    const head = el('button', 'spell-head', `✦ Spells ${open ? '▾' : '▸'}`, el('span', 'slot-pips', pips)) as HTMLButtonElement;
     head.title = 'Show or hide your spells';
     const box = el('div', 'action spells', head);
     head.addEventListener('click', () => {
-      this.spellsOpen = !this.spellsOpen;
+      if (open) this.spellsOpenFor.delete(card.name);
+      else this.spellsOpenFor.add(card.name);
       this.setActive(card);
     });
     if (card.aiming) {
@@ -433,7 +436,7 @@ export class Hud {
       box.append(el('div', 'aiming', `Casting ${a.name}`, el('small', '', a.hint)), row);
       return box;
     }
-    if (!this.spellsOpen) return box;
+    if (!open) return box;
     const list = el('div', 'spell-list');
     for (const s of card.spells ?? []) {
       const row = el('div', s.reason ? 'spell disabled' : 'spell');
