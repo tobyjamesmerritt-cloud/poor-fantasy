@@ -165,6 +165,7 @@ export class Hud {
       ...(entries ?? []).map((t) => {
         const hp = el('div', 'to-hp');
         hp.style.width = `${t.hpPct}%`;
+        hp.classList.add(t.hpPct > 50 ? 'ok' : t.hpPct > 25 ? 'warn' : 'bad'); // same thresholds and colours as the bar on the board
         const open = this.inspected === t.id;
         const li = el(
           'li',

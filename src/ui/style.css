@@ -403,6 +403,12 @@ main {
   height: 2px;
   background: #2ecc71;
 }
+#turn-order .to-hp.warn {
+  background: #f39c12;
+}
+#turn-order .to-hp.bad {
+  background: #e74c3c;
+}
 
 /* ---------- Right panel: log ---------- */
 #log {
