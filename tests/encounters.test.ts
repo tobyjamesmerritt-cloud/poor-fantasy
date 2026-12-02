@@ -41,7 +41,9 @@ describe('encounters', () => {
     expect(bad({ enemies: [{ monster: 'giant-rat', x: 1, y: 2 }] })).toThrow(/overlaps/);
     expect(bad({ enemies: [{ monster: 'giant-rat', x: 99, y: 0 }] })).toThrow(/off the map/);
     expect(bad({ enemies: [{ monster: 'dragon', x: 9, y: 0 }] })).toThrow(/unknown monster/);
-    expect(bad({ width: 10 })).toThrow(/board must be/);
+    expect(bad({ width: 65 })).toThrow(/board must be/);
+    expect(bad({ height: 0 })).toThrow(/board must be/);
+    expect(() => buildUnits({ ...resolveEncounter(cave), width: 64, height: 64 })).not.toThrow(); // big boards scroll
     expect(bad({ partyStart: cave.partyStart.slice(0, 2) })).toThrow(/start squares/);
   });
 

@@ -28,6 +28,7 @@ const KEY_MAP: Record<string, Command> = {
   KeyZ: { type: 'move', dir: 'sw' },
   KeyC: { type: 'move', dir: 'se' },
   Space: { type: 'endTurn' },
+  KeyV: { type: 'centerView' }, // [V]iew: back to the active unit
   KeyF: { type: 'flee' },
   Backquote: { type: 'openDebug' },
   // combat actions — the underlined letter on the card buttons
@@ -52,10 +53,19 @@ const SCREEN_KEYS: Record<string, { modes: readonly string[]; command: Command }
   KeyJ: { modes: ['location', 'world', 'camp'], command: { type: 'openJournal' } }, // [J]ournal
 };
 
-export function commandForKey(code: string): Command | undefined {
+/** Shift + arrow scrolls a big combat board (plain arrows move the unit). Numpad/WASD stay movement-only. */
+const SCROLL_KEYS: Record<string, Command> = {
+  ArrowUp: { type: 'scrollView', dx: 0, dy: -2 },
+  ArrowDown: { type: 'scrollView', dx: 0, dy: 2 },
+  ArrowLeft: { type: 'scrollView', dx: -2, dy: 0 },
+  ArrowRight: { type: 'scrollView', dx: 2, dy: 0 },
+};
+
+export function commandForKey(code: string, shift = false): Command | undefined {
   // A dialog (conversation, pack, journal, menu…) has the player's attention: the game behind it ignores keys.
   // The place panel (popup frame, data-modal="0") doesn't: walking away dismisses it.
   if (typeof document !== 'undefined' && document.querySelector('dialog[open]:not([data-modal="0"])')) return undefined;
+  if (shift && SCROLL_KEYS[code]) return SCROLL_KEYS[code];
   const screen = SCREEN_KEYS[code];
   if (screen) {
     const mode = typeof document !== 'undefined' ? document.body.dataset.mode ?? '' : '';

@@ -162,6 +162,24 @@ main {
   width: min(100cqw, calc(100cqh * var(--board-ratio)));
   aspect-ratio: var(--board-ratio);
 }
+/* Scroll pad over the bottom-right of a big combat board (touch and mouse; keys are Shift+arrows and V). */
+#view-pad {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  grid-template-areas: '. n .' 'w c e' '. s .';
+  gap: 2px;
+  opacity: 0.75;
+}
+#view-pad[hidden] {
+  display: none;
+}
+#view-pad button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
 
 /* ---------- Left panel: character card ---------- */
 #left {

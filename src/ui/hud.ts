@@ -141,7 +141,15 @@ export class Hud {
   /** Show or hide controls that only make sense in combat. */
   setCombatControls(on: boolean): void {
     this.turnButtons.hidden = !on;
-    if (!on) this.setTurnOrder(null);
+    if (!on) {
+      this.setTurnOrder(null);
+      this.setViewPad(false);
+    }
+  }
+
+  /** The scroll pad in the corner of the board: only for combat boards bigger than the view. */
+  setViewPad(on: boolean): void {
+    must('view-pad').hidden = !on;
   }
 
   /** Initiative order, current turn first; null hides it. */

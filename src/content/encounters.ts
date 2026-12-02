@@ -136,8 +136,10 @@ export interface LocationContent {
   parent?: { location: string; x: number; y: number; facing: 'n' | 'e' | 's' | 'w' }; // where you come out
 }
 
-/** Every combat board has this size (the Phaser canvas is sized from it). */
-export const BOARD = { width: 12, height: 9 };
+/** What the player sees of a combat board, in squares (the Phaser canvas is sized from it). */
+export const VIEW = { width: 12, height: 9 };
+/** The biggest combat board an encounter may use; anything larger than VIEW scrolls (DND-79 prep for bigger sprites). */
+export const MAX_BOARD = { width: 64, height: 64 };
 
 const KNOWN_TRAITS: readonly string[] = ['pack-tactics'];
 
@@ -253,8 +255,9 @@ export function buildUnits(
   if (members.length > e.partyStart.length) {
     errors.push(`${members.length} party members but only ${e.partyStart.length} start squares`);
   }
-  if (e.width !== BOARD.width || e.height !== BOARD.height) {
-    errors.push(`board must be ${BOARD.width}x${BOARD.height}, got ${e.width}x${e.height}`);
+  const sizeOk = (n: number, max: number) => Number.isInteger(n) && n >= 1 && n <= max;
+  if (!sizeOk(e.width, MAX_BOARD.width) || !sizeOk(e.height, MAX_BOARD.height)) {
+    errors.push(`board must be 1x1 to ${MAX_BOARD.width}x${MAX_BOARD.height}, got ${e.width}x${e.height}`);
   }
   if (!assets.floors[e.floor]) errors.push(`unknown floor "${e.floor}"`);
 

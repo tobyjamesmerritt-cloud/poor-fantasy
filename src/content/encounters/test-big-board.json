@@ -1,0 +1,24 @@
+{
+  "_note": "Test only: a 40x30 board to try the scrolling camera (DND-79 prep for bigger sprites). Party far left, rats spread across the field. Play it with ?encounter=test-big-board or the debug console `fight test-big-board`.",
+  "id": "test-big-board",
+  "width": 40,
+  "height": 30,
+  "floor": "dungeon-sand",
+  "partyLevel": 1,
+  "partyStart": [
+    { "x": 2, "y": 13 },
+    { "x": 2, "y": 15 },
+    { "x": 2, "y": 17 },
+    { "x": 1, "y": 14 },
+    { "x": 1, "y": 16 },
+    { "x": 1, "y": 15 }
+  ],
+  "enemies": [
+    { "monster": "giant-rat", "x": 12, "y": 14 },
+    { "monster": "giant-rat", "x": 14, "y": 17 },
+    { "monster": "giant-rat", "x": 22, "y": 8 },
+    { "monster": "giant-rat", "x": 24, "y": 22 },
+    { "monster": "giant-bat", "x": 32, "y": 15 },
+    { "monster": "giant-wolf-spider", "x": 37, "y": 26 }
+  ]
+}

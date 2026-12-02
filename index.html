@@ -85,6 +85,13 @@
       </aside>
       <div id="stage">
         <div id="game"></div>
+        <div id="view-pad" aria-label="Scroll the battlefield" hidden>
+          <button data-command='{"type":"scrollView","dx":0,"dy":-3}' title="Scroll up (Shift+↑)" style="grid-area: n">▲</button>
+          <button data-command='{"type":"scrollView","dx":-3,"dy":0}' title="Scroll left (Shift+←)" style="grid-area: w">◀</button>
+          <button data-command='{"type":"centerView"}' title="Back to the active unit (V)" style="grid-area: c">⌖</button>
+          <button data-command='{"type":"scrollView","dx":3,"dy":0}' title="Scroll right (Shift+→)" style="grid-area: e">▶</button>
+          <button data-command='{"type":"scrollView","dx":0,"dy":3}' title="Scroll down (Shift+↓)" style="grid-area: s">▼</button>
+        </div>
         <div id="banner" class="overlay" hidden>
           <h1 id="banner-title"></h1>
           <p id="banner-sub"></p>

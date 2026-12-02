@@ -41,12 +41,13 @@ import { playSound } from '../../audio/sound';
 import { hitCue, spellCue } from '../../audio/cues';
 import { spells } from '../../content/characters';
 import { assets, cellSize, cursorCss, spriteScale, spriteTexture } from '../../content/assets';
-import { buildUnits, encounters, type EncounterDef, type PartyMemberDef, resolveEncounter } from '../../content/encounters';
+import { VIEW, buildUnits, encounters, type EncounterDef, type PartyMemberDef, resolveEncounter } from '../../content/encounters';
 import type { FightTweaks } from '../../rules/quests';
 import type { ActiveCard, Hud } from '../../ui/hud';
 import type { PrefsStore } from '../../ui/prefs';
 import { commandForKey } from '../input/keyboard';
 import { preloadSheets, spriteCss, spriteScaleOf } from '../spriteCss';
+import { followTarget } from '../cameraFollow';
 
 export const TILE = cellSize();
 
@@ -132,6 +133,8 @@ export class CombatScene extends Phaser.Scene {
   private cleanups: (() => void)[] = [];
   private aim: Aim | null = null;
   private aimLayer!: Phaser.GameObjects.Graphics;
+  private dragging = false; // this press is scrolling the board, not clicking a square
+  private lastActive = ''; // whose turn the camera last looked at
 
   constructor() {
     super('combat');
@@ -158,7 +161,10 @@ export class CombatScene extends Phaser.Scene {
   create(): void {
     this.rng = createRng(this.deps.seed);
     this.state = startCombat(this.rng, this.enc.width, this.enc.height, buildUnits(this.enc, this.deps.members, this.deps.party, this.deps.now ?? 0, this.deps.tweaks), this.deps.prefs.get().difficulty, this.deps.potions ?? 0, this.deps.scrolls ?? {}, this.deps.packWeapons ?? {});
-    this.cameras.main.setZoom(1).setScroll(0, 0);
+    // The canvas shows VIEW squares; bigger boards (up to MAX_BOARD) scroll under the camera.
+    this.cameras.main.setZoom(1).setScroll(0, 0).setBounds(0, 0, this.state.width * TILE, this.state.height * TILE);
+    this.lastActive = '';
+    this.deps.hud.setViewPad(this.state.width > VIEW.width || this.state.height > VIEW.height);
 
     this.deps.hud.setNames(this.state.units);
     this.deps.hud.setCombatControls(true);
@@ -180,16 +186,32 @@ export class CombatScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.cleanups.forEach((c) => c()));
 
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
-      const cmd = commandForKey(e.code);
+      const cmd = commandForKey(e.code, e.shiftKey);
       if (cmd) {
         e.preventDefault();
         this.deps.bus.dispatch(cmd);
       }
     });
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+    // A click acts on release; dragging past a few pixels scrolls the board instead (mouse and touch alike).
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (this.dragging) {
+        this.dragging = false;
+        return;
+      }
       this.deps.bus.dispatch({ type: 'moveTo', x: Math.floor(p.worldX / TILE), y: Math.floor(p.worldY / TILE) });
     });
+    this.input.on('wheel', (_p: Phaser.Input.Pointer, _over: unknown, dx: number, dy: number) => {
+      const cam = this.cameras.main;
+      cam.setScroll(cam.scrollX + dx, cam.scrollY + dy);
+    });
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      if (p.isDown && (this.dragging || Math.hypot(p.x - p.downX, p.y - p.downY) > 8)) {
+        const cam = this.cameras.main;
+        this.dragging = true;
+        cam.stopFollow();
+        cam.setScroll(cam.scrollX - (p.x - p.prevPosition.x) / cam.zoom, cam.scrollY - (p.y - p.prevPosition.y) / cam.zoom);
+        return;
+      }
       if (this.aim) {
         const at = { x: Math.floor(p.worldX / TILE), y: Math.floor(p.worldY / TILE) };
         if (this.aim.hover?.x !== at.x || this.aim.hover?.y !== at.y) {
@@ -400,6 +422,7 @@ export class CombatScene extends Phaser.Scene {
   }
 
   private handle(cmd: Command): void {
+    if (cmd.type === 'scrollView' || cmd.type === 'centerView') return this.scrollView(cmd);
     if (this.busy) return; // walking or handing over the turn
     let before: string | null = null;
     if (this.aim) {
@@ -636,6 +659,27 @@ export class CombatScene extends Phaser.Scene {
     return edges;
   }
 
+  /** Scroll so the active unit stays on screen; a new turn always gets a look (see cameraFollow.ts). */
+  private followUnit(u: Unit): void {
+    const cam = this.cameras.main;
+    const view = cam.worldView;
+    const centre = { x: u.x * TILE + TILE / 2, y: u.y * TILE + TILE / 2 };
+    const newTurn = u.id !== this.lastActive;
+    this.lastActive = u.id;
+    const to = followTarget({ x: view.x, y: view.y, width: view.width, height: view.height }, centre, TILE, newTurn);
+    if (to) cam.pan(to.x + view.width / 2, to.y + view.height / 2, 300, 'Sine.easeInOut');
+  }
+
+  /** Scroll the view by squares (Shift+arrows, the on-screen pad) or back to the active unit; works any time, even mid-animation. */
+  private scrollView(cmd: Command): void {
+    const cam = this.cameras.main;
+    if (cmd.type === 'scrollView') cam.setScroll(cam.scrollX + cmd.dx * TILE, cam.scrollY + cmd.dy * TILE);
+    else if (this.state.outcome === 'ongoing') {
+      const a = activeUnit(this.state);
+      cam.pan(a.x * TILE + TILE / 2, a.y * TILE + TILE / 2, 300, 'Sine.easeInOut');
+    }
+  }
+
   private lastHp = new Map<string, number>(); // HP at the previous redraw → floating numbers (DND-66)
 
   private seenMisses = 0;
@@ -694,6 +738,7 @@ export class CombatScene extends Phaser.Scene {
     this.grid.setVisible(this.deps.prefs.get().grid);
     const active = state.outcome === 'ongoing' ? activeUnit(state) : undefined;
     this.antEdges = active?.side === 'party' && !this.busy && !this.aim ? this.movementEdges() : [];
+    if (active && !active.fled) this.followUnit(active);
 
     for (const u of state.units) {
       const up = isUp(u);

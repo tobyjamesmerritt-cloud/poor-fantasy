@@ -21,7 +21,7 @@ import { WorldScene } from './game/scenes/WorldScene';
 import { Hud, partyStrip } from './ui/hud';
 import { initMenu } from './ui/menu';
 import { PrefsStore } from './ui/prefs';
-import { BOARD, DEFAULT_ENCOUNTER, encounters, locationContent, resolveEncounter } from './content/encounters';
+import { VIEW, DEFAULT_ENCOUNTER, encounters, locationContent, resolveEncounter } from './content/encounters';
 import { characterData, checkSheet, derive, membersForFight, pregens, startingCoins, statsOf } from './content/characters';
 import { roll4d6DropLowest, startingCopper } from './rules/character';
 import { PartyScreen } from './ui/partyScreen';
@@ -460,8 +460,8 @@ document.getElementById('menu-saves')!.addEventListener('click', () => saveDialo
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
-  width: BOARD.width * TILE,
-  height: BOARD.height * TILE,
+  width: VIEW.width * TILE,
+  height: VIEW.height * TILE,
   backgroundColor: '#111111',
   pixelArt: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_HORIZONTALLY },
@@ -479,7 +479,7 @@ function layoutFor(key: SceneKey): void {
     hud.setStatus(newGameMode ? 'New game · create your party' : 'Party roster');
     return;
   }
-  const { width, height } = key === 'location' ? LOCATION_VIEW : { width: BOARD.width * TILE, height: BOARD.height * TILE };
+  const { width, height } = key === 'location' ? LOCATION_VIEW : { width: VIEW.width * TILE, height: VIEW.height * TILE };
   if (game.scale.width !== width || game.scale.height !== height) game.scale.setGameSize(width, height);
   document.documentElement.style.setProperty('--board-ratio', String(width / height));
   document.body.dataset.mode = key;

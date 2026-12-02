@@ -10,6 +10,8 @@ export type Direction = 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'nw';
 export type Command =
   | { type: 'move'; dir: Direction }
   | { type: 'moveTo'; x: number; y: number }
+  | { type: 'scrollView'; dx: number; dy: number } // combat: scroll a big board by squares (Shift+arrows, on-screen pad)
+  | { type: 'centerView' } // combat: scroll back to the active unit (V)
   | { type: 'turn'; dir: 'left' | 'right' | 'around' } // inside a location
   | { type: 'step'; dir: 'forward' | 'back' | 'left' | 'right' } // inside a location, keeps facing
   | { type: 'attack'; targetId: string }
