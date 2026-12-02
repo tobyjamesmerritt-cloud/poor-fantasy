@@ -1203,5 +1203,148 @@
       }
     ],
     "treasure": "worm-hoard"
+  },
+  "owlbear": {
+    "name": "Owlbear",
+    "type": "monstrosity",
+    "size": "large",
+    "sprite": "troll",
+    "cr": "3",
+    "xp": 700,
+    "ac": 13,
+    "hp": 59,
+    "hpDice": "7d10+21",
+    "speed": 8,
+    "initBonus": 1,
+    "saves": {
+      "str": 5,
+      "dex": 1,
+      "con": 3,
+      "int": -4,
+      "wis": 1,
+      "cha": -2
+    },
+    "actions": [
+      {
+        "name": "Rend",
+        "bonus": 7,
+        "damage": [
+          "2d8+5"
+        ],
+        "types": [
+          "slashing"
+        ],
+        "multi": 2
+      }
+    ],
+    "traits": [],
+    "tags": [
+      "dark",
+      "wilds"
+    ]
+  },
+  "animated-armor": {
+    "name": "Animated Armor",
+    "type": "construct",
+    "size": "medium",
+    "sprite": "undead",
+    "cr": "1",
+    "xp": 200,
+    "ac": 18,
+    "hp": 33,
+    "hpDice": "6d8+6",
+    "speed": 5,
+    "initBonus": 0,
+    "saves": {
+      "str": 2,
+      "dex": 0,
+      "con": 1,
+      "int": -5,
+      "wis": -4,
+      "cha": -5
+    },
+    "actions": [
+      {
+        "name": "Slam",
+        "bonus": 4,
+        "damage": [
+          "1d6+2"
+        ],
+        "types": [
+          "bludgeoning"
+        ],
+        "multi": 2
+      }
+    ],
+    "traits": [],
+    "tags": [
+      "dark",
+      "construct"
+    ],
+    "immune": [
+      "poison",
+      "psychic"
+    ],
+    "conditionImmune": [
+      "poisoned"
+    ]
+  },
+  "wight": {
+    "name": "Wight",
+    "type": "undead",
+    "size": "medium",
+    "sprite": "ghost",
+    "cr": "3",
+    "xp": 700,
+    "ac": 14,
+    "hp": 82,
+    "hpDice": "11d8+33",
+    "speed": 6,
+    "initBonus": 2,
+    "saves": {
+      "str": 2,
+      "dex": 2,
+      "con": 3,
+      "int": 0,
+      "wis": 1,
+      "cha": 2
+    },
+    "actions": [
+      {
+        "name": "Necrotic Sword",
+        "bonus": 4,
+        "damage": [
+          "1d8+2",
+          "1d8"
+        ],
+        "types": [
+          "slashing",
+          "necrotic"
+        ],
+        "multi": 2
+      }
+    ],
+    "traits": [],
+    "tags": [
+      "dark",
+      "undead"
+    ],
+    "abilities": [
+      {
+        "kind": "life-drain",
+        "name": "Life Drain",
+        "planned": true
+      }
+    ],
+    "resist": [
+      "necrotic"
+    ],
+    "immune": [
+      "poison"
+    ],
+    "conditionImmune": [
+      "poisoned"
+    ],
+    "treasure": "warden-vault"
   }
 }

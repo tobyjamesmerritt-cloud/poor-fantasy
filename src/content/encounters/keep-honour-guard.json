@@ -1,0 +1,74 @@
+{
+  "_note": "Old Keep floor 4: animated armour and skeletons that guard the lords (Moderate).",
+  "id": "keep-honour-guard",
+  "width": 12,
+  "height": 9,
+  "floor": "ruins-rubble",
+  "partyLevel": 3,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "moderate",
+    "fixed": [
+      {
+        "monster": "animated-armor",
+        "x": 10,
+        "y": 1
+      },
+      {
+        "monster": "animated-armor",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "monster": "animated-armor",
+        "x": 10,
+        "y": 5
+      },
+      {
+        "monster": "animated-armor",
+        "x": 10,
+        "y": 7
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "skeleton"
+      ],
+      "min": 2,
+      "max": 2
+    }
+  },
+  "terrain": {
+    "theme": "crypt",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

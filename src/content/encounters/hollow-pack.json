@@ -1,0 +1,79 @@
+{
+  "_note": "Hollow Cave floor 3: a pack of dire wolves, wolves to fill a High budget.",
+  "id": "hollow-pack",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 3,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "high",
+    "fixed": [
+      {
+        "monster": "dire-wolf",
+        "x": 10,
+        "y": 2
+      },
+      {
+        "monster": "dire-wolf",
+        "x": 10,
+        "y": 4
+      },
+      {
+        "monster": "dire-wolf",
+        "x": 10,
+        "y": 6
+      },
+      {
+        "monster": "dire-wolf",
+        "x": 11,
+        "y": 3
+      },
+      {
+        "monster": "dire-wolf",
+        "x": 11,
+        "y": 5
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "wolf"
+      ],
+      "min": 1,
+      "max": 3
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

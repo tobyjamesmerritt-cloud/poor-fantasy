@@ -205,6 +205,8 @@
           "weight": 3
         }
       ]
-    }
+    },
+    "owlbear-den": {"coins": [15000, 35000], "rolls": [2, 3], "entries": [{"item": "consumable:potion-of-healing", "weight": 3}, {"item": "valuable:small-garnet", "weight": 3}, {"item": "valuable:silver-ring", "weight": 2}, {"item": "valuable:moonstone", "weight": 1}, {"item": "table:magic-low", "weight": 2}]},
+    "warden-vault": {"coins": [20000, 50000], "rolls": [2, 3], "entries": [{"item": "consumable:potion-of-healing-greater", "weight": 2}, {"item": "valuable:gold-locket", "weight": 3}, {"item": "valuable:moonstone", "weight": 2}, {"item": "valuable:small-garnet", "weight": 2}, {"item": "table:magic-low", "weight": 3}]}
   }
 }

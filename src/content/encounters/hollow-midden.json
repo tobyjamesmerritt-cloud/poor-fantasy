@@ -1,0 +1,69 @@
+{
+  "_note": "Hollow Cave floor 4: a rat midden - a Giant Wolf Spider among Giant Rats (Moderate).",
+  "id": "hollow-midden",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 3,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "moderate",
+    "fixed": [
+      {
+        "monster": "giant-spider",
+        "x": 10,
+        "y": 4
+      },
+      {
+        "monster": "giant-wolf-spider",
+        "x": 10,
+        "y": 2
+      },
+      {
+        "monster": "giant-wolf-spider",
+        "x": 10,
+        "y": 6
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "giant-rat"
+      ],
+      "min": 4,
+      "max": 12
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

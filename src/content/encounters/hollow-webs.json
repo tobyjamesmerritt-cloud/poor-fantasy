@@ -1,0 +1,64 @@
+{
+  "_note": "Hollow Cave floor 3: a Giant Spider in its web, Giant Wolf Spiders to fill a Moderate budget.",
+  "id": "hollow-webs",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 2,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "moderate",
+    "fixed": [
+      {
+        "monster": "giant-spider",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "monster": "giant-spider",
+        "x": 10,
+        "y": 5
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "giant-wolf-spider"
+      ],
+      "min": 2,
+      "max": 6
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

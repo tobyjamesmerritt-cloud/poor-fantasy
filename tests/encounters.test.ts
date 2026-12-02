@@ -77,6 +77,8 @@ describe('encounters', () => {
         'goblin-camp-sentries', 'goblin-camp-main', 'goblin-camp-chief',
         // the worm cave, floor by floor
         'worm-kobold-guard', 'worm-kobold-hall', 'worm-burrows-spiders', 'worm-burrows-bats', 'worm-diggings-dead', 'worm-diggings-ankheg', 'worm-galleries-bones', 'worm-galleries-ghouls', 'worm-lair',
+        // the deeper Hollow Cave and Old Keep floors
+        'hollow-webs', 'hollow-pack', 'hollow-midden', 'hollow-owlbear', 'keep-prisoners', 'keep-gaoler', 'keep-honour-guard', 'keep-warden',
       ].sort(),
     );
   });
