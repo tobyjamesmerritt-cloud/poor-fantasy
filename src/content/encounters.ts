@@ -179,6 +179,7 @@ export interface LocationContent {
   music?: string; // audio.json cue (or alias) that plays here; absent = town day/night, interior or the default dungeon track
   picture?: string; // assets.json `pictures` id for the world-map place panel (absent = placeholder portrait)
   sight?: number; // squares seen on the overhead map (fog of war); default towns 5, dungeons 1
+  noCamp?: string; // outdoor 'town'-style places where camping isn't allowed: what the party says instead of the inn line
   wander?: LocationWander; // random encounters per step inside (rules/wandering.ts)
   // places inside another location (not on the world map):
   name?: string;

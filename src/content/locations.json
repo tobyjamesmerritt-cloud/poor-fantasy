@@ -68,5 +68,14 @@
       "y": 1,
       "facing": "e"
     }
+  },
+  "goblin-camp": {
+    "map": "goblin-camp",
+    "name": "The Goblin Camp",
+    "style": "town",
+    "site": "goblin-camp",
+    "sight": 4,
+    "noCamp": "Not here — goblins are never far, and the smell is dreadful.",
+    "intro": "You push through brambles into a trampled clearing. A crooked palisade, patched tents, a stew pot on the boil. Somebody is going to notice you any moment now."
   }
 }

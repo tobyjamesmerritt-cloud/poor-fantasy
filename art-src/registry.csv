@@ -21,6 +21,7 @@ hero-f,sprite,sprites,party,,placeholder,Kenney Tiny Dungeon,CC0 1.0,assets/tile
 troll,sprite,sprites,monsters,,placeholder,Kenney Tiny Dungeon,CC0 1.0,assets/tiles/tiny-dungeon.png#109,,,
 site-brewery,sprite,sprites,map-sites/world,,placeholder,Kenney Tiny Dungeon,CC0 1.0,assets/tiles/tiny-dungeon.png#82,,,
 site-cave,sprite,sprites,map-sites/world,,placeholder,Kenney Tiny Dungeon,CC0 1.0,assets/tiles/tiny-dungeon.png#10,,,
+site-camp,sprite,sprites,map-sites/world,,placeholder,Kenney Tiny Dungeon,CC0 1.0,assets/tiles/tiny-dungeon.png#66,,,
 site-shack,sprite,sprites,map-sites/world,,placeholder,Kenney Tiny Battle,CC0 1.0,assets/tiles/tiny-battle.png#10,,,
 broken-bridge,sprite,sprites,map-sites/world,,placeholder,Kenney Tiny Battle,CC0 1.0,assets/tiles/tiny-battle.png#37,,,
 item-potion,sprite,icons,items,,placeholder,Pixel-Deck item sheet (pack name and URL to be confirmed; see NOTICE.md),Pixel-Deck pack licence (used frames only),assets/sprites/items-16.png#10,,,

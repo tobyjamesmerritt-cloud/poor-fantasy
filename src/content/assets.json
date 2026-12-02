@@ -118,6 +118,10 @@
       "sheet": "dungeon",
       "frame": 82
     },
+    "site-camp": {
+      "sheet": "dungeon",
+      "frame": 66
+    },
     "site-cave": {
       "sheet": "dungeon",
       "frame": 10
@@ -365,7 +369,10 @@
     "bookshelf": { "sheet": "dungeon", "frames": [63, 75] },
     "barrel": { "sheet": "dungeon", "frames": [82] },
     "table": { "sheet": "dungeon", "frames": [72] },
-    "rubble": { "sheet": "dungeon", "frames": [42] }
+    "rubble": { "sheet": "dungeon", "frames": [42] },
+    "tent": { "sheet": "dungeon", "frames": [66] },
+    "campfire": { "sheet": "dungeon", "frames": [29] },
+    "fence": { "sheet": "dungeon", "frames": [79, 80] }
   },
   "cursors": {
     "default": {

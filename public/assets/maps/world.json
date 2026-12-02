@@ -373,6 +373,34 @@
                  "width":16,
                  "x":64,
                  "y":448
+                }, 
+                {
+                 "height":16,
+                 "id":11,
+                 "name":"Goblin Camp",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"description",
+                         "type":"string",
+                         "value":"Smoke rises above the trees, and a crooked palisade of lashed stakes shows through the brambles. Somebody has been stealing sheep."
+                        }, 
+                        {
+                         "name":"hidden",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"siteId",
+                         "type":"string",
+                         "value":"goblin-camp"
+                        }],
+                 "rotation":0,
+                 "type":"site",
+                 "visible":true,
+                 "width":16,
+                 "x":192,
+                 "y":384
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -381,7 +409,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":11,
+ "nextobjectid":12,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

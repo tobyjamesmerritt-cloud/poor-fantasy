@@ -1,0 +1,60 @@
+{
+  "_note": "Goblin camp: the chieftain, a bugbear, with his guard (High).",
+  "id": "goblin-camp-chief",
+  "width": 12,
+  "height": 9,
+  "floor": "meadow-grass",
+  "partyLevel": 2,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "high",
+    "fixed": [
+      {
+        "monster": "bugbear-warrior",
+        "x": 10,
+        "y": 4
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "goblin-warrior",
+        "hobgoblin-warrior"
+      ],
+      "min": 2,
+      "max": 5
+    }
+  },
+  "terrain": {
+    "theme": "camp",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

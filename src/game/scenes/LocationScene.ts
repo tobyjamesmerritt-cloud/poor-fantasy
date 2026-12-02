@@ -406,7 +406,7 @@ export class LocationScene extends Phaser.Scene {
 
   /** Camp here: dungeons anywhere quiet; in town only at an inn. */
   private encamp(): void {
-    if (this.style === 'town') return this.say(`No camping in the streets of ${this.name} — take a room at the inn.`);
+    if (this.style === 'town') return this.say(locationContent[this.deps.locationId]?.noCamp ?? `No camping in the streets of ${this.name} — take a room at the inn.`);
     const check = locationCampCheck(this.map, this.pose);
     if (!check.ok) return this.say(check.reason);
     const kind = this.style === 'cave' ? 'cave' : 'ruins';

@@ -133,6 +133,7 @@ describe('every generator theme', () => {
     cave: ['rock', 'rubble'],
     ruins: ['wall', 'pillar', 'rubble'],
     crypt: ['tombstone', 'sarcophagus', 'pillar'],
+    camp: ['tent', 'campfire', 'fence'],
   };
 
   it.each(TERRAIN_THEMES)('%s: deterministic, starts open and connected, edge never blocked, its own scenery turns up', (theme) => {

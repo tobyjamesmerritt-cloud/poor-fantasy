@@ -1,0 +1,53 @@
+{
+  "_note": "Goblin camp: the camp itself — goblins and a few hobgoblins (Moderate).",
+  "id": "goblin-camp-main",
+  "width": 12,
+  "height": 9,
+  "floor": "meadow-grass",
+  "partyLevel": 1,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "moderate",
+    "filler": {
+      "monsters": [
+        "goblin-warrior",
+        "hobgoblin-warrior"
+      ],
+      "min": 3,
+      "max": 8
+    }
+  },
+  "terrain": {
+    "theme": "camp",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

@@ -11,11 +11,13 @@ import type { Rng } from '../engine/rng';
 
 export type TerrainKind =
   | 'tree' | 'deadtree' | 'rock' | 'water' | 'stump' | 'bush' | 'log' | 'bridge' | 'bridge-v' // outdoors
-  | 'wall' | 'pillar' | 'statue' | 'altar' | 'sarcophagus' | 'tombstone' | 'bookshelf' | 'barrel' | 'table' | 'rubble'; // dungeons, ruins, halls
+  | 'wall' | 'pillar' | 'statue' | 'altar' | 'sarcophagus' | 'tombstone' | 'bookshelf' | 'barrel' | 'table' | 'rubble' // dungeons, ruins, halls
+  | 'tent' | 'campfire' | 'fence'; // camps
 
 export const TERRAIN_KINDS: readonly TerrainKind[] = [
   'tree', 'deadtree', 'rock', 'water', 'stump', 'bush', 'log', 'bridge', 'bridge-v',
   'wall', 'pillar', 'statue', 'altar', 'sarcophagus', 'tombstone', 'bookshelf', 'barrel', 'table', 'rubble',
+  'tent', 'campfire', 'fence',
 ];
 
 /** Whether a creature can enter the square. Bridges are floor laid over water; stumps, bushes, logs and rubble are scenery. */
@@ -39,6 +41,9 @@ export const TERRAIN_BLOCKS: Record<TerrainKind, boolean> = {
   barrel: true,
   table: true,
   rubble: false,
+  tent: true,
+  campfire: true, // you can't walk through a fire
+  fence: true,
 };
 
 export interface TerrainCell {
@@ -56,9 +61,9 @@ export interface TerrainFeature {
   h?: number;
 }
 
-export type TerrainTheme = 'wilderness' | 'cave' | 'ruins' | 'crypt';
+export type TerrainTheme = 'wilderness' | 'cave' | 'ruins' | 'crypt' | 'camp';
 
-export const TERRAIN_THEMES: readonly TerrainTheme[] = ['wilderness', 'cave', 'ruins', 'crypt'];
+export const TERRAIN_THEMES: readonly TerrainTheme[] = ['wilderness', 'cave', 'ruins', 'crypt', 'camp'];
 
 // Blocking squares by terrain array, so the pathfinder's many lookups are O(1). Fights clone state, so key on the array.
 const blockedCache = new WeakMap<readonly TerrainCell[], Set<number>>();
@@ -184,13 +189,13 @@ export function generateTerrain(
     }
   };
   /** Broken walls: straight runs of 2-4 squares with the odd gap, as if the rest fell down. */
-  const brokenWalls = (count: number) => {
+  const brokenWalls = (count: number, kind: TerrainKind = 'wall') => {
     for (let c = 0; c < count; c++) {
       const len = rng.int(2, 4);
       const horizontal = rng.next() < 0.5;
       const x0 = rng.int(0, width - 1);
       const y0 = rng.int(0, height - 1);
-      for (let i = 0; i < len; i++) if (rng.next() < 0.85) put(x0 + (horizontal ? i : 0), y0 + (horizontal ? 0 : i), 'wall');
+      for (let i = 0; i < len; i++) if (rng.next() < 0.85) put(x0 + (horizontal ? i : 0), y0 + (horizontal ? 0 : i), kind);
     }
   };
 
@@ -221,6 +226,15 @@ export function generateTerrain(
       scatter(Math.round(area / 55), 'pillar');
       brokenWalls(Math.max(1, Math.round(area / 90)));
       scatter(Math.round(area / 40), 'rubble');
+      break;
+    case 'camp': // tents and a fire or two among stumps, casks and bits of fence
+      scatter(Math.max(2, Math.round(area / 45)), 'tent');
+      scatter(Math.max(1, Math.round(area / 110)), 'campfire');
+      brokenWalls(Math.max(1, Math.round(area / 80)), 'fence');
+      scatter(Math.round(area / 90), 'barrel');
+      clumps(Math.max(1, Math.round(area / 160)), 'tree', 1);
+      scatter(Math.round(area / 100), 'stump');
+      scatter(Math.round(area / 70), 'bush');
       break;
   }
   return [...cells.values()].sort((a, b) => a.y - b.y || a.x - b.x);

@@ -74,6 +74,7 @@ describe('encounters', () => {
     expect(fights.sort()).toEqual(
       [
         'cave-rats', 'cave-rats', 'crypt-dead', 'ruins-crawlers', 'ruins-crawlers', 'shrine-bats', 'shrine-crypt', 'shrine-nave', 'shrine-spiders',
+        'goblin-camp-sentries', 'goblin-camp-main', 'goblin-camp-chief',
         // the worm cave, floor by floor
         'worm-kobold-guard', 'worm-kobold-hall', 'worm-burrows-spiders', 'worm-burrows-bats', 'worm-diggings-dead', 'worm-diggings-ankheg', 'worm-galleries-bones', 'worm-galleries-ghouls', 'worm-lair',
       ].sort(),

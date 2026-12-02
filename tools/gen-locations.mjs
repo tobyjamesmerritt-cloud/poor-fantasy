@@ -30,6 +30,8 @@ const DUNGEON_PROPS = {
   57: { blocked: true, material: 'stone' },
   58: { blocked: true, material: 'stone' },
   59: { blocked: true, material: 'stone' },
+  66: { blocked: true, material: 'wood' }, // tent
+  79: { blocked: true, material: 'wood' }, // palisade
   89: { prop: 'chest' },
 };
 const BATTLE_PROPS = {
@@ -95,6 +97,37 @@ const LOCATIONS = {
     spots: {
       a: { type: 'fight', name: 'Rat Nest', encounter: 'cave-rats', description: 'Red eyes glint in the dark. Rats — big ones!' },
       t: { type: 'text', name: 'Old Campfire', description: 'A cold campfire ringed with gnawed bones. Something has been feeding here.' },
+    },
+  },
+  'goblin-camp': {
+    style: 'town',
+    facing: 'n',
+    rows: [
+      'TTTTTTTTTTTTTTTT',
+      'TTTk........TTTT',
+      'TT..PPPPPPPP..TT',
+      'TT..P.M.bhMP..TT',
+      'TT..P......P..TT',
+      'TT..P.M..a.P.tTT',
+      'TT..P......P..TT',
+      'TT..P.M...cP..TT',
+      'TT..PPPP..PP..TT',
+      'TT............TT',
+      'TT.TT......TT.TT',
+      'TT..T...s..T..TT',
+      'TTTT........TTTT',
+      'TTTT........TTTT',
+      'TTTTTTT@TTTTTTTT',
+      'TTTTTTTXTTTTTTTT',
+    ],
+    spots: {
+      s: { type: 'fight', name: 'Sentry Post', encounter: 'goblin-camp-sentries', description: 'A pair of lookouts doze beside a cold brazier. One of them sees you and screams.' },
+      a: { type: 'fight', name: 'Goblin Camp', encounter: 'goblin-camp-main', description: 'Smoke, tents and the stink of stew. Goblins scramble for their scimitars.' },
+      b: { type: 'fight', name: "Chieftain's Tent", encounter: 'goblin-camp-chief', description: 'The biggest tent is hung with stolen banners. A bugbear rises from a heap of furs, grinning.' },
+      c: { type: 'chest', name: 'Goblin Stores', description: 'A crate of loot, mostly sour apples and stolen candlesticks.' },
+      h: { type: 'chest', name: "Chieftain's Chest", description: 'A strongbox bound in rope. The bugbear kept it close.' },
+      k: { type: 'chest', name: 'Hidden Cache', description: 'Under a bush, a sack the goblins hid from their own chieftain.' },
+      t: { type: 'text', name: 'Scrawled Sign', description: 'A plank nailed to a tree, scrawled in crooked Common: NO HUMANS. THIS MEENS YOU.' },
     },
   },
   'old-keep': {
@@ -364,6 +397,8 @@ function build(id, loc) {
       if (c === '#') s = st.wall();
       else if (c === 'T') s = pick([b(94), b(112)]);
       else if (c === 'W') s = d(31);
+      else if (c === 'P') s = d(79); // palisade
+      else if (c === 'M') s = d(66); // tent
       else if (c === '=') g = d(48);
       else if (c === 'X') {
         g = st.exit;
@@ -390,7 +425,7 @@ function build(id, loc) {
   });
 
   // Every open square must be reachable from the entrance.
-  const open = (x, y) => x >= 0 && y >= 0 && x < W && y < H && !'#TW'.includes(loc.rows[y][x]);
+  const open = (x, y) => x >= 0 && y >= 0 && x < W && y < H && !'#TWPM'.includes(loc.rows[y][x]);
   const seen = new Set([`${entrance.x},${entrance.y}`]);
   const queue = [entrance];
   while (queue.length) {

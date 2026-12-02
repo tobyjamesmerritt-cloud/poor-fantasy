@@ -1,0 +1,52 @@
+{
+  "_note": "Goblin camp: the sentries at the approach (Low, goblins only).",
+  "id": "goblin-camp-sentries",
+  "width": 12,
+  "height": 9,
+  "floor": "meadow-grass",
+  "partyLevel": 1,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "low",
+    "filler": {
+      "monsters": [
+        "goblin-warrior"
+      ],
+      "min": 2,
+      "max": 4
+    }
+  },
+  "terrain": {
+    "theme": "camp",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}
