@@ -31,6 +31,7 @@ const KEY_MAP: Record<string, Command> = {
   KeyV: { type: 'centerView' }, // [V]iew: back to the active unit
   KeyF: { type: 'flee' },
   Backquote: { type: 'openDebug' },
+  F2: { type: 'toggleFog' }, // debug
   // combat actions — the underlined letter on the card buttons
   KeyH: { type: 'combatAction', action: 'dash' },
   KeyO: { type: 'combatAction', action: 'dodge' },
@@ -51,6 +52,7 @@ const SCREEN_KEYS: Record<string, { modes: readonly string[]; command: Command }
   KeyP: { modes: ['location', 'world', 'camp'], command: { type: 'openParty' } }, // [P]arty
   KeyK: { modes: ['location', 'world', 'camp'], command: { type: 'openPack' } }, // pac[K]
   KeyJ: { modes: ['location', 'world', 'camp'], command: { type: 'openJournal' } }, // [J]ournal
+  KeyM: { modes: ['world'], command: { type: 'teleportToCursor' } }, // debug: [M]ove to the cursor
 };
 
 /** Shift + arrow scrolls a big combat board (plain arrows move the unit). Numpad/WASD stay movement-only. */

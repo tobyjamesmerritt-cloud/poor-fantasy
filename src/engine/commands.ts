@@ -18,6 +18,8 @@ export type Command =
   | { type: 'endTurn' }
   | { type: 'combatAction'; action: 'dash' | 'dodge' | 'disengage' | 'escape'; bonus?: boolean } // combat: SRD 5.2 actions besides Attack (bonus: Cunning Action)
   | { type: 'openJournal' } // quest journal (J)
+  | { type: 'toggleFog' } // debug: hide / show fog of war everywhere (F2)
+  | { type: 'teleportToCursor' } // debug: world map — jump to the square under the mouse (M)
   | { type: 'openDebug' } // debug console (About dialog), backtick
   | { type: 'swapWeapon'; ref: string } // combat: draw another weapon (free object interaction)
   | { type: 'useFeature'; feature: 'second-wind' | 'action-surge' | 'lay-on-hands'; targetId?: string } // combat: class features

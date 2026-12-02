@@ -16,6 +16,7 @@ import { takeTreasure } from '../../rules/rewards';
 import * as Phaser from 'phaser';
 import type { Command, CommandBus } from '../../engine/commands';
 import type { GameState } from '../../engine/state';
+import { debugFlags } from '../../engine/debug';
 import type { Rng } from '../../engine/rng';
 import { locationWanderCheck } from '../../rules/wandering';
 import { encounters, locationContent } from '../../content/encounters';
@@ -278,6 +279,11 @@ export class LocationScene extends Phaser.Scene {
         this.showSpotPanel(spotAt(this.map, this.pose.x, this.pose.y));
         break;
       }
+      case 'toggleFog':
+        debugFlags.fogOff = !debugFlags.fogOff;
+        this.explore();
+        this.say(`Debug: fog of war ${debugFlags.fogOff ? 'off' : 'on'}.`);
+        break;
       case 'moveTo': {
         const lockedDoor = doorLocked(spotAt(this.map, cmd.x, cmd.y), this.deps.game.flags);
         if (lockedDoor) {
@@ -539,11 +545,11 @@ export class LocationScene extends Phaser.Scene {
     const seenNow = visibleSquares(this.map, this.pose.x, this.pose.y, sight, !town);
     const mask = markSeen(game.explored?.[id], this.map.width * this.map.height, seenNow);
     game.explored = { ...game.explored, [id]: mask };
-    this.fog.update((x, y) => !isSeen(mask, y * this.map.width + x), FOG_COLOUR);
+    this.fog.update((x, y) => !debugFlags.fogOff && !isSeen(mask, y * this.map.width + x), FOG_COLOUR);
   }
 
   /** Squares still under the fog (click-walking can't aim at or route through them). */
-  private unseen = (x: number, y: number): boolean => !isSeen(this.deps.game.explored?.[this.deps.locationId], y * this.map.width + x);
+  private unseen = (x: number, y: number): boolean => !debugFlags.fogOff && !isSeen(this.deps.game.explored?.[this.deps.locationId], y * this.map.width + x);
 
   /** The party on the overhead map: the leader's icon, with a small arrow on top showing which way they face. */
   private drawArrow(): void {

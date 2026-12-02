@@ -952,7 +952,7 @@ bus.subscribe((cmd) => {
       const n = arg !== undefined && Number.isFinite(Number(arg)) ? Number(arg) : undefined;
       if (verb === 'help' || verb === '') {
         debugNote(
-          'Commands: gold [gp] · xp [n] · heal (everyone full, raises the dead) · fight <encounter> · talk <dialog> · time <hours> · seed <n> (next fight’s dice) · fog · kill (in a fight: all enemies drop).',
+          'Commands: gold [gp] · xp [n] · heal (everyone full, raises the dead) · fight <encounter> · talk <dialog> · time <hours> · seed <n> (next fight’s dice) · fog (reset what is explored) · fog toggle (hide/show the fog, also F2) · M on the world map = move to the cursor · kill (in a fight: all enemies drop).',
         );
         break;
       }
@@ -1013,6 +1013,9 @@ bus.subscribe((cmd) => {
         gameState.time += Math.round(h * 60);
         debugNote(`${h} hour${h === 1 ? '' : 's'} pass.`);
         notices.push(`Debug: ${h} hours pass.`);
+      } else if (verb === 'fog' && arg === 'toggle') {
+        bus.dispatch({ type: 'toggleFog' }); // the map scene flips it and says so
+        debugNote('Fog of war toggled (F2 does the same).');
       } else if (verb === 'fog') {
         gameState.explored = {};
         debugNote('Fog of war reset — every map is unexplored again (except what the party sees right now).');

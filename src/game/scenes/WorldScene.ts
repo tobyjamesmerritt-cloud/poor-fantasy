@@ -8,6 +8,7 @@ import * as Phaser from 'phaser';
 import type { Command, CommandBus, Direction } from '../../engine/commands';
 import { DIRECTION_VECTORS } from '../../engine/commands';
 import type { GameState } from '../../engine/state';
+import { debugFlags } from '../../engine/debug';
 import { assets, cursorCss, spriteTexture } from '../../content/assets';
 import { locationContent } from '../../content/encounters';
 import { statsOf } from '../../content/characters';
@@ -152,6 +153,32 @@ export class WorldScene extends Phaser.Scene {
       case 'leavePlace':
         this.deps.hud.setPlace(null);
         break;
+      case 'toggleFog':
+        debugFlags.fogOff = !debugFlags.fogOff;
+        this.fogDrawn = false;
+        this.explore();
+        this.log.push(`Debug: fog of war ${debugFlags.fogOff ? 'off' : 'on'}.`);
+        this.deps.hud.setLog(this.log);
+        break;
+      case 'teleportToCursor': {
+        // debug: the square under the mouse (the pointer's world position is refreshed for the current camera)
+        const p = this.input.activePointer;
+        p.updateWorldPoint(this.cameras.main);
+        const x = Math.floor(p.worldX / TILE);
+        const y = Math.floor(p.worldY / TILE);
+        if (x < 0 || y < 0 || x >= this.map.width || y >= this.map.height || isBlocked(this.map, x, y)) {
+          this.log.push(`Debug: can't move to (${x}, ${y}).`);
+          this.deps.hud.setLog(this.log);
+          break;
+        }
+        this.pos = { x, y };
+        this.deps.hud.setPlace(null);
+        this.placeToken();
+        this.showRoster();
+        this.log.push(`Debug: moved to (${x}, ${y}).`);
+        this.arrive(true); // sites and locations react as if you had walked there
+        break;
+      }
       case 'encamp': {
         const site = worldCampSite(this.map, this.pos.x, this.pos.y);
         if (!site.ok) {
@@ -258,12 +285,12 @@ export class WorldScene extends Phaser.Scene {
     if (mask === before && this.fogDrawn) return;
     g.explored = { ...g.explored, [WORLD_KEY]: mask };
     this.fogDrawn = true;
-    this.fog.update((x, y) => !isSeen(mask, y * this.map.width + x), FOG_COLOUR);
+    this.fog.update((x, y) => !debugFlags.fogOff && !isSeen(mask, y * this.map.width + x), FOG_COLOUR);
   }
   private fogDrawn = false;
 
   /** Land still under the fog (click-walking can't aim at or route through it). */
-  private unseen = (x: number, y: number): boolean => !isSeen(this.deps.game.explored?.[WORLD_KEY], y * this.map.width + x);
+  private unseen = (x: number, y: number): boolean => !debugFlags.fogOff && !isSeen(this.deps.game.explored?.[WORLD_KEY], y * this.map.width + x);
 
   /**
    * Update status/log for the current square. Walking onto a location with a
