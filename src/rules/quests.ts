@@ -11,7 +11,7 @@
  * hard-coded here.
  */
 import type { Rng } from '../engine/rng';
-import type { Ability, GameState } from '../engine/state';
+import type { Ability, CharacterSheet, GameState } from '../engine/state';
 import { isNight } from './time';
 
 // ---------------------------------------------------------------------------
@@ -51,6 +51,7 @@ export type Action =
   | { fight: string; difficulty?: Difficulty; tweaks?: FightTweaks; onWin?: Action[]; onLose?: Action[]; onFlee?: Action[] }
   | { enter: string } // go into a location (e.g. a building's interior)
   | { time: number } // minutes pass
+  | { partySave: { ability: Ability; dc: number; lose: number } } // every conscious member rolls a saving throw; each failure costs `lose` (0–1) of their maximum HP, never below 1 — nobody dies
   | { revive: 'fallen' }; // every dead or unconscious party member is back on their feet with 1 HP (a quest reward)
 
 export interface SkillCheck {
@@ -196,6 +197,8 @@ export interface ActionContext {
   /** "random:table:<id>" — a whole loot table (coins and items). */
   lootTable?: (id: string, rng: Rng) => { coins: number; items: Record<string, number> };
   itemName: (ref: string) => string;
+  /** A character's saving throw bonuses and maximum HP (for `partySave`). */
+  partyStats?: (sheet: CharacterSheet) => { saves: Record<Ability, number>; maxHp: number };
 }
 
 export interface ActionResult {
@@ -277,6 +280,28 @@ export function run(g: GameState, actions: readonly Action[] | undefined, ctx: A
       });
     } else if ('enter' in a) out.requests.push({ kind: 'enter', location: a.enter });
     else if ('time' in a) g.time += a.time;
+    else if ('partySave' in a) {
+      const s = a.partySave;
+      for (const p of g.party) {
+        if (p.dead || p.hp <= 0) continue; // the fallen are carried across
+        const sheet = g.roster.find((r) => r.id === p.id);
+        const stats = sheet && ctx.partyStats?.(sheet);
+        if (!sheet || !stats) continue;
+        const name = sheet.name;
+        const bonus = stats.saves[s.ability];
+        const d20 = ctx.rng.int(1, 20);
+        const total = d20 + bonus;
+        const sign = bonus >= 0 ? '+' : '−';
+        const head = `🎲 ${name}: ${d20} ${sign} ${Math.abs(bonus)} = ${total} vs DC ${s.dc}`;
+        if (total >= s.dc) {
+          out.log.push(`${head} — steady!`);
+          continue;
+        }
+        const loss = Math.min(p.hp - 1, Math.max(1, Math.round(stats.maxHp * s.lose)));
+        p.hp -= loss;
+        out.log.push(`${head} — ${name} slips and loses ${loss} HP.`);
+      }
+    }
     else if ('revive' in a) {
       const names: string[] = [];
       for (const p of g.party) {
@@ -452,6 +477,7 @@ export function validateQuests(data: QuestData, known: { encounters: string[]; l
         checkActions(a.onLose, where);
         checkActions(a.onFlee, where);
       }
+      if ('partySave' in a && !(a.partySave.dc > 0 && a.partySave.lose >= 0 && a.partySave.lose <= 1)) errors.push(`${where}: partySave needs a dc and a lose fraction from 0 to 1`);
       if ('enter' in a && !known.locations.includes(a.enter)) errors.push(`${where}: unknown location "${a.enter}"`);
       for (const ref of ['give' in a ? a.give : '', 'take' in a ? a.take : '', 'buy' in a ? a.buy : '']) {
         if (ref && !ref.startsWith('random:') && !known.isItem(ref)) errors.push(`${where}: unknown item "${ref}"`);

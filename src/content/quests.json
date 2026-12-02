@@ -50,6 +50,23 @@
   },
 
   "dialogs": {
+    "stepping-stones": {
+      "showParty": true,
+      "entry": [{ "node": "meet" }],
+      "nodes": {
+        "meet": {
+          "text": "The river runs shallow and fast here. A line of flat, mossy stones stretches toward the far bank, close enough to jump between and wet enough to regret it. Do you try to scramble across?",
+          "choices": [
+            { "text": "Yes — scramble across.", "do": [{ "partySave": { "ability": "dex", "dc": 12, "lose": 0.25 } }], "next": "across" },
+            { "text": "No — leave the stones alone." }
+          ]
+        },
+        "across": {
+          "do": [{ "set": "stones:crossed" }, { "give": "random:table:pocket-change" }],
+          "text": "Wet, breathless, and mostly in one piece, you reach the far bank. A drowned traveller's pack is snagged in the reeds, and you fish it out."
+        }
+      }
+    },
     "wander-ogre": {
       "sprite": "cyclops",
       "showParty": true,
@@ -530,7 +547,8 @@
     { "at": "site:troll", "dialog": "troll", "when": { "not": { "quest": "troll", "stage": "done" } } },
     { "at": "site:bridge", "dialog": "troll", "when": { "not": { "quest": "troll", "stage": "done" } } },
     { "at": "site:worm-cave", "do": [{ "enter": "worm-cave-1" }] },
-    { "at": "site:goblin-camp", "do": [{ "enter": "goblin-camp" }] }
+    { "at": "site:goblin-camp", "do": [{ "enter": "goblin-camp" }] },
+    { "at": "site:stepping-stones", "dialog": "stepping-stones", "when": { "not": { "flag": "stones:crossed" } } }
   ],
 
   "sites": {

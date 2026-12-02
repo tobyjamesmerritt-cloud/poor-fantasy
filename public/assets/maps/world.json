@@ -401,6 +401,34 @@
                  "width":16,
                  "x":192,
                  "y":384
+                }, 
+                {
+                 "height":16,
+                 "id":12,
+                 "name":"Stepping Stones",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"description",
+                         "type":"string",
+                         "value":"A line of mossy stones crosses the river."
+                        }, 
+                        {
+                         "name":"hidden",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"siteId",
+                         "type":"string",
+                         "value":"stepping-stones"
+                        }],
+                 "rotation":0,
+                 "type":"site",
+                 "visible":true,
+                 "width":16,
+                 "x":240,
+                 "y":432
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -409,7 +437,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":12,
+ "nextobjectid":13,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

@@ -39,6 +39,10 @@ export const questContext = (rng: Rng): ActionContext => ({
   loot: (kind, r) => rollLoot(kind, r, characterData),
   lootTable: (id, r) => rollTreasure(id, r),
   itemName,
+  partyStats: (sheet) => {
+    const d = derive(sheet);
+    return { saves: d.saves, maxHp: d.hp };
+  },
 });
 
 /** A character's bonus for an ability check: modifier, + Proficiency Bonus if their background gives the skill (SRD 5.2). */

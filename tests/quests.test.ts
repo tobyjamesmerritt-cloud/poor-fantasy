@@ -282,3 +282,60 @@ describe('dialog pictures (DND-63/69)', () => {
     expect(validateQuests(data, known).some((e) => e.includes('picture id'))).toBe(true);
   });
 });
+
+describe('the stepping stones (a saving throw for everyone)', () => {
+  /** The ready-made party at full health. */
+  const hale = (): GameState => {
+    const g = fresh();
+    g.party = g.roster.map((r) => ({ id: r.id, hp: ctx().partyStats!(r).maxHp, hitDice: 1, dead: false, wakesAt: null }));
+    return g;
+  };
+  const save = { partySave: { ability: 'dex' as const, dc: 12, lose: 0.25 } };
+
+  it('is a hidden site on the world map that asks "do you try?" until you have crossed', () => {
+    const g = hale();
+    expect(hooksAt(g, questData, 'site:stepping-stones')).toHaveLength(1);
+    const t = talk(g, 'stepping-stones');
+    expect(visibleChoices(g, questData, t).map((c) => c.text)).toEqual(['Yes — scramble across.', 'No — leave the stones alone.']);
+    g.flags['stones:crossed'] = true;
+    expect(hooksAt(g, questData, 'site:stepping-stones')).toHaveLength(0);
+  });
+
+  it('each member rolls: a pass costs nothing, a failure costs a quarter of their maximum HP', () => {
+    const g = hale();
+    const max = g.party.map((p) => ctx().partyStats!(g.roster.find((r) => r.id === p.id)!).maxHp);
+    // first member rolls a 1 (fails), everyone else a 20 (passes)
+    const r = run(g, [save], { ...ctx(scripted([1, ...Array(g.party.length - 1).fill(20)])) });
+    expect(r.log).toHaveLength(g.party.length);
+    expect(r.log[0]).toMatch(/slips and loses/);
+    expect(g.party[0].hp).toBe(max[0] - Math.max(1, Math.round(max[0] * 0.25)));
+    g.party.slice(1).forEach((p, i) => expect(p.hp).toBe(max[i + 1]));
+  });
+
+  it('nobody dies: the loss never takes anyone below 1 HP, and the fallen are skipped', () => {
+    const g = hale();
+    g.party[0].hp = 2;
+    g.party[1].hp = 0; // unconscious
+    const before = g.party[1].hp;
+    const r = run(g, [save], { ...ctx(scripted(Array(g.party.length).fill(1))) }); // everyone fails
+    expect(g.party[0].hp).toBe(1);
+    expect(g.party[1].hp).toBe(before);
+    expect(g.party.every((p) => !p.dead && (p.hp >= 1 || p === g.party[1]))).toBe(true);
+    expect(r.log.some((l) => l.includes(g.roster[1].name))).toBe(false);
+  });
+
+  it('a Dexterity save adds the character\'s own bonus (proficient saves add the Proficiency Bonus)', () => {
+    const rogue = pregens.find((p) => p.classId === 'rogue')!;
+    const fighter = pregens.find((p) => p.classId === 'fighter')!;
+    const s = (sheet: typeof rogue) => ctx().partyStats!(sheet).saves.dex;
+    expect(s(rogue)).toBeGreaterThan(s(fighter)); // Rogues are proficient in Dexterity saves
+  });
+
+  it('crossing sets the flag and pays out a little loot', () => {
+    const g = hale();
+    const t = talk(g, 'stepping-stones');
+    const r = pick(g, t, 'Yes'); // pass or fail, you get across
+    expect(r.next?.node).toBe('across');
+    expect(g.flags['stones:crossed']).toBe(true);
+  });
+});
