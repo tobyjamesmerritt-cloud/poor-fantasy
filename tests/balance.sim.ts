@@ -10,7 +10,7 @@ import { it } from 'vitest';
 import { createRng } from '../src/engine/rng';
 import { activeUnit, chebyshev, endTurn, featureOptions, isDown, isUp, planMoveTo, reachableSquares, startCombat, step, useFeature } from '../src/rules/combat';
 import { DIRECTION_VECTORS, type Direction } from '../src/engine/commands';
-import { buildUnits, encounters, encounterXp, resolveEncounter } from '../src/content/encounters';
+import { buildTerrain, buildUnits, encounters, encounterXp, resolveEncounter } from '../src/content/encounters';
 import { membersOf, pregens, spells, characterData } from '../src/content/characters';
 import { averageHitDie } from '../src/rules/character';
 import type { FightTweaks } from '../src/rules/quests';
@@ -37,7 +37,8 @@ for (const r of runs) it(`balance: ${r.label ?? r.id} L${r.level}`, () => {
   let wins = 0, dead = 0, down = 0, rounds = 0;
   for (let seed = 0; seed < N; seed++) {
     const rng = createRng(seed);
-    const s = startCombat(rng, 12, 9, buildUnits(def, members, undefined, 0, r.tweaks));
+    const units = buildUnits(def, members, undefined, 0, r.tweaks);
+    const s = startCombat(rng, def.width, def.height, units, undefined, undefined, undefined, undefined, buildTerrain(def, units, createRng((seed ^ 0x7e44a1) >>> 0))); // same field as the game: terrain from its own seeded stream
     for (let t = 0; t < 400 && s.outcome === 'ongoing'; t++) {
       const u = activeUnit(s);
       const foes = s.units.filter((e) => e.side === 'enemy' && isUp(e)).sort((a, b) => chebyshev(u, a) - chebyshev(u, b));

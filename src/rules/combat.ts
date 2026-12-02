@@ -23,6 +23,7 @@ import type { Rng } from '../engine/rng';
 import type { Ability } from '../engine/state';
 import { resolveAttack } from './attack';
 import { areaSquares, type SpellDef } from './spells';
+import { blocksMove, type TerrainCell } from './terrain';
 import type { CombatFeatures, FeatureId } from './features';
 
 export type Side = 'party' | 'enemy';
@@ -244,6 +245,7 @@ export interface CombatState {
   objectUsed?: boolean; // this turn's free object interaction (drawing another weapon)
   packWeapons?: Record<string, number>; // spare weapons in the party pack, by gear ref
   surged?: boolean; // Action Surge used this turn
+  terrain?: TerrainCell[]; // trees, rocks, water, bridges…: see rules/terrain.ts (absent = open ground)
   log: string[];
   /** Ids of units an attack missed (or was parried against), in order — the scene floats a "Miss" for each new one. Display only. */
   misses?: string[];
@@ -274,7 +276,11 @@ export function startCombat(
   potions = 0,
   scrolls: Record<string, number> = {},
   packWeapons: Record<string, number> = {},
+  terrain: TerrainCell[] = [],
 ): CombatState {
+  for (const u of units) {
+    if (blocksMove(terrain, u.x, u.y)) throw new Error(`${u.name} starts on impassable terrain at (${u.x},${u.y})`);
+  }
   const rolled = units.map((u) => ({ id: u.id, init: rollD20(rng).kept + u.initBonus, tie: u.initBonus }));
   rolled.sort((a, b) => b.init - a.init || b.tie - a.tie);
   const state: CombatState = {
@@ -293,6 +299,7 @@ export function startCombat(
     potions,
     scrolls: { ...scrolls },
     packWeapons: { ...packWeapons },
+    ...(terrain.length ? { terrain } : {}),
     log: ['Roll for initiative! ' + rolled.map((r) => `${nameOf(units, r.id)} ${r.init}`).join(', ')],
   };
   beginTurn(state, rng);
@@ -314,6 +321,12 @@ export function unitById(state: CombatState, id: string): Unit {
 export function unitAt(state: CombatState, x: number, y: number): Unit | undefined {
   return state.units.find((u) => (isUp(u) || isDown(u)) && onField(u) && u.x === x && u.y === y);
 }
+
+/** Terrain nobody can enter: trees, rocks, deep water (rules/terrain.ts). */
+export const isBlocked = (state: CombatState, x: number, y: number): boolean => blocksMove(state.terrain, x, y);
+
+/** A square nothing can step onto: a creature is standing there, or terrain blocks it. */
+const isTaken = (state: CombatState, x: number, y: number): boolean => !!unitAt(state, x, y) || isBlocked(state, x, y);
 
 /**
  * Move the active unit one square. Moving into an enemy attacks it; moving
@@ -338,6 +351,7 @@ export function step(state: CombatState, rng: Rng, dir: Direction): boolean {
     flee(state, rng);
     return true;
   }
+  if (isBlocked(state, nx, ny)) return false;
 
   const occupant = unitAt(state, nx, ny);
   if (occupant) {
@@ -569,7 +583,7 @@ function drop(state: CombatState, carrier: Unit): void {
   for (let r = 0; r <= Math.max(state.width, state.height); r++) {
     for (let y = carrier.y - r; y <= carrier.y + r; y++) {
       for (let x = carrier.x - r; x <= carrier.x + r; x++) {
-        if (x < 0 || y < 0 || x >= state.width || y >= state.height || unitAt(state, x, y)) continue;
+        if (x < 0 || y < 0 || x >= state.width || y >= state.height || isTaken(state, x, y)) continue;
         Object.assign(carried, { x, y });
         state.log.push(`${carried.name} is put down.`);
         return;
@@ -1491,7 +1505,7 @@ function runAway(state: CombatState, rng: Rng, u: Unit): void {
     for (const [dir, [dx, dy]] of Object.entries(DIRECTION_VECTORS) as [Direction, readonly [number, number]][]) {
       const nx = u.x + dx;
       const ny = u.y + dy;
-      if (nx < 0 || ny < 0 || nx >= state.width || ny >= state.height || unitAt(state, nx, ny)) continue;
+      if (nx < 0 || ny < 0 || nx >= state.width || ny >= state.height || isTaken(state, nx, ny)) continue;
       const sc = edgeDist(nx, ny) * 10 - Math.min(99, ...foes.map((f) => chebyshev({ x: nx, y: ny }, f)));
       if (sc < bestScore) {
         bestScore = sc;
@@ -1526,7 +1540,7 @@ function bestStepToward(state: CombatState, u: Unit, target: Unit): Direction | 
         const nx = p.x + dx;
         const ny = p.y + dy;
         const k = key(nx, ny);
-        if (nx < 0 || ny < 0 || nx >= W || ny >= state.height || seen.has(k) || unitAt(state, nx, ny)) continue;
+        if (nx < 0 || ny < 0 || nx >= W || ny >= state.height || seen.has(k) || isTaken(state, nx, ny)) continue;
         seen.add(k);
         const d = p.x === u.x && p.y === u.y ? dir : first.get(key(p.x, p.y))!;
         if (chebyshev({ x: nx, y: ny }, target) === 1) return d;
@@ -1545,7 +1559,7 @@ function greedyStepToward(state: CombatState, u: Unit, target: Unit): Direction 
   for (const [dir, [dx, dy]] of Object.entries(DIRECTION_VECTORS) as [Direction, readonly [number, number]][]) {
     const nx = u.x + dx;
     const ny = u.y + dy;
-    if (nx < 0 || ny < 0 || nx >= state.width || ny >= state.height || unitAt(state, nx, ny)) continue;
+    if (nx < 0 || ny < 0 || nx >= state.width || ny >= state.height || isTaken(state, nx, ny)) continue;
     const d = Math.max(Math.abs(target.x - nx), Math.abs(target.y - ny));
     if (d < bestDist) {
       bestDist = d;
@@ -1590,7 +1604,7 @@ function searchMoves(state: CombatState): Map<number, PathNode> {
         const ny = p.y + dy;
         const nk = key(nx, ny);
         if (nx < 0 || ny < 0 || nx >= state.width || ny >= state.height) continue;
-        if (nodes.has(nk) || unitAt(state, nx, ny)) continue;
+        if (nodes.has(nk) || isTaken(state, nx, ny)) continue;
         nodes.set(nk, { x: nx, y: ny, cost, prev: k, dir });
         next.push(nk);
       }

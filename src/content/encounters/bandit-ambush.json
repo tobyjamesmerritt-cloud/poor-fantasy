@@ -48,5 +48,12 @@
       "min": 2,
       "max": 6
     }
+  },
+  "terrain": {
+    "theme": "wilderness",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
   }
 }

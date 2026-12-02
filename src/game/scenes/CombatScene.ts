@@ -41,7 +41,7 @@ import { playSound } from '../../audio/sound';
 import { hitCue, spellCue } from '../../audio/cues';
 import { spells } from '../../content/characters';
 import { assets, cellSize, cursorCss, spriteScale, spriteTexture } from '../../content/assets';
-import { VIEW, buildUnits, encounters, type EncounterDef, type PartyMemberDef, resolveEncounter } from '../../content/encounters';
+import { VIEW, buildTerrain, buildUnits, encounters, type EncounterDef, type PartyMemberDef, resolveEncounter } from '../../content/encounters';
 import type { FightTweaks } from '../../rules/quests';
 import type { ActiveCard, Hud } from '../../ui/hud';
 import type { PrefsStore } from '../../ui/prefs';
@@ -160,7 +160,10 @@ export class CombatScene extends Phaser.Scene {
 
   create(): void {
     this.rng = createRng(this.deps.seed);
-    this.state = startCombat(this.rng, this.enc.width, this.enc.height, buildUnits(this.enc, this.deps.members, this.deps.party, this.deps.now ?? 0, this.deps.tweaks), this.deps.prefs.get().difficulty, this.deps.potions ?? 0, this.deps.scrolls ?? {}, this.deps.packWeapons ?? {});
+    const units = buildUnits(this.enc, this.deps.members, this.deps.party, this.deps.now ?? 0, this.deps.tweaks);
+    // The field's layout has its own random stream (same seed → same trees), so the dice are untouched by it.
+    const terrain = buildTerrain(this.enc, units, createRng((this.deps.seed ^ 0x7e44a1) >>> 0));
+    this.state = startCombat(this.rng, this.enc.width, this.enc.height, units, this.deps.prefs.get().difficulty, this.deps.potions ?? 0, this.deps.scrolls ?? {}, this.deps.packWeapons ?? {}, terrain);
     // The canvas shows VIEW squares; bigger boards (up to MAX_BOARD) scroll under the camera.
     this.cameras.main.setZoom(1).setScroll(0, 0).setBounds(0, 0, this.state.width * TILE, this.state.height * TILE);
     this.lastActive = '';
@@ -170,6 +173,7 @@ export class CombatScene extends Phaser.Scene {
     this.deps.hud.setCombatControls(true);
     this.deps.hud.setPlace(null);
     this.drawFloor();
+    this.drawTerrain();
     this.grid = this.add.graphics().setDepth(0.5);
     this.drawGrid();
     this.ants = this.add.graphics().setDepth(0.6);
@@ -255,6 +259,19 @@ export class CombatScene extends Phaser.Scene {
         const frame = floor.frames[tileHash(x, y) % floor.frames.length];
         this.add.image(x * TILE, y * TILE, floor.sheet, frame).setOrigin(0).setScale(spriteScale(floor.sheet));
       }
+    }
+  }
+
+  /** Trees, rocks, water and bridges (assets.json `terrain`), over the floor and under the units. Bridges are laid over water. */
+  private drawTerrain(): void {
+    for (const c of this.state.terrain ?? []) {
+      const draw = (kind: string, depth: number) => {
+        const def = assets.terrain[kind];
+        const frame = def.frames[tileHash(c.x * 7 + 3, c.y * 5 + 1) % def.frames.length]; // cosmetic variety, deliberately not the game Rng
+        this.add.image(c.x * TILE, c.y * TILE, def.sheet, frame).setOrigin(0).setScale(spriteScale(def.sheet)).setDepth(depth);
+      };
+      if (c.kind === 'bridge' || c.kind === 'bridge-v') draw('water', 0.2);
+      draw(c.kind, 0.3);
     }
   }
 

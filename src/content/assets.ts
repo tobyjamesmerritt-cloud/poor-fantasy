@@ -3,6 +3,7 @@
  * Validation runs at load so a typo in a frame number or sheet key fails
  * loudly at startup instead of rendering a blank square.
  */
+import { TERRAIN_KINDS } from '../rules/terrain';
 import raw from './assets.json';
 
 export interface SheetDef {
@@ -45,6 +46,8 @@ export interface AssetManifest {
   /** Pictures by dialog `picture` id; resolved before the git-ignored `local/pictures/`. */
   pictures: Record<string, PictureDef>;
   floors: Record<string, FloorDef>;
+  /** Combat terrain by kind (rules/terrain.ts): trees, rocks, water, bridges. Several frames = visual variety. */
+  terrain: Record<string, FloorDef>;
   cursors: Record<string, CursorDef>;
 }
 
@@ -66,6 +69,12 @@ export function validateManifest(m: AssetManifest): AssetManifest {
   for (const [k, f] of Object.entries(m.floors)) {
     if (f.frames.length === 0) errors.push(`floor "${k}": no frames`);
     f.frames.forEach((fr) => checkRef(`floor "${k}"`, f.sheet, fr));
+  }
+  for (const k of TERRAIN_KINDS) if (!m.terrain[k]) errors.push(`terrain "${k}": missing`);
+  for (const [k, f] of Object.entries(m.terrain)) {
+    if (!(TERRAIN_KINDS as readonly string[]).includes(k)) errors.push(`terrain "${k}": unknown kind`);
+    if (f.frames.length === 0) errors.push(`terrain "${k}": no frames`);
+    f.frames.forEach((fr) => checkRef(`terrain "${k}"`, f.sheet, fr));
   }
   if (!m.cursors.default) errors.push('cursors.default is required');
   if (errors.length) throw new Error('Invalid assets.json:\n- ' + errors.join('\n- '));

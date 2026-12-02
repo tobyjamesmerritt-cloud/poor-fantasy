@@ -5,7 +5,9 @@
  * letter suffixes ("Giant Rat A", "Giant Rat B").
  */
 import { parseDice } from '../engine/dice';
+import type { Rng } from '../engine/rng';
 import { freeLeft, slotsLeft } from '../rules/spells';
+import { expandFeatures, generateTerrain, TERRAIN_BLOCKS, TERRAIN_KINDS, type TerrainCell, type TerrainFeature, type TerrainTheme } from '../rules/terrain';
 import { usesLeft } from '../rules/features';
 import type { Difficulty, FightTweaks } from '../rules/quests';
 import { fightBudget, fillerCount, fillerSquares, XP_BUDGET } from '../rules/scaling';
@@ -61,6 +63,22 @@ export interface EncounterDef {
   partyStart: { x: number; y: number }[]; // one square per party member, in party order
   enemies: { monster: string; x: number; y: number }[]; // fixed layout (empty when `scaling` places them)
   scaling?: ScalingDef;
+  terrain?: TerrainDef;
+}
+
+/**
+ * What stands on the battlefield (DND-79). Both parts are optional and combine:
+ * `features` is a hand-authored layout (a precise map, e.g. the troll bridge) and
+ * `theme` has the seeded generator scatter more around it (random encounters).
+ * Units, `features` and `partyStart` are all written for the visible 12x9 field;
+ * `pad` then grows the board by that many squares on each side (so the fight
+ * happens in the middle of a larger, scrolling field) and shifts everything to match.
+ * Features may reach into the padding with negative or past-the-edge coordinates.
+ */
+export interface TerrainDef {
+  theme?: TerrainTheme;
+  pad?: { x: number; y: number };
+  features?: TerrainFeature[];
 }
 
 /**
@@ -106,6 +124,33 @@ export interface FightContext {
 
 /** The concrete monsters for this party. Fixed encounters come back unchanged. */
 export function resolveEncounter(e: EncounterDef, ctx: FightContext = { partySize: 6, level: 1 }): EncounterDef {
+  return padBoard(placeMonsters(e, ctx));
+}
+
+/** Grow the board by `terrain.pad` on every side and shift everything on it (units, authored terrain); the pad is then spent. */
+function padBoard(e: EncounterDef): EncounterDef {
+  const pad = e.terrain?.pad;
+  if (!pad || (!pad.x && !pad.y)) return e;
+  const at = <T extends { x: number; y: number }>(p: T): T => ({ ...p, x: p.x + pad.x, y: p.y + pad.y });
+  return {
+    ...e,
+    width: e.width + 2 * pad.x,
+    height: e.height + 2 * pad.y,
+    partyStart: e.partyStart.map(at),
+    enemies: e.enemies.map(at),
+    scaling: e.scaling && { ...e.scaling, fixed: e.scaling.fixed?.map(at) },
+    terrain: { ...e.terrain, pad: undefined, features: e.terrain?.features?.map(at) },
+  };
+}
+
+/** The terrain for a fight: authored features, plus whatever the theme's generator adds (seeded, so a replay is the same field). Units' squares stay open. */
+export function buildTerrain(e: EncounterDef, units: readonly { x: number; y: number }[], rng: Rng): TerrainCell[] {
+  const fixed = expandFeatures(e.terrain?.features, e.width, e.height);
+  if (!e.terrain?.theme) return fixed;
+  return generateTerrain(rng, e.terrain.theme, e.width, e.height, units, fixed);
+}
+
+function placeMonsters(e: EncounterDef, ctx: FightContext): EncounterDef {
   const s = e.scaling;
   if (!s) return e;
   const fixed = s.fixed ?? [];
@@ -117,7 +162,8 @@ export function resolveEncounter(e: EncounterDef, ctx: FightContext = { partySiz
   // House rule: never more monsters than the party has characters (action economy hurts most at low levels).
   const cap = Math.max(1, Math.round(ctx.partySize * Math.min(1, ctx.share ?? 1)));
   const n = Math.min(fillerCount(budget, fixedXp, avg, s.filler.min, s.filler.max), Math.max(0, cap - fixed.length));
-  const spots = fillerSquares(e.width, e.height, [...fixed, ...e.partyStart], n);
+  const walls = expandFeatures(e.terrain?.features, e.width, e.height).filter((c) => TERRAIN_BLOCKS[c.kind]); // authored trees, rivers: nobody spawns in them
+  const spots = fillerSquares(e.width, e.height, [...fixed, ...e.partyStart, ...walls], n);
   return { ...e, enemies: [...fixed, ...spots.map((p, i) => ({ monster: pool[i % pool.length], ...p }))] };
 }
 
@@ -250,6 +296,7 @@ export function buildUnits(
   const occupy = (x: number, y: number, who: string) => {
     if (x < 0 || y < 0 || x >= e.width || y >= e.height) errors.push(`${who} is off the map at (${x},${y})`);
     if (seen.has(`${x},${y}`)) errors.push(`${who} overlaps another unit at (${x},${y})`);
+    if (walls.has(`${x},${y}`)) errors.push(`${who} stands on impassable terrain at (${x},${y})`);
     seen.add(`${x},${y}`);
   };
   if (members.length > e.partyStart.length) {
@@ -260,6 +307,8 @@ export function buildUnits(
     errors.push(`board must be 1x1 to ${MAX_BOARD.width}x${MAX_BOARD.height}, got ${e.width}x${e.height}`);
   }
   if (!assets.floors[e.floor]) errors.push(`unknown floor "${e.floor}"`);
+  for (const f of e.terrain?.features ?? []) if (!TERRAIN_KINDS.includes(f.kind)) errors.push(`unknown terrain "${f.kind}"`);
+  const walls = new Set(expandFeatures(e.terrain?.features, e.width, e.height).filter((c) => TERRAIN_BLOCKS[c.kind]).map((c) => `${c.x},${c.y}`));
 
   const partyUnits: Unit[] = [];
   members.forEach((p, i) => {

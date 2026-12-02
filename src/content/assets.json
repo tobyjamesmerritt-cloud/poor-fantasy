@@ -328,6 +328,17 @@
       ]
     }
   },
+  "terrain": {
+    "tree": { "sheet": "battle", "frames": [94, 94, 112, 228] },
+    "deadtree": { "sheet": "battle", "frames": [229] },
+    "rock": { "sheet": "battle", "frames": [212] },
+    "stump": { "sheet": "battle", "frames": [209] },
+    "bush": { "sheet": "battle", "frames": [5] },
+    "log": { "sheet": "battle", "frames": [247] },
+    "water": { "sheet": "battle", "frames": [37, 38] },
+    "bridge": { "sheet": "battle", "frames": [130] },
+    "bridge-v": { "sheet": "battle", "frames": [166] }
+  },
   "cursors": {
     "default": {
       "url": "assets/ui/cursors/gauntlet_point.png",

@@ -29,6 +29,7 @@ import {
   healUnit,
   hitRiders,
   hurt,
+  isBlocked,
   isDown,
   isUp,
   onField,
@@ -381,7 +382,7 @@ export function validTargets(state: CombatState, spells: Spells, spellId: string
     case 'direction':
       return all.filter((p) => p.x !== u.x || p.y !== u.y);
     case 'square':
-      return all.filter((p) => chebyshev(u, p) <= t.range && chebyshev(u, p) > 0 && !unitAt(state, p.x, p.y));
+      return all.filter((p) => chebyshev(u, p) <= t.range && chebyshev(u, p) > 0 && !unitAt(state, p.x, p.y) && !isBlocked(state, p.x, p.y));
     case 'self':
       return [{ x: u.x, y: u.y }];
   }
