@@ -7,6 +7,8 @@ export const VALUABLE_ICON: Record<string, string> = {
   'small-garnet': 'item-garnet',
   'gold-locket': 'item-gold',
   moonstone: 'item-moonstone',
+  amethyst: 'item-gem',
+  'gilded-chalice': 'item-gold',
 };
 export const MISC_ICON: Record<string, string> = { 'spigot-parts': 'item-crate' };
 

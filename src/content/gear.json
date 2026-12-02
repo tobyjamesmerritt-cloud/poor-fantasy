@@ -232,7 +232,9 @@
     "silver-ring": { "name": "Silver ring", "description": "A plain silver band.", "cost": 1000 },
     "small-garnet": { "name": "Small garnet", "description": "A dark red gemstone the size of a pea.", "cost": 1000 },
     "gold-locket": { "name": "Gold locket", "description": "A gold locket on a fine chain; the portrait inside has faded.", "cost": 2500 },
-    "moonstone": { "name": "Polished moonstone", "description": "A milky gemstone with a blue sheen.", "cost": 5000 }
+    "moonstone": { "name": "Polished moonstone", "description": "A milky gemstone with a blue sheen.", "cost": 5000 },
+    "amethyst": {"name": "Amethyst", "description": "A deep purple gemstone, cut and polished.", "cost": 10000},
+    "gilded-chalice": {"name": "Gilded chalice", "description": "A heavy chalice worked in gold leaf; a lord's or a priest's once.", "cost": 25000}
   },
   "misc": {
     "spigot-parts": {

@@ -69,3 +69,43 @@ describe('loot tables (DND-74)', () => {
     expect(describeHaul({ coins: 1234, items: { 'valuable:silver-ring': 2 } })).toBe('12 gp 3 sp 4 cp, 2 × Silver ring');
   });
 });
+
+describe('guaranteed prizes and the retuned hoards (DND-96)', () => {
+  it('"always" entries are given on every roll, on top of the weighted ones', () => {
+    const tables = {
+      boss: { coins: [10, 10] as [number, number], rolls: 1, entries: [{ item: 'x', weight: 1 }], always: [{ item: 'prize' }, { item: 'table:extra', count: 2 }] },
+      extra: { coins: [1, 1] as [number, number], entries: [{ item: 'y', weight: 1 }] },
+    };
+    // coins 10; weighted pick 1 (x); table:extra twice: coins 2 then 1, pick 1 (y) each
+    const h = rollTable('boss', tables, scripted([10, 1, 2, 1, 1, 1]), (k) => k);
+    expect(h).toEqual({ coins: 13, items: { x: 1, prize: 1, y: 2 } });
+  });
+
+  it('validation checks "always" items and tables too', () => {
+    const errs = validateLoot({ a: { entries: [{ item: 'ok', weight: 1 }], always: [{ item: 'nope' }, { item: 'table:zzz' }] } }, (r) => r === 'ok');
+    expect(errs.join('\n')).toMatch(/unknown always item "nope"/);
+    expect(errs.join('\n')).toMatch(/unknown table "zzz"/);
+  });
+
+  it('bosses always drop a real prize: the worm a +1 weapon and a greater healing potion, the others a magic item', () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const worm = rollTreasure('worm-hoard', createRng(seed));
+      expect(Object.keys(worm.items).some((r) => r.startsWith('weapon:') && r.endsWith('+1')), `worm seed ${seed}`).toBe(true);
+      expect(worm.items['consumable:potion-of-healing-greater'] ?? 0).toBeGreaterThanOrEqual(1);
+      expect(worm.coins).toBeGreaterThanOrEqual(200_000); // 2,000 gp and up: a CR 8 hoard is worth a dungeon
+      for (const id of ['owlbear-den', 'warden-vault']) {
+        const h = rollTreasure(id, createRng(seed));
+        expect(h.coins, id).toBeGreaterThanOrEqual(30_000);
+        const magic = Object.keys(h.items).some((r) => r.endsWith('+1') || r.startsWith('scroll:') || r === 'consumable:potion-of-healing-greater');
+        expect(magic, `${id} seed ${seed}`).toBe(true);
+      }
+    }
+  });
+
+  it('chest tiers climb: more coin each tier, and the lowest still pays at least 30 gp', () => {
+    const avg = (id: string) => Array.from({ length: 200 }, (_, s) => rollTreasure(id, createRng(s)).coins).reduce((a, b) => a + b, 0) / 200;
+    expect(avg('chest-3')).toBeGreaterThan(avg('chest-1') * 1.5);
+    expect(avg('chest-5')).toBeGreaterThan(avg('chest-3') * 1.5);
+    expect(lootTables['chest-1'].coins![0]).toBeGreaterThanOrEqual(3000);
+  });
+});
