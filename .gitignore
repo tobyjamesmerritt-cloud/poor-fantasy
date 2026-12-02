@@ -11,3 +11,13 @@ local/
 # Art originals kept next to the repo clone (C:\Users\tobym\Documents\poor-fantasy\assets) — never commit
 /assets/
 /art-originals/
+
+# Local clutter — archives, Windows shortcuts, scratch, machine settings (DND housekeeping)
+*.zip
+*.7z
+*.rar
+*.lnk
+*.url
+/temp/
+/poor-fantasy/
+.claude/settings.local.json
