@@ -1030,6 +1030,7 @@
     "type": "monstrosity",
     "size": "medium",
     "sprite": "slime",
+    "treasure": "basilisk-hoard",
     "cr": "3",
     "xp": 700,
     "ac": 15,
@@ -1066,9 +1067,11 @@
     ],
     "abilities": [
       {
-        "kind": "petrifying-gaze",
+        "kind": "gaze",
         "name": "Petrifying Gaze",
-        "planned": true
+        "range": 30,
+        "save": "con",
+        "dc": 12
       }
     ]
   },

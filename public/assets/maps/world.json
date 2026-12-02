@@ -485,6 +485,29 @@
                  "width":16,
                  "x":576,
                  "y":272
+                },
+                {
+                 "height":16,
+                 "id":15,
+                 "name":"Statue Garden",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"description",
+                         "type":"string",
+                         "value":"A walled garden of lichen-grey statues, every one caught mid-step. Nothing grows on its flagstones."
+                        }, 
+                        {
+                         "name":"siteId",
+                         "type":"string",
+                         "value":"statue-garden"
+                        }],
+                 "rotation":0,
+                 "type":"site",
+                 "visible":true,
+                 "width":16,
+                 "x":368,
+                 "y":352
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -493,7 +516,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":15,
+ "nextobjectid":16,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

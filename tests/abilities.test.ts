@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { buildUnits, encounters, monsters, resolveEncounter } from '../src/content/encounters';
 import { createRng } from '../src/engine/rng';
 import {
+  addEffect,
   attackMode,
+  checkOutcome,
+  hasLineOfSight,
+  isUp,
   chooseAction,
   type CombatState,
   hasEffect,
@@ -187,11 +191,60 @@ describe('monster abilities (DND-75, SRD 5.2)', () => {
     expect(ank.recharged?.['Acid Spray']).toBe(false);
   });
 
-  it('planned abilities are data only: the basilisk just bites', () => {
-    const bas = monster('basilisk', 1, 4);
-    expect(bas.abilities?.some((a) => a.kind === 'petrifying-gaze')).toBe(true);
-    const s = fight([bas, hero()]);
-    runEnemyTurn(s, createRng(1));
-    expect(s.log.join('\n')).toMatch(/Basilisk (hits|misses|CRITS) HERO/);
+  it('Basilisk Petrifying Gaze: a failed Con save stiffens, a second turns to stone, a pass shakes it off', () => {
+    const bas = monster('basilisk', 5, 4);
+    const v = hero({ id: 'v', x: 2, y: 4 }); // 15 ft away, in range
+    const s = fight([bas, v]);
+    endTurn(s, createRng(1)); // the victim's turn starts under the gaze (a -50 Con save always fails)
+    expect(hasEffect(v, 'petrifying')).toBe(true);
+    expect(isUp(v)).toBe(true); // stiff, not stone yet
+    s.turnIndex = 0;
+    endTurn(s, createRng(1));
+    expect(hasEffect(v, 'petrified')).toBe(true);
+    expect(isUp(v)).toBe(false);
+    expect(s.log.join(' ')).toMatch(/turns to stone/);
+    // a good save while stiffening tears free
+    const tough = hero({ id: 't', x: 2, y: 4, saves: { con: 50 } });
+    addEffect(tough, { kind: 'petrifying', owner: 'basilisk', ends: 'never' });
+    const s2 = fight([monster('basilisk', 5, 4), tough]);
+    endTurn(s2, createRng(1));
+    expect(hasEffect(tough, 'petrifying')).toBe(false);
+    expect(hasEffect(tough, 'petrified')).toBe(false);
+  });
+
+  it('the gaze needs range and a clear line: a statue in the way (or 40 ft) keeps you safe', () => {
+    const near = hero({ id: 'a', x: 2, y: 4 });
+    const s = fight([monster('basilisk', 5, 4), near]);
+    s.terrain = [{ x: 3, y: 4, kind: 'statue' }];
+    expect(hasLineOfSight(s, { x: 5, y: 4 }, { x: 2, y: 4 })).toBe(false);
+    endTurn(s, createRng(1));
+    expect(hasEffect(near, 'petrifying')).toBe(false);
+    const far = hero({ id: 'f', x: 0, y: 4 }); // 5 squares = 25 ft: in range; move the basilisk to 7 squares = 35 ft
+    const s2 = fight([monster('basilisk', 7, 4), far]);
+    endTurn(s2, createRng(1));
+    expect(hasEffect(far, 'petrifying')).toBe(false);
+    expect(hasLineOfSight(s2, { x: 0, y: 0 }, { x: 5, y: 3 })).toBe(true); // open ground
+  });
+
+  it('stone ends with the gazer: when the basilisk falls, the statues are flesh again and the fight is won', () => {
+    const bas = monster('basilisk', 5, 4);
+    const v = hero({ id: 'v', x: 2, y: 4 });
+    const s = fight([bas, v]);
+    addEffect(v, { kind: 'petrified', owner: 'basilisk', ends: 'never' });
+    expect(isUp(v)).toBe(false);
+    bas.hp = 0;
+    bas.dead = true;
+    checkOutcome(s);
+    expect(hasEffect(v, 'petrified')).toBe(false);
+    expect(isUp(v)).toBe(true);
+    expect(s.log.join(' ')).toMatch(/flesh again/);
+  });
+
+  it('a party turned wholly to stone is a defeat while the basilisk stands', () => {
+    const v = hero({ id: 'v', x: 2, y: 4 });
+    const s = fight([monster('basilisk', 5, 4), v]);
+    addEffect(v, { kind: 'petrified', owner: 'basilisk', ends: 'never' });
+    checkOutcome(s);
+    expect(s.outcome).toBe('defeat');
   });
 });

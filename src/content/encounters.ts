@@ -267,6 +267,7 @@ function checkMonsterAbilities(where: string, m: MonsterDef): string[] {
       e.push(`${w}: aura needs range, save, dc and condition (poisoned|prone)`);
     }
     if (a.kind === 'parry' && !Number(x.ac)) e.push(`${w}: parry needs ac`);
+    if (a.kind === 'gaze' && (!ABILITIES6.includes(String(x.save)) || !Number(x.dc) || !Number(x.range))) e.push(`${w}: gaze needs range, save and dc`);
   }
   for (const k of ['resist', 'immune', 'vulnerable'] as const) for (const t of m[k] ?? []) if (!DAMAGE_TYPES.includes(t)) e.push(`${where}: ${k} has unknown type "${t}"`);
   for (const c of m.conditionImmune ?? []) if (!CONDITIONS.includes(c)) e.push(`${where}: unknown condition "${c}"`);

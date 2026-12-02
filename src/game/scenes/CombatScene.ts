@@ -104,6 +104,8 @@ const EFFECT_NAMES: Record<EffectKind, string> = {
   paralyzed: 'Paralyzed',
   prone: 'Prone',
   grappled: 'Grappled',
+  petrifying: 'Stiffening',
+  petrified: 'Petrified',
 };
 
 /** One side of a grid square on the edge of the movement range: from (x1,y1) to (x2,y2) in pixels. */

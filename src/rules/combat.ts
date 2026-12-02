@@ -64,7 +64,10 @@ export type EffectKind =
   // conditions from monster abilities (SRD 5.2 Rules Glossary; DND-75)
   | 'paralyzed' // Incapacitated, Speed 0, fails Str/Dex saves, attacks against have Advantage, hits from 5 ft are critical
   | 'prone' // its attacks have Disadvantage; attacks against: Advantage within 5 ft (else Disadvantage); standing costs half its Speed
-  | 'grappled'; // Speed 0; Disadvantage attacking anyone but the grappler (owner); escape with an action (dc)
+  | 'grappled' // Speed 0; Disadvantage attacking anyone but the grappler (owner); escape with an action (dc)
+  // Petrifying Gaze (Basilisk): `owner` is the gazer; both end when it falls or leaves the field
+  | 'petrifying' // the first failed save: the limbs stiffen (Speed 0); the next failed save turns the creature to stone
+  | 'petrified'; // turned to stone: out of the fight (not Up, not Down) until the gazer is gone
 export interface Effect {
   kind: EffectKind;
   owner: string;
@@ -121,9 +124,10 @@ export type MonsterAbility =
   | { kind: 'aura'; name: string; range: number; save: Ability; dc: number; condition: 'poisoned' | 'prone'; immuneOnSave?: boolean } // start of a foe's turn nearby
   | { kind: 'parry'; name: string; ac: number } // Reaction: +AC against a melee hit
   | { kind: 'undead-fortitude'; name: string } // Con save DC 5 + damage to stay at 1 HP
+  | { kind: 'gaze'; name: string; range: number; save: Ability; dc: number } // Petrifying Gaze: a foe starting its turn within `range` ft with a clear line to it saves or stiffens, then turns to stone
   | { kind: string; name: string; planned: true }; // listed for later (e.g. petrifying gaze) — doesn't fire
 
-export const ABILITY_KINDS = ['recharge-area', 'aura', 'parry', 'undead-fortitude'] as const;
+export const ABILITY_KINDS = ['recharge-area', 'aura', 'parry', 'undead-fortitude', 'gaze'] as const;
 
 /** A weapon a character can switch to mid-fight (built from the sheet and the pack). */
 export interface WeaponOption {
@@ -253,8 +257,8 @@ export interface CombatState {
   hits?: { target: string; type: string; critical: boolean }[];
 }
 
-/** Conscious and able to act. */
-export const isUp = (u: Unit): boolean => u.hp > 0 && !u.dead;
+/** Conscious and able to act (a creature turned to stone is neither Up nor Down: out of the fight until it is freed). */
+export const isUp = (u: Unit): boolean => u.hp > 0 && !u.dead && !hasEffect(u, 'petrified');
 /** A character at 0 HP who is not dead (Unconscious, possibly Stable). */
 export const isDown = (u: Unit): boolean => u.side === 'party' && u.hp <= 0 && !u.dead;
 /** Standing on the grid: not fled and not being carried. */
@@ -697,9 +701,10 @@ function beginTurn(state: CombatState, rng: Rng): void {
   startOfTurnEffects(state, rng, u);
   letGo(state);
   auras(state, rng, u);
+  gazes(state, rng, u);
   rechargeAbilities(state, rng, u);
   // Ray of Frost: Speed −10 ft (2 squares); Restrained, Grappled, Paralyzed: Speed 0
-  const held = hasEffect(u, 'restrained') || hasEffect(u, 'grappled') || hasEffect(u, 'paralyzed');
+  const held = hasEffect(u, 'restrained') || hasEffect(u, 'grappled') || hasEffect(u, 'paralyzed') || hasEffect(u, 'petrifying');
   state.movesLeft = held ? 0 : hasEffect(u, 'slowed') ? Math.max(0, u.speed - 2) : u.speed;
   // Prone (SRD 5.2): standing up costs half its Speed
   if (hasEffect(u, 'prone') && state.movesLeft > 0 && isUp(u)) {
@@ -780,6 +785,76 @@ function auras(state: CombatState, rng: Rng, u: Unit): void {
         state.log.push(`${m.name}'s ${aura.name}: ${u.name} is ${aura.condition === 'poisoned' ? 'Poisoned' : 'knocked Prone'} (${aura.save.toUpperCase()} ${total} vs DC ${aura.dc}).`);
       }
     }
+  }
+}
+
+/**
+ * Line of sight on the grid (house rule, for the Basilisk's gaze): nothing that blocks movement —
+ * statues, pillars, walls — on the squares strictly between the two (Bresenham's line).
+ */
+export function hasLineOfSight(state: CombatState, a: { x: number; y: number }, b: { x: number; y: number }): boolean {
+  let x = a.x;
+  let y = a.y;
+  const dx = Math.abs(b.x - a.x);
+  const dy = Math.abs(b.y - a.y);
+  const sx = a.x < b.x ? 1 : -1;
+  const sy = a.y < b.y ? 1 : -1;
+  let err = dx - dy;
+  while (x !== b.x || y !== b.y) {
+    const e2 = 2 * err;
+    if (e2 > -dy) { err -= dy; x += sx; }
+    if (e2 < dx) { err += dx; y += sy; }
+    if ((x !== b.x || y !== b.y) && isBlocked(state, x, y)) return false;
+  }
+  return true;
+}
+
+/**
+ * Petrifying Gaze (house version of the SRD Basilisk): a creature starting its turn within range of a
+ * gazer, with a clear line to it and able to see (not Blinded), makes a save. A failure stiffens it
+ * (Speed 0); a second failure at the start of its next turn turns it to stone, out of the fight until
+ * the gazer falls (see freeFromStone). A success while stiffening shakes it off.
+ */
+function gazes(state: CombatState, rng: Rng, u: Unit): void {
+  if (!isUp(u) || hasEffect(u, 'blinded')) return;
+  for (const m of state.units) {
+    if (m.side === u.side || !isUp(m) || !onField(m) || !m.abilities) continue;
+    for (const a of m.abilities) {
+      if (a.kind !== 'gaze') continue;
+      const gz = a as Extract<MonsterAbility, { kind: 'gaze' }>;
+      if (chebyshev(m, u) > Math.max(1, Math.round(gz.range / 5)) || !hasLineOfSight(state, m, u)) continue;
+      const total = saveTotal(rng, u, gz.save);
+      const stiff = (u.effects ?? []).some((e) => e.kind === 'petrifying' && e.owner === m.id);
+      const roll = `(${gz.save.toUpperCase()} ${total} vs DC ${gz.dc})`;
+      if (total >= gz.dc) {
+        if (stiff) {
+          u.effects = u.effects!.filter((e) => !(e.kind === 'petrifying' && e.owner === m.id));
+          state.log.push(`${u.name} tears free of ${m.name}'s ${gz.name} ${roll}.`);
+        } else state.log.push(`${u.name} looks away from ${m.name}'s ${gz.name} ${roll}.`);
+      } else if (stiff) {
+        u.effects = u.effects!.filter((e) => !(e.kind === 'petrifying' && e.owner === m.id));
+        addEffect(u, { kind: 'petrified', owner: m.id, ends: 'never' });
+        state.log.push(`${m.name}'s ${gz.name}: ${u.name} turns to stone! ${roll}`);
+        checkOutcome(state);
+      } else {
+        addEffect(u, { kind: 'petrifying', owner: m.id, ends: 'never' });
+        state.log.push(`${m.name}'s ${gz.name}: ${u.name}'s limbs begin to stiffen ${roll}.`);
+      }
+    }
+  }
+}
+
+/** Stone and stiffening last only while the gazer stands: when it falls or flees the spell breaks. */
+function freeFromStone(state: CombatState): void {
+  for (const u of state.units) {
+    if (!u.effects?.some((e) => e.kind === 'petrified' || e.kind === 'petrifying')) continue;
+    u.effects = u.effects.filter((e) => {
+      if (e.kind !== 'petrified' && e.kind !== 'petrifying') return true;
+      const g = state.units.find((o) => o.id === e.owner);
+      const holds = !!g && isUp(g) && onField(g);
+      if (!holds) state.log.push(e.kind === 'petrified' ? `${u.name}'s stone cracks and falls away: flesh again!` : `${u.name} can move freely again.`);
+      return holds;
+    });
   }
 }
 
@@ -1288,6 +1363,7 @@ function helpStabilise(state: CombatState, rng: Rng, helper: Unit, target: Unit)
 
 export function checkOutcome(state: CombatState): void {
   if (state.outcome !== 'ongoing') return;
+  freeFromStone(state);
   if (!state.units.some((u) => u.side === 'enemy' && isUp(u) && onField(u))) {
     state.outcome = 'victory';
     state.log.push(state.units.some((u) => u.side === 'enemy' && u.fled) ? 'Victory — the rest flee!' : 'Victory!');

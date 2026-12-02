@@ -720,6 +720,41 @@
         }
       }
     },
+    "statue-garden": {
+      "showParty": true,
+      "entry": [
+        { "when": { "flag": "basilisk:freed" }, "node": "empty" },
+        { "when": { "flag": "basilisk:slain" }, "node": "freed" },
+        { "node": "approach" }
+      ],
+      "nodes": {
+        "approach": {
+          "text": "A garden of statues, hundreds of years of lichen on them, every one caught in a different step: a woman reaching for a door that is not there, a man with a raised sword, a child with her mouth open. No bird sings. No moss grows on the flagstones, which are scored with deep, dragging grooves. Something that lives here has no need of a wall.",
+          "choices": [
+            { "text": "Study the statues before going in.", "check": { "ability": "wis", "skill": "Perception", "dc": 12, "pass": "warned", "fail": "unwarned" } },
+            { "text": "Walk straight in.", "do": [{ "fight": "statue-garden-ambush", "onWin": [{ "set": "basilisk:slain" }] }] },
+            { "text": "Leave this place alone." }
+          ]
+        },
+        "warned": {
+          "text": "These were not carved. Every one has the same startled eyes, and the flagstone grooves run between the figures to a sun-warmed slab at the far end where something heavy sleeps. Whatever it is, it kills with its eyes: the statues in the path are all facing the same way. Your own eyes will have to stay behind the stone.",
+          "choices": [
+            { "text": "Go in low, keeping the statues between you and it.", "do": [{ "fight": "statue-garden", "onWin": [{ "set": "basilisk:slain" }] }] },
+            { "text": "Leave this place alone." }
+          ]
+        },
+        "unwarned": {
+          "text": "A statue, you think, has a hand outstretched, and then you see the grooves in the flags, and the sleeping bulk at the far end opens one yellow eye. You are standing in the open.",
+          "choices": [{ "text": "Fight!", "do": [{ "fight": "statue-garden-ambush", "onWin": [{ "set": "basilisk:slain" }] }] }]
+        },
+        "freed": {
+          "text": "The basilisk falls, and the garden cracks. Stone crumbles from the figures like a shell from an egg: here a woman gasps, there a man drops his sword into the dust. Three were freed, thin and astonished. The oldest, a grey-bearded dwarf named Brannoch, takes your hand in both of his. \"Seven years I stood there counting the ants. Take this: it was all we had left when it found us.\" The rest wander off toward the road, weeping and arguing about what year it is.",
+          "do": [{ "set": "basilisk:freed" }, { "coins": 5000 }, { "give": "consumable:potion-of-healing" }],
+          "choices": [{ "text": "Wish them well." }]
+        },
+        "empty": { "text": "Only the empty plinths remain, and the long grooves in the flagstones. The wind moves freely over the garden now." }
+      }
+    },
     "wander-ogre": {
       "sprite": "cyclops",
       "showParty": true,
@@ -1205,12 +1240,14 @@
     { "at": "fenwick/Old Mira's House", "label": "Ask Old Mira about the howling", "dialog": "mira-howls", "when": {"quest": "worgs", "stage": ["asked", "tracks"]} },
     { "at": "site:pasture", "dialog": "pasture", "when": {"quest": "worgs", "stage": ["asked", "tracks"]} },
     { "at": "site:worg-den", "dialog": "worg-den", "when": {"quest": "worgs", "stage": "tracks"} },
+    { "at": "site:statue-garden", "dialog": "statue-garden", "when": { "not": { "flag": "basilisk:freed" } } },
     { "at": "site:stepping-stones", "dialog": "stepping-stones", "when": { "not": { "flag": "stones:crossed" } } }
   ],
 
   "sites": {
     "pasture": { "icon": "skull" },
     "worg-den": { "icon": "wolf" },
+    "statue-garden": { "icon": "skull" },
     "brewery": { "icon": "site-brewery", "panel": { "picture": "brewery-exterior" } },
     "worm-cave": { "icon": "site-cave", "panel": { "enter": "Climb down into the cave" } },
     "goblin-camp": { "icon": "site-camp", "panel": { "enter": "Creep up to the camp" } },

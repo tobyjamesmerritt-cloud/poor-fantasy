@@ -1,0 +1,108 @@
+{
+  "_note": "The Statue Garden, unwarned: the party is already in the open, in the basilisk's gaze (High).",
+  "id": "statue-garden-ambush",
+  "width": 12,
+  "height": 9,
+  "floor": "ruins-rubble",
+  "partyLevel": 3,
+  "partyStart": [
+    {
+      "x": 3,
+      "y": 2
+    },
+    {
+      "x": 3,
+      "y": 4
+    },
+    {
+      "x": 3,
+      "y": 6
+    },
+    {
+      "x": 2,
+      "y": 3
+    },
+    {
+      "x": 2,
+      "y": 5
+    },
+    {
+      "x": 2,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "high",
+    "fixed": [
+      {
+        "monster": "basilisk",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "monster": "basilisk",
+        "x": 8,
+        "y": 5
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "giant-spider"
+      ],
+      "min": 0,
+      "max": 0
+    }
+  },
+  "terrain": {
+    "theme": "ruins",
+    "pad": {
+      "x": 2,
+      "y": 1
+    },
+    "features": [
+      {
+        "kind": "statue",
+        "x": 5,
+        "y": 2,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "statue",
+        "x": 5,
+        "y": 6,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "statue",
+        "x": 6,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "statue",
+        "x": 6,
+        "y": 8,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "statue",
+        "x": 9,
+        "y": 1,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "statue",
+        "x": 9,
+        "y": 7,
+        "w": 1,
+        "h": 1
+      }
+    ]
+  }
+}
