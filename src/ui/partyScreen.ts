@@ -342,6 +342,8 @@ export class PartyScreen {
       'ps-editor',
       h('h2', '', `${s.name} reaches level ${next}`),
       h('p', 'small muted', `${className(s)} · ${s.xp ?? 0} XP`),
+      // what is still needed to level up, right at the top where it can't be missed (the panel can be taller than the window)
+      asiError ? h('div', 'ps-needs', `Choose before you can level up: ${asiError}`) : null,
       h('h3', '', 'Hit points'),
       div('ps-tabs', pick('average', `Take ${avg} ${signed(con)} Con`), pick('roll', `Roll d${cls.hitDie} ${signed(con)} Con`)),
       h('p', 'small muted', `Either way you also gain a Hit Die (d${cls.hitDie}) for short rests.${next === 5 ? ' Proficiency bonus rises to +3.' : ''}`),
@@ -356,19 +358,22 @@ export class PartyScreen {
             this.render();
           })
         : null,
-      asiError ? h('div', 'ps-errors', asiError) : null,
+      // pinned to the bottom of the panel: the spell pickers can make it taller than the window, and the button must never be off-screen
       div(
-        'ps-buttons',
-        button(
-          `Level up to ${next}`,
-          () => this.send({ type: 'levelUp', characterId: s.id, hp: l.hp, asi: asiNeeded ? l.asi : undefined, spells: l.spells }),
-          asiError ?? undefined,
-          'primary',
+        'ps-footer',
+        div(
+          'ps-buttons',
+          button(
+            `Level up to ${next}`,
+            () => this.send({ type: 'levelUp', characterId: s.id, hp: l.hp, asi: asiNeeded ? l.asi : undefined, spells: l.spells }),
+            asiError ?? undefined,
+            'primary',
+          ),
+          button('Not now', () => {
+            this.levelling = null;
+            this.render();
+          }),
         ),
-        button('Not now', () => {
-          this.levelling = null;
-          this.render();
-        }),
       ),
     );
   }

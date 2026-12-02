@@ -822,6 +822,25 @@ button.active {
   border: 1px solid #3a3a3a;
   color: #2ecc71;
 }
+.ps-needs {
+  margin: 0.4rem 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #f39c12;
+  background: #2a1f0a;
+  color: #f39c12;
+  font-weight: bold;
+}
+.ps-footer {
+  position: sticky;
+  bottom: -0.7rem; /* the editor's own padding */
+  margin: 0.8rem -0.7rem -0.7rem;
+  padding: 0.5rem 0.7rem 0.7rem;
+  background: #0e0e0e;
+  border-top: 1px solid var(--line);
+}
+.ps-footer .ps-buttons {
+  margin-top: 0.3rem;
+}
 .ps-errors {
   color: #e74c3c;
   font-size: 0.85rem;
