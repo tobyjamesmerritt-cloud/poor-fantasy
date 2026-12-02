@@ -164,9 +164,11 @@ main {
 }
 /* Scroll pad over the bottom-right of a big combat board (touch and mouse; keys are Shift+arrows and V). */
 #view-pad {
+  /* Inside the board's bottom-right corner: #game is centred and top-aligned in #stage, so measure from its size. */
   position: absolute;
-  right: 0.5rem;
-  bottom: 0.5rem;
+  top: min(100cqh, calc(100cqw / var(--board-ratio)));
+  right: calc((100cqw - min(100cqw, calc(100cqh * var(--board-ratio)))) / 2 + 0.5rem);
+  transform: translateY(calc(-100% - 0.5rem));
   display: grid;
   grid-template-areas: '. n .' 'w c e' '. s .';
   gap: 2px;
