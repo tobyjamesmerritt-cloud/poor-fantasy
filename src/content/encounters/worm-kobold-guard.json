@@ -1,0 +1,52 @@
+{
+  "_note": "Worm cave floor 1: a kobold guard post by the entrance (Low, kobolds only).",
+  "id": "worm-kobold-guard",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 1,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "low",
+    "filler": {
+      "monsters": [
+        "kobold"
+      ],
+      "min": 2,
+      "max": 6
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

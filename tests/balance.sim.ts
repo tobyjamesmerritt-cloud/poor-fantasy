@@ -22,7 +22,7 @@ const partyAt = (level: number) =>
 
 // Every encounter at level 1 and level 3 (scaled to the party: 6 characters → budget for 5), plus the drunk troll.
 const runs: { id: string; level: number; tweaks?: FightTweaks; label?: string; difficulty?: 'low' | 'moderate' | 'high'; share?: number }[] = [
-  ...Object.keys(encounters).flatMap((id) => [1, 3].map((level) => ({ id, level }))),
+  ...Object.keys(encounters).flatMap((id) => [...new Set([1, 3, encounters[id].partyLevel])].map((level) => ({ id, level }))), // plus the level an encounter is written for (the worm cave goes deeper)
   { id: 'troll-bridge', level: 3, tweaks: { troll: { fumble: 0.75 } }, label: 'troll (ale)' },
   // random encounters at the zone difficulties a level-1 party meets (wandering.json)
   ...(['wild-rats', 'wild-bats', 'wild-spiders'] as const).flatMap((id) =>
@@ -64,7 +64,7 @@ for (const r of runs) it(`balance: ${r.label ?? r.id} L${r.level}`, () => {
     `${(r.label ?? r.id).padEnd(21)} L${r.level} XP ${String(encounterXp(def)).padStart(4)} · bot win ${((100 * wins) / N).toFixed(0)}% · ` +
       `avg rounds ${(rounds / N).toFixed(1)} · avg dead ${(dead / N).toFixed(2)} · avg down at end ${(down / N).toFixed(2)}`,
   );
-});
+}, 120_000); // big boards (the worm's lair) take longer than vitest's 5 s default
 
 /**
  * Class features, the obvious way: finish Extra Attack on an adjacent foe; Action Surge for another round of

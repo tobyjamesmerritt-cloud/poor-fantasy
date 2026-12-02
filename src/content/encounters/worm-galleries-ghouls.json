@@ -1,0 +1,59 @@
+{
+  "_note": "Worm cave floor 4: a ghast and its ghouls (High).",
+  "id": "worm-galleries-ghouls",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 4,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "high",
+    "fixed": [
+      {
+        "monster": "ghast",
+        "x": 11,
+        "y": 4
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "ghoul"
+      ],
+      "min": 2,
+      "max": 4
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

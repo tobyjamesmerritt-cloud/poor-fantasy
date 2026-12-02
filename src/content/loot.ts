@@ -6,7 +6,7 @@ import type { Rng } from '../engine/rng';
 import { itemInfo, lootKindOk, rollLoot } from '../rules/items';
 import { type Haul, type LootTables, rollTable, validateLoot } from '../rules/loot';
 import { characterData } from './characters';
-import { monsters } from './encounters';
+import { encounters, monsters } from './encounters';
 import raw from './loot.json';
 
 export const lootTables: LootTables = (raw as unknown as { tables: LootTables }).tables;
@@ -16,6 +16,12 @@ const errors = validateLoot(lootTables, isItem);
 for (const [id, m] of Object.entries(monsters)) {
   const t = (m as { treasure?: string }).treasure;
   if (t && !lootTables[t]) errors.push(`monster "${id}": unknown treasure table "${t}"`);
+}
+for (const [id, e] of Object.entries(encounters)) {
+  for (const [monster, table] of Object.entries(e.treasure ?? {})) {
+    if (!monsters[monster]) errors.push(`encounter "${id}": treasure names unknown monster "${monster}"`);
+    if (!lootTables[table]) errors.push(`encounter "${id}": unknown treasure table "${table}"`);
+  }
 }
 if (errors.length) throw new Error('Invalid loot.json:\n- ' + errors.join('\n- '));
 

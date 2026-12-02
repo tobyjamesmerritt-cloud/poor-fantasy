@@ -1071,5 +1071,137 @@
         "planned": true
       }
     ]
+  },
+  "kobold": {
+    "name": "Kobold Warrior",
+    "type": "humanoid",
+    "size": "small",
+    "morale": 0.5,
+    "sprite": "m-goblin",
+    "cr": "1/8",
+    "xp": 25,
+    "ac": 14,
+    "hp": 7,
+    "hpDice": "3d6-3",
+    "speed": 6,
+    "initBonus": 2,
+    "saves": {
+      "str": -2,
+      "dex": 2,
+      "con": -1,
+      "int": -1,
+      "wis": -2,
+      "cha": -1
+    },
+    "traits": [
+      "pack-tactics"
+    ],
+    "actions": [
+      {
+        "name": "Dagger",
+        "bonus": 4,
+        "damage": [
+          "1d4+2"
+        ],
+        "types": [
+          "piercing"
+        ]
+      }
+    ],
+    "tags": [
+      "dark",
+      "humanoid",
+      "kobold"
+    ],
+    "treasure": "kobold-pouch"
+  },
+  "tunnel-worm": {
+    "name": "Tunnel Worm",
+    "type": "monstrosity",
+    "size": "huge",
+    "sprite": "m-ankheg",
+    "cr": "8",
+    "xp": 3900,
+    "ac": 17,
+    "hp": 283,
+    "hpDice": "21d12+147",
+    "speed": 6,
+    "initBonus": -1,
+    "saves": {
+      "str": 6,
+      "dex": -1,
+      "con": 4,
+      "int": -4,
+      "wis": 0,
+      "cha": -4
+    },
+    "actions": [
+      {
+        "name": "Maw",
+        "bonus": 8,
+        "damage": [
+          "2d10+6"
+        ],
+        "types": [
+          "piercing"
+        ],
+        "multi": 3,
+        "onHit": {
+          "condition": "grappled",
+          "escapeDc": 15,
+          "maxSize": "large"
+        },
+        "advantageVsGrappled": true
+      },
+      {
+        "name": "Tail Slam",
+        "bonus": 8,
+        "damage": [
+          "3d6+6"
+        ],
+        "types": [
+          "bludgeoning"
+        ],
+        "onHit": {
+          "condition": "prone",
+          "save": "str",
+          "dc": 15,
+          "maxSize": "large"
+        }
+      }
+    ],
+    "traits": [],
+    "tags": [
+      "dark",
+      "wilds",
+      "worm"
+    ],
+    "abilities": [
+      {
+        "kind": "recharge-area",
+        "name": "Sand Blast",
+        "recharge": 5,
+        "save": "dex",
+        "dc": 14,
+        "damage": "4d8",
+        "type": "bludgeoning",
+        "half": true,
+        "area": {
+          "shape": "cone",
+          "size": 30
+        }
+      },
+      {
+        "kind": "burrow",
+        "name": "Burrow",
+        "planned": true
+      },
+      {
+        "kind": "swallow",
+        "name": "Swallow",
+        "planned": true
+      }
+    ],
+    "treasure": "worm-hoard"
   }
 }

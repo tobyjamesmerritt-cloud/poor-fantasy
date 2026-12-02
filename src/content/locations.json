@@ -8,5 +8,65 @@
   "shrine-of-the-dawn": {"map": "shrine-of-the-dawn", "music": "mus-shrine", "name": "Shrine of the Dawn", "style": "ruins", "intro": "Cold air and a sour animal stink. Something skitters away from the door.", "parent": {"location": "millbrook", "x": 3, "y": 9, "facing": "s"}},
   "hollow-cave-depths": {"map": "hollow-cave-depths", "music": "mus-dungeon-cave", "name": "Hollow Cave Depths", "style": "cave", "intro": "The passage drops into older tunnels, gnawed smooth and stinking of rat.", "parent": {"location": "hollow-cave", "x": 3, "y": 1, "facing": "e"}},
   "old-keep-cellars": {"map": "old-keep-cellars", "music": "mus-dungeon-keep", "ambience": "amb-keep", "name": "Old Keep Cellars", "style": "ruins", "intro": "Damp stone, broken casks and a cold that has nothing to do with the weather.", "parent": {"location": "old-keep", "x": 7, "y": 5, "facing": "s"}},
-  "shrine-undercroft": {"map": "shrine-undercroft", "music": "mus-dungeon-undercroft", "name": "Shrine Undercroft", "style": "ruins", "intro": "The steps end in a low crypt. Names are cut into every wall.", "parent": {"location": "millbrook", "x": 3, "y": 9, "facing": "s"}}
+  "shrine-undercroft": {"map": "shrine-undercroft", "music": "mus-dungeon-undercroft", "name": "Shrine Undercroft", "style": "ruins", "intro": "The steps end in a low crypt. Names are cut into every wall.", "parent": {"location": "millbrook", "x": 3, "y": 9, "facing": "s"}},
+  "worm-cave-1": {
+    "map": "worm-cave-1",
+    "music": "mus-dungeon-cave",
+    "name": "The Kobold Warren",
+    "style": "cave",
+    "site": "worm-cave",
+    "intro": "You squeeze down a mossy mouth in the hillside into a warren of low tunnels. Crude wards of bone hang from the roof, and somewhere ahead small voices are arguing."
+  },
+  "worm-cave-2": {
+    "map": "worm-cave-2",
+    "music": "mus-dungeon-cave",
+    "name": "The Burrows",
+    "style": "cave",
+    "intro": "Past the last kobold door the tunnels widen and turn to bare earth. Silk hangs in the dark.",
+    "parent": {
+      "location": "worm-cave-1",
+      "x": 1,
+      "y": 1,
+      "facing": "e"
+    }
+  },
+  "worm-cave-3": {
+    "map": "worm-cave-3",
+    "music": "mus-dungeon-cave",
+    "name": "The Old Diggings",
+    "style": "cave",
+    "intro": "Rotten props, rusted picks, and a smell of turned earth. Somebody mined here long ago, and not all of them left.",
+    "parent": {
+      "location": "worm-cave-1",
+      "x": 1,
+      "y": 1,
+      "facing": "e"
+    }
+  },
+  "worm-cave-4": {
+    "map": "worm-cave-4",
+    "music": "mus-dungeon-undercroft",
+    "name": "The Bone Galleries",
+    "style": "cave",
+    "intro": "The tunnels are lined with bones. Adventurers, miners, kobolds — all of them dead, and all of them carried down here.",
+    "parent": {
+      "location": "worm-cave-1",
+      "x": 1,
+      "y": 1,
+      "facing": "e"
+    }
+  },
+  "worm-cave-5": {
+    "map": "worm-cave-5",
+    "music": "mus-dungeon-undercroft",
+    "name": "The Worm's Maw",
+    "style": "cave",
+    "intro": "The walls are polished smooth, and the air is warm and wet. Whatever dug these tunnels is very close.",
+    "parent": {
+      "location": "worm-cave-1",
+      "x": 1,
+      "y": 1,
+      "facing": "e"
+    }
+  }
 }

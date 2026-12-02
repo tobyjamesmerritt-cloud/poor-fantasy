@@ -1,0 +1,69 @@
+{
+  "_note": "Worm cave floor 4: seated skeletons and zombies, rich with the remains of earlier parties (cave-remains loot).",
+  "id": "worm-galleries-bones",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 4,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "moderate",
+    "fixed": [
+      {
+        "monster": "skeleton",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "monster": "skeleton",
+        "x": 10,
+        "y": 5
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "skeleton",
+        "zombie"
+      ],
+      "min": 3,
+      "max": 8
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  },
+  "treasure": {
+    "skeleton": "cave-remains",
+    "zombie": "cave-remains"
+  }
+}

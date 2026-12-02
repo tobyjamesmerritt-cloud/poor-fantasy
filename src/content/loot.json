@@ -117,6 +117,94 @@
         { "item": "random:weapon+1", "weight": 2 },
         { "item": "random:scroll:cleric:3", "weight": 1 }
       ]
+    },
+    "kobold-pouch": {
+      "coins": [
+        10,
+        250
+      ],
+      "rolls": [
+        0,
+        1
+      ],
+      "entries": [
+        {
+          "item": "valuable:copper-trinket",
+          "weight": 4
+        },
+        {
+          "item": "valuable:silver-ring",
+          "weight": 1
+        },
+        {
+          "item": "consumable:ale",
+          "weight": 1
+        }
+      ]
+    },
+    "cave-remains": {
+      "coins": [
+        300,
+        2000
+      ],
+      "rolls": [
+        1,
+        2
+      ],
+      "entries": [
+        {
+          "item": "consumable:potion-of-healing",
+          "weight": 3
+        },
+        {
+          "item": "valuable:silver-ring",
+          "weight": 2
+        },
+        {
+          "item": "valuable:small-garnet",
+          "weight": 2
+        },
+        {
+          "item": "valuable:gold-locket",
+          "weight": 1
+        },
+        {
+          "item": "table:magic-low",
+          "weight": 1
+        }
+      ]
+    },
+    "worm-hoard": {
+      "coins": [
+        8000,
+        20000
+      ],
+      "rolls": [
+        3,
+        5
+      ],
+      "entries": [
+        {
+          "item": "consumable:potion-of-healing-greater",
+          "weight": 3
+        },
+        {
+          "item": "valuable:small-garnet",
+          "weight": 3
+        },
+        {
+          "item": "valuable:gold-locket",
+          "weight": 3
+        },
+        {
+          "item": "valuable:moonstone",
+          "weight": 2
+        },
+        {
+          "item": "table:magic-low",
+          "weight": 3
+        }
+      ]
     }
   }
 }

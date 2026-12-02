@@ -64,6 +64,11 @@ export interface EncounterDef {
   enemies: { monster: string; x: number; y: number }[]; // fixed layout (empty when `scaling` places them)
   scaling?: ScalingDef;
   terrain?: TerrainDef;
+  /**
+   * Loot table per monster id for THIS fight, replacing the monster's own `treasure` (or giving a
+   * mindless one some): the skeletons of the worm cave are dead adventurers and carry what they died with.
+   */
+  treasure?: Record<string, string>;
 }
 
 /**
@@ -378,7 +383,7 @@ export function buildUnits(
       ...(m.type ? { creatureType: m.type } : {}),
       ...(m.size ? { size: m.size } : {}),
       ...(m.morale ? { morale: m.morale } : {}),
-      ...(m.treasure ? { treasure: m.treasure } : {}),
+      ...((e.treasure?.[en.monster] ?? m.treasure) ? { treasure: e.treasure?.[en.monster] ?? m.treasure } : {}),
       attackName: m.actions[0].name,
       attackBonus: m.actions[0].bonus,
       damage: m.actions[0].damage,

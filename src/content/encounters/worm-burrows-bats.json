@@ -1,0 +1,52 @@
+{
+  "_note": "Worm cave floor 2: a roost of giant bats (Moderate).",
+  "id": "worm-burrows-bats",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 2,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "moderate",
+    "filler": {
+      "monsters": [
+        "giant-bat"
+      ],
+      "min": 2,
+      "max": 6
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

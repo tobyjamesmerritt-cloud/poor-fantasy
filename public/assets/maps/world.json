@@ -345,6 +345,34 @@
                  "width":16,
                  "x":336,
                  "y":272
+                }, 
+                {
+                 "height":16,
+                 "id":10,
+                 "name":"Cave",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"description",
+                         "type":"string",
+                         "value":"A low mouth in the hillside breathes cool, dry air that smells of earth and woodsmoke. Small clawed prints lead in. Nothing seems to lead out."
+                        }, 
+                        {
+                         "name":"hidden",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"siteId",
+                         "type":"string",
+                         "value":"worm-cave"
+                        }],
+                 "rotation":0,
+                 "type":"site",
+                 "visible":true,
+                 "width":16,
+                 "x":64,
+                 "y":448
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -353,7 +381,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":10,
+ "nextobjectid":11,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

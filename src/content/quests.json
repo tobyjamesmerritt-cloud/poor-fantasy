@@ -528,11 +528,13 @@
     { "at": "site:brewery", "dialog": "brewery", "when": { "any": [{ "flag": "found:brewery" }, { "quest": "ale", "stage": "find-brewery" }] } },
     { "at": "site:shack", "dialog": "shack", "when": { "any": [{ "flag": "found:shack" }, { "quest": "ale", "stage": "find-parts" }] } },
     { "at": "site:troll", "dialog": "troll", "when": { "not": { "quest": "troll", "stage": "done" } } },
-    { "at": "site:bridge", "dialog": "troll", "when": { "not": { "quest": "troll", "stage": "done" } } }
+    { "at": "site:bridge", "dialog": "troll", "when": { "not": { "quest": "troll", "stage": "done" } } },
+    { "at": "site:worm-cave", "do": [{ "enter": "worm-cave-1" }] }
   ],
 
   "sites": {
     "brewery": { "icon": "site-brewery", "panel": { "picture": "brewery-exterior" } },
+    "worm-cave": { "icon": "site-cave", "panel": { "enter": "Climb down into the cave" } },
     "shack": { "icon": "site-shack", "iconWhen": [{ "when": { "flag": "troll:moved" }, "icon": "troll" }] },
     "troll": {
       "icon": "troll",

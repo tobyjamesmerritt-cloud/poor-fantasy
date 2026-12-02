@@ -64,14 +64,20 @@ describe('encounters', () => {
     const fights: string[] = [];
     for (const [id, c] of Object.entries(locationContent)) {
       if (c.site) expect(world.sites.map((x) => x.id), `locations.json "${id}" site`).toContain(c.site);
-      else if (c.parent) expect(ids, `locations.json "${id}" parent`).toContain(c.parent.location);
+      else if (c.parent) expect([...ids, ...Object.keys(locationContent)], `locations.json "${id}" parent`).toContain(c.parent.location); // a floor's parent may be another floor
       else expect(ids, `locations.json "${id}"`).toContain(id);
       if (!c.map) continue;
       const tiled = JSON.parse(readFileSync(`public/assets/maps/${c.map}.json`, 'utf8')) as TiledMap;
       const m = loadLocationMap(c.map, tiled, Object.keys(encounters)); // throws on any mistake
       fights.push(...m.spots.filter((s) => s.kind === 'fight').map((s) => s.encounter!));
     }
-    expect(fights.sort()).toEqual(['cave-rats', 'cave-rats', 'crypt-dead', 'ruins-crawlers', 'ruins-crawlers', 'shrine-bats', 'shrine-crypt', 'shrine-nave', 'shrine-spiders']);
+    expect(fights.sort()).toEqual(
+      [
+        'cave-rats', 'cave-rats', 'crypt-dead', 'ruins-crawlers', 'ruins-crawlers', 'shrine-bats', 'shrine-crypt', 'shrine-nave', 'shrine-spiders',
+        // the worm cave, floor by floor
+        'worm-kobold-guard', 'worm-kobold-hall', 'worm-burrows-spiders', 'worm-burrows-bats', 'worm-diggings-dead', 'worm-diggings-ankheg', 'worm-galleries-bones', 'worm-galleries-ghouls', 'worm-lair',
+      ].sort(),
+    );
   });
 
   it('rejects a location map with a fight for an unknown encounter', () => {

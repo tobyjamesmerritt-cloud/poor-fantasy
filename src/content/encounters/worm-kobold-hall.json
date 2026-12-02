@@ -1,0 +1,65 @@
+{
+  "_note": "Worm cave floor 1: the warren hall — kobold guards plus rats (Moderate).",
+  "id": "worm-kobold-hall",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 1,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "moderate",
+    "fixed": [
+      {
+        "monster": "kobold",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "monster": "kobold",
+        "x": 10,
+        "y": 5
+      }
+    ],
+    "filler": {
+      "monsters": [
+        "kobold",
+        "giant-rat"
+      ],
+      "min": 2,
+      "max": 8
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  }
+}

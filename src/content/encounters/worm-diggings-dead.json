@@ -1,0 +1,57 @@
+{
+  "_note": "Worm cave floor 3: dead miners — skeletons and zombies carrying their last wages (cave-remains loot).",
+  "id": "worm-diggings-dead",
+  "width": 12,
+  "height": 9,
+  "floor": "dungeon-sand",
+  "partyLevel": 3,
+  "partyStart": [
+    {
+      "x": 1,
+      "y": 2
+    },
+    {
+      "x": 1,
+      "y": 4
+    },
+    {
+      "x": 1,
+      "y": 6
+    },
+    {
+      "x": 0,
+      "y": 3
+    },
+    {
+      "x": 0,
+      "y": 5
+    },
+    {
+      "x": 0,
+      "y": 4
+    }
+  ],
+  "enemies": [],
+  "scaling": {
+    "difficulty": "moderate",
+    "filler": {
+      "monsters": [
+        "skeleton",
+        "zombie"
+      ],
+      "min": 3,
+      "max": 6
+    }
+  },
+  "terrain": {
+    "theme": "cave",
+    "pad": {
+      "x": 2,
+      "y": 1
+    }
+  },
+  "treasure": {
+    "skeleton": "cave-remains",
+    "zombie": "cave-remains"
+  }
+}

@@ -118,6 +118,10 @@
       "sheet": "dungeon",
       "frame": 82
     },
+    "site-cave": {
+      "sheet": "dungeon",
+      "frame": 10
+    },
     "site-shack": {
       "sheet": "battle",
       "frame": 10
