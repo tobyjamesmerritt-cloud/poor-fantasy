@@ -10,7 +10,7 @@ export const VALUABLE_ICON: Record<string, string> = {
   amethyst: 'item-gem',
   'gilded-chalice': 'item-gold',
 };
-export const MISC_ICON: Record<string, string> = { 'spigot-parts': 'item-crate' };
+export const MISC_ICON: Record<string, string> = { 'spigot-parts': 'item-crate', mutton: 'item-crate' };
 
 /** Icon sprite (assets.json `item-*`) per weapon; anything unlisted shows a sword. */
 export const WEAPON_ICON: Record<string, string> = {

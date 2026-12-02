@@ -1346,5 +1346,51 @@
       "poisoned"
     ],
     "treasure": "warden-vault"
+  },
+  "worg-alpha": {
+    "name": "Worg Alpha",
+    "type": "fey",
+    "size": "large",
+    "sprite": "m-worg",
+    "cr": "3",
+    "xp": 700,
+    "ac": 15,
+    "hp": 75,
+    "hpDice": "10d10+20",
+    "speed": 10,
+    "initBonus": 2,
+    "saves": {
+      "str": 5,
+      "dex": 2,
+      "con": 2,
+      "int": -2,
+      "wis": 1,
+      "cha": 0
+    },
+    "actions": [
+      {
+        "name": "Bite",
+        "bonus": 7,
+        "damage": [
+          "2d10+5"
+        ],
+        "types": [
+          "piercing"
+        ],
+        "onHit": {
+          "condition": "prone",
+          "save": "str",
+          "dc": 15,
+          "maxSize": "large"
+        }
+      }
+    ],
+    "traits": [
+      "pack-tactics"
+    ],
+    "tags": [
+      "wilds"
+    ],
+    "treasure": "worg-hoard"
   }
 }

@@ -2,6 +2,23 @@
   "_note": "Quest content (rules/quests.ts). quests: the journal — summary (one line), stages (stage id → where things stand, in order) and tips (stage id → the short next step; past steps show ticked); dialogs: conversations (entry picks the first node whose condition holds); hooks: where content attaches — \"<location>/<building spot name>\" buttons, or \"site:<id>\" on the world map (fires on arrival or when the party bumps into a blocking site); sites: blocking and icons for world-map sites (positions in world.json, type site); triggers: fire once when their condition becomes true. Quest progress is the flag quest:<id> (stage, \"none\" before it starts, \"done\" at the end). Fights scale to the party (party size − 1, rules/scaling.ts); a fight action may override the difficulty and tweak monsters.",
 
   "quests": {
+    "worgs": {
+      "name": "The Shepherd's Dog",
+      "summary": "Something is driving Fenwick's sheep off the hills — and Wynn Hartley's dog went after them.",
+      "level": "3",
+      "difficulty": "medium",
+      "tips": {
+        "asked": "Look for tracks at Hartley's Pasture, north-west of Fenwick. Old Mira may know what hunts like this.",
+        "tracks": "Follow the trail to the stony tor south-east of Fenwick. A gift of meat might buy you a hearing.",
+        "cleared": "Tell Wynn Hartley at the Drowned Rat."
+      },
+      "stages": {
+        "asked": "Wynn Hartley, a shepherd, has lost eleven sheep in a month — driven off, not eaten — and her dog Biscuit went after them. She asked you to find out what is taking them. Her pasture lies north-west of Fenwick, and she gave you the last of her winter mutton.",
+        "tracks": "The pasture's tracks are worg: a pack of five or six, led by a big one with a scarred forepaw. The trail runs south-east, up to a stony tor.",
+        "cleared": "The pack is dealt with and Biscuit is safe. Tell Wynn at the Drowned Rat.",
+        "done": "Wynn has her dog back, and her flock is safe again."
+      }
+    },
     "rats": {
       "name": "The Rats of Millbrook",
       "summary": "Rats have overrun Millbrook's shrine.",
@@ -50,6 +67,642 @@
   },
 
   "dialogs": {
+    "shepherd": {
+      "entry": [
+        {
+          "when": {
+            "quest": "worgs",
+            "stage": "none"
+          },
+          "node": "meet"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "quest": "worgs",
+                "stage": "cleared"
+              },
+              {
+                "flag": "worgs:slain"
+              }
+            ]
+          },
+          "node": "paid-slain"
+        },
+        {
+          "when": {
+            "quest": "worgs",
+            "stage": "cleared"
+          },
+          "node": "paid-driven"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "quest": "worgs",
+                "stage": "done"
+              },
+              {
+                "flag": "worgs:whelp"
+              }
+            ]
+          },
+          "node": "after-whelp"
+        },
+        {
+          "when": {
+            "quest": "worgs",
+            "stage": "done"
+          },
+          "node": "after"
+        },
+        {
+          "when": {
+            "quest": "worgs",
+            "stage": "tracks"
+          },
+          "node": "waiting-tracks"
+        },
+        {
+          "node": "waiting"
+        }
+      ],
+      "nodes": {
+        "meet": {
+          "speaker": "Wynn Hartley, shepherd",
+          "text": "A weathered woman nurses a cold cider at the corner table, a sling coiled in her lap and mud to the knee. She waves you over before you reach the bar. \"You carry steel; sit. Eleven sheep gone in a month, and not the way a wolf takes them. A wolf eats where it kills. These were driven — hurdles knocked outward, blood trails all running the same way. Then my dog Biscuit went after them, and the pasture's been quiet ever since. Quiet's worse. Last night the howling answered itself from two hills at once.\"",
+          "choices": [
+            {
+              "text": "We'll find what is taking your flock.",
+              "do": [
+                {
+                  "quest": "worgs",
+                  "stage": "asked"
+                },
+                {
+                  "reveal": "pasture"
+                }
+              ],
+              "next": "thanks"
+            },
+            {
+              "text": "What can you pay?",
+              "next": "pay"
+            },
+            {
+              "text": "Sorry. This isn't our trouble."
+            }
+          ]
+        },
+        "pay": {
+          "speaker": "Wynn Hartley, shepherd",
+          "text": "\"A hundred and fifty gold: every coin I'd laid by for winter. I'd sooner have the dog back than keep a copper of it, mind.\"",
+          "choices": [
+            {
+              "text": "We'll take the job.",
+              "do": [
+                {
+                  "quest": "worgs",
+                  "stage": "asked"
+                },
+                {
+                  "reveal": "pasture"
+                }
+              ],
+              "next": "thanks"
+            },
+            {
+              "text": "Not today."
+            }
+          ]
+        },
+        "thanks": {
+          "speaker": "Wynn Hartley, shepherd",
+          "do": [
+            {
+              "give": "misc:mutton"
+            }
+          ],
+          "text": "\"Bless you. The pasture's north-west of town, along the river path — the last place I saw him. And take this: the last of the winter mutton.\" She presses a cloth-wrapped side of meat into your hands. \"If it's a pack, a full belly makes a poor fighter and a decent listener. My husband always said so. Ask Old Mira about the howling, too; she knew these hills before the keep fell.\""
+        },
+        "waiting": {
+          "speaker": "Wynn Hartley, shepherd",
+          "text": "Wynn looks up hopefully, and just as quickly away. \"Nothing yet? The pasture first, then the hills. Mind the dusk — they hunt at dusk.\""
+        },
+        "waiting-tracks": {
+          "speaker": "Wynn Hartley, shepherd",
+          "text": "\"Worgs. I'd hoped for wolves; wolves I understand.\" She grips the sling in her lap. \"A stony tor, south-east. Bring Biscuit home, or tell me where to lay a stone for him. I'd rather know.\""
+        },
+        "paid-slain": {
+          "speaker": "Wynn Hartley, shepherd",
+          "text": "The dead worgs… all of them? And the big one with the torn ear?\" She sets down her cup very carefully. \"Biscuit's alive, you say. Then I owe you more than I can count — but I'll count it anyway.\" She pushes a pouch across the table: a hundred and fifty gold, every coin of her winter savings, and a spare sling she insists you take for luck.",
+          "do": [
+            {
+              "coins": 15000
+            },
+            {
+              "quest": "worgs",
+              "stage": "done"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Take care of that dog."
+            }
+          ]
+        },
+        "paid-driven": {
+          "speaker": "Wynn Hartley, shepherd",
+          "text": "\"Gone? Just… gone?\" Wynn listens to the whole tale with her jaw tight, and at the end laughs once, short and disbelieving. \"A hungry pack bargained out of the hills with my mutton. Well. Biscuit's alive, and that's what I asked.\" She counts out a hundred gold. \"The rest I'm keeping for a better fence. They'll be back some winter, I'd wager, but not this one.\"",
+          "do": [
+            {
+              "coins": 10000
+            },
+            {
+              "quest": "worgs",
+              "stage": "done"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Take care of that dog."
+            }
+          ]
+        },
+        "after": {
+          "speaker": "Wynn Hartley, shepherd",
+          "text": "Biscuit lies under the table with his chin on your boot, one ear cocked, and will not be moved. \"He's decided you're his now,\" Wynn says. \"Don't tell him otherwise.\""
+        },
+        "after-whelp": {
+          "speaker": "Wynn Hartley, shepherd",
+          "text": "The worg whelp has outgrown two baskets and eaten a third. It follows Biscuit everywhere, and Biscuit puts up with it with the air of a dog who knows his duty. \"Eats like three dogs,\" Wynn says, \"but nothing's touched my flock since. I think it thinks it's a sheepdog.\""
+        }
+      }
+    },
+    "mira-howls": {
+      "entry": [
+        {
+          "when": {
+            "flag": "worgs:lore"
+          },
+          "node": "again"
+        },
+        {
+          "node": "lore"
+        }
+      ],
+      "nodes": {
+        "lore": {
+          "speaker": "Old Mira",
+          "text": "The old woman listens with her head on one side. \"Howling that answers itself? That's no wolf, child. That's worgs, and a worg is a wolf that learned to think. They count. They hold grudges. And they will bargain — if you come as a guest and not a thief. Bring meat, and bring no hurry. But stand straight first. A worg respects the one who isn't afraid of it.\" She taps the doorpost. \"The big one will have a notch in his ear. My mother lost a ram to his grandsire.\"",
+          "do": [
+            {
+              "set": "worgs:lore"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Thank you, Mira."
+            }
+          ]
+        },
+        "again": {
+          "speaker": "Old Mira",
+          "text": "\"Meat, no hurry, and don't look away,\" she says. \"That's all I know, and more than the young ones ever listen to.\""
+        }
+      }
+    },
+    "pasture": {
+      "showParty": true,
+      "entry": [
+        {
+          "when": {
+            "quest": "worgs",
+            "stage": "tracks"
+          },
+          "node": "trail"
+        },
+        {
+          "node": "fence"
+        }
+      ],
+      "nodes": {
+        "fence": {
+          "text": "Hartley's pasture: a stone-walled sweep of hillside, empty but for the wind. Hurdles lie flat — knocked outward, as Wynn said — and tufts of wool trail off over the ridge. Something large has been here more than once, and it knows the way.",
+          "choices": [
+            {
+              "text": "Read the tracks.",
+              "check": {
+                "ability": "wis",
+                "skill": "Survival",
+                "dc": 12,
+                "pass": "read",
+                "fail": "misread"
+              }
+            },
+            {
+              "text": "Wait for dusk by the gate, with a lantern, and see what comes.",
+              "do": [
+                {
+                  "time": 300
+                },
+                {
+                  "fight": "worg-hunt",
+                  "onWin": [
+                    {
+                      "quest": "worgs",
+                      "stage": "tracks"
+                    },
+                    {
+                      "reveal": "worg-den"
+                    },
+                    {
+                      "say": "The pack breaks and runs. Their trail leads away south-east, toward a stony tor."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Leave it for now."
+            }
+          ]
+        },
+        "read": {
+          "text": "You crouch at the broken hurdle. Paw prints as wide as a hand: not wolf. Worg. A pack of five or six, and one set bigger than the rest, the left forepaw's pad split by an old scar. The trail does not wander; it climbs, straight south-east toward a stony tor, as if they were walking home.",
+          "do": [
+            {
+              "quest": "worgs",
+              "stage": "tracks"
+            },
+            {
+              "reveal": "worg-den"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Follow it, when ready."
+            }
+          ]
+        },
+        "misread": {
+          "text": "The ground is a trampled mess: sheep, boots, paws over paws. You are still squinting at it when the grass behind you stops moving in the wind. Low shapes rise from the heather on every side.",
+          "choices": [
+            {
+              "text": "Brace yourselves!",
+              "do": [
+                {
+                  "fight": "worg-hunt",
+                  "onWin": [
+                    {
+                      "quest": "worgs",
+                      "stage": "tracks"
+                    },
+                    {
+                      "reveal": "worg-den"
+                    },
+                    {
+                      "say": "The pack breaks and runs. Their trail leads away south-east, toward a stony tor."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "trail": {
+          "text": "Nothing more to learn here. The trail runs south-east, over the ridge, toward a stony tor."
+        }
+      }
+    },
+    "worg-den": {
+      "showParty": true,
+      "entry": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "worgs:driven"
+              },
+              {
+                "not": {
+                  "flag": "worgs:biscuit"
+                }
+              }
+            ]
+          },
+          "node": "biscuit-driven"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "worgs:slain"
+              },
+              {
+                "not": {
+                  "flag": "worgs:biscuit"
+                }
+              }
+            ]
+          },
+          "node": "biscuit-slain"
+        },
+        {
+          "when": {
+            "flag": "worgs:sentries-down"
+          },
+          "node": "lair"
+        },
+        {
+          "node": "approach"
+        }
+      ],
+      "nodes": {
+        "approach": {
+          "text": "A stony tor, bare of trees, ringed with gnawed bones. At its foot a cave mouth breathes the smell of wet dog. Two shapes lie on the ledge above, ears turning toward you. A third, much bigger, with a notch torn out of one ear, stands up slowly and looks down.",
+          "choices": [
+            {
+              "text": "Lay the mutton on the ground and ask for a hearing.",
+              "when": {
+                "all": [
+                  {
+                    "item": "misc:mutton"
+                  },
+                  {
+                    "flag": "worgs:lore"
+                  }
+                ]
+              },
+              "check": {
+                "ability": "cha",
+                "skill": "Persuasion",
+                "dc": 9,
+                "pass": "parley-ok",
+                "fail": "parley-fail"
+              }
+            },
+            {
+              "text": "Lay the mutton on the ground and ask for a hearing.",
+              "when": {
+                "all": [
+                  {
+                    "item": "misc:mutton"
+                  },
+                  {
+                    "not": {
+                      "flag": "worgs:lore"
+                    }
+                  }
+                ]
+              },
+              "check": {
+                "ability": "cha",
+                "skill": "Persuasion",
+                "dc": 12,
+                "pass": "parley-ok",
+                "fail": "parley-fail"
+              }
+            },
+            {
+              "text": "Stand your ground and tell them to be gone.",
+              "check": {
+                "ability": "cha",
+                "skill": "Intimidation",
+                "dc": 16,
+                "pass": "driven-off",
+                "fail": "parley-fail"
+              }
+            },
+            {
+              "text": "Creep up the scree to the cave.",
+              "check": {
+                "ability": "dex",
+                "skill": "Stealth",
+                "dc": 13,
+                "pass": "sneak",
+                "fail": "parley-fail"
+              }
+            },
+            {
+              "text": "Attack the sentries.",
+              "do": [
+                {
+                  "fight": "worg-sentries",
+                  "onWin": [
+                    {
+                      "set": "worgs:sentries-down"
+                    },
+                    {
+                      "say": "The sentries lie still. From the cave comes a slow clicking of claws."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Back away."
+            }
+          ]
+        },
+        "parley-fail": {
+          "text": "The big worg bares its teeth and the whole ledge erupts in snarling. Whatever you meant to say is lost; they are coming down the scree.",
+          "choices": [
+            {
+              "text": "Fight!",
+              "do": [
+                {
+                  "fight": "worg-sentries",
+                  "onWin": [
+                    {
+                      "set": "worgs:sentries-down"
+                    },
+                    {
+                      "say": "The sentries lie still. From the cave comes a slow clicking of claws."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "parley-ok": {
+          "text": "The notch-eared worg pads down, sniffs the mutton, and eats it in three swallows. Then it sits and watches you with yellow eyes that are altogether too clever. A flick of the ears, a nudge of the muzzle toward the cave. It does not speak; it does not need to. The hills have been lean, and the sheep were hunger, not malice. It turns, and the pack falls in behind it, and they go east over the ridge without looking back.",
+          "do": [
+            {
+              "take": "misc:mutton",
+              "quiet": true
+            },
+            {
+              "set": "worgs:driven"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Go into the cave."
+            }
+          ]
+        },
+        "driven-off": {
+          "text": "You plant your feet and shout. The big worg's lips peel back; for a long moment nobody moves. Then, slowly, it lowers its head, backs away, and the pack melts over the ridge, snarling. From the cave comes a single thin bark.",
+          "do": [
+            {
+              "set": "worgs:driven"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Go into the cave."
+            }
+          ]
+        },
+        "sneak": {
+          "text": "You slip up the scree in the shadow of the ledge, and the cave takes you in. Past a heap of gnawed bones the big worg lies curled on a nest of torn wool, its flanks rising slowly. It has not heard you.",
+          "choices": [
+            {
+              "text": "Strike while it sleeps.",
+              "do": [
+                {
+                  "fight": "worg-alpha",
+                  "onWin": [
+                    {
+                      "set": "worgs:sentries-down"
+                    },
+                    {
+                      "set": "worgs:slain"
+                    },
+                    {
+                      "say": "The great worg shudders and lies still. The cave is quiet."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Creep back out."
+            }
+          ]
+        },
+        "lair": {
+          "text": "The sentries lie dead on the ledge. From the cave mouth the big worg steps out alone, hackles raised, the notch in its ear very clear in the light. Behind it, in the dark, a whimper.",
+          "choices": [
+            {
+              "text": "Offer the mutton and a truce.",
+              "when": {
+                "item": "misc:mutton"
+              },
+              "check": {
+                "ability": "cha",
+                "skill": "Persuasion",
+                "dc": 14,
+                "pass": "parley-ok",
+                "fail": "alpha"
+              }
+            },
+            {
+              "text": "Fight the alpha.",
+              "do": [
+                {
+                  "fight": "worg-alpha",
+                  "onWin": [
+                    {
+                      "set": "worgs:slain"
+                    },
+                    {
+                      "say": "The great worg shudders and lies still. The den is quiet."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Back away."
+            }
+          ]
+        },
+        "alpha": {
+          "text": "The worg does not understand truces, or does not care. It comes in low and fast.",
+          "choices": [
+            {
+              "text": "Fight!",
+              "do": [
+                {
+                  "fight": "worg-alpha",
+                  "onWin": [
+                    {
+                      "set": "worgs:slain"
+                    },
+                    {
+                      "say": "The great worg shudders and lies still. The den is quiet."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "biscuit-driven": {
+          "text": "Behind a heap of gnawed bones, a lean sheepdog lies tied with a length of rawhide, one ear torn, the rest of him wagging wildly. Biscuit! He cannot stand yet, but he licks your hand until it is wet. Of the pack there is no sign: they have gone, and taken their whelps with them.",
+          "choices": [
+            {
+              "text": "Cut him loose and carry him home.",
+              "do": [
+                {
+                  "set": "worgs:biscuit"
+                },
+                {
+                  "quest": "worgs",
+                  "stage": "cleared"
+                },
+                {
+                  "say": "Biscuit rides home across your shoulders and does not complain once."
+                }
+              ]
+            }
+          ]
+        },
+        "biscuit-slain": {
+          "text": "Behind a heap of gnawed bones, a lean sheepdog lies tied with rawhide, one ear torn, the rest of him wagging wildly. Biscuit! Beside him, three fat, wobbling worg whelps tumble over one another, and one of them is chewing his tail. They are orphans now. Nobody will find them a mother here.",
+          "choices": [
+            {
+              "text": "Cut Biscuit loose and carry him home.",
+              "do": [
+                {
+                  "set": "worgs:biscuit"
+                },
+                {
+                  "quest": "worgs",
+                  "stage": "cleared"
+                },
+                {
+                  "say": "Biscuit rides home across your shoulders. Behind you the whelps begin to cry."
+                }
+              ]
+            },
+            {
+              "text": "Cut Biscuit loose, and take the smallest whelp along as well.",
+              "do": [
+                {
+                  "set": "worgs:biscuit"
+                },
+                {
+                  "set": "worgs:whelp"
+                },
+                {
+                  "quest": "worgs",
+                  "stage": "cleared"
+                },
+                {
+                  "say": "Biscuit rides home across your shoulders. The smallest whelp rides in your cloak, protesting every step."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "stepping-stones": {
       "showParty": true,
       "entry": [{ "node": "meet" }],
@@ -548,10 +1201,16 @@
     { "at": "site:bridge", "dialog": "troll", "when": { "not": { "quest": "troll", "stage": "done" } } },
     { "at": "site:worm-cave", "do": [{ "enter": "worm-cave-1" }] },
     { "at": "site:goblin-camp", "do": [{ "enter": "goblin-camp" }] },
+    { "at": "fenwick/The Drowned Rat", "label": "Talk to Wynn Hartley, the shepherd", "dialog": "shepherd" },
+    { "at": "fenwick/Old Mira's House", "label": "Ask Old Mira about the howling", "dialog": "mira-howls", "when": {"quest": "worgs", "stage": ["asked", "tracks"]} },
+    { "at": "site:pasture", "dialog": "pasture", "when": {"quest": "worgs", "stage": ["asked", "tracks"]} },
+    { "at": "site:worg-den", "dialog": "worg-den", "when": {"quest": "worgs", "stage": "tracks"} },
     { "at": "site:stepping-stones", "dialog": "stepping-stones", "when": { "not": { "flag": "stones:crossed" } } }
   ],
 
   "sites": {
+    "pasture": { "icon": "skull" },
+    "worg-den": { "icon": "wolf" },
     "brewery": { "icon": "site-brewery", "panel": { "picture": "brewery-exterior" } },
     "worm-cave": { "icon": "site-cave", "panel": { "enter": "Climb down into the cave" } },
     "goblin-camp": { "icon": "site-camp", "panel": { "enter": "Creep up to the camp" } },

@@ -429,6 +429,62 @@
                  "width":16,
                  "x":240,
                  "y":432
+                }, 
+                {
+                 "height":16,
+                 "id":13,
+                 "name":"Hartley's Pasture",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"description",
+                         "type":"string",
+                         "value":"A stone-walled hillside pasture. The hurdles lie flat, and tufts of wool trail away over the ridge."
+                        }, 
+                        {
+                         "name":"hidden",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"siteId",
+                         "type":"string",
+                         "value":"pasture"
+                        }],
+                 "rotation":0,
+                 "type":"site",
+                 "visible":true,
+                 "width":16,
+                 "x":464,
+                 "y":144
+                }, 
+                {
+                 "height":16,
+                 "id":14,
+                 "name":"Stony Tor",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"description",
+                         "type":"string",
+                         "value":"A bare, bone-strewn tor. The cave at its foot smells of wet dog."
+                        }, 
+                        {
+                         "name":"hidden",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"siteId",
+                         "type":"string",
+                         "value":"worg-den"
+                        }],
+                 "rotation":0,
+                 "type":"site",
+                 "visible":true,
+                 "width":16,
+                 "x":576,
+                 "y":272
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -437,7 +493,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":13,
+ "nextobjectid":15,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

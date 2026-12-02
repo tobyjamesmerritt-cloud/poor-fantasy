@@ -241,6 +241,7 @@
       "name": "Old spigot parts",
       "description": "Brass fittings from the old shack. Nobody knows if they work.",
       "cost": 0
-    }
+    },
+    "mutton": {"name": "Side of winter mutton", "description": "Salted and wrapped in cloth: Wynn Hartley's last. A hungry thing might listen for it."}
   }
 }
