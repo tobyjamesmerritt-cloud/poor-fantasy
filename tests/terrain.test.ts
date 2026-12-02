@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { buildTerrain, buildUnits, encounters, resolveEncounter } from '../src/content/encounters';
 import { createRng } from '../src/engine/rng';
 import { activeUnit, isBlocked, planMoveTo, reachableSquares, runEnemyTurn, startCombat, step } from '../src/rules/combat';
-import { allConnected, blocksMove, expandFeatures, generateTerrain, TERRAIN_BLOCKS, type TerrainCell } from '../src/rules/terrain';
+import { allConnected, blocksMove, expandFeatures, generateTerrain, TERRAIN_BLOCKS, TERRAIN_THEMES, type TerrainCell } from '../src/rules/terrain';
 import { makeUnit } from './helpers';
 
 const tree = (x: number, y: number): TerrainCell => ({ x, y, kind: 'tree' });
 
 describe('terrain data', () => {
   it('trees, rocks and water block; scenery and bridges do not', () => {
-    expect(TERRAIN_BLOCKS).toMatchObject({ tree: true, rock: true, water: true, deadtree: true, stump: false, bush: false, log: false, bridge: false, 'bridge-v': false });
+    expect(TERRAIN_BLOCKS).toMatchObject({ tree: true, rock: true, water: true, deadtree: true, stump: false, bush: false, log: false, bridge: false, 'bridge-v': false, wall: true, pillar: true, altar: true, rubble: false });
     const cells: TerrainCell[] = [tree(2, 3), { x: 4, y: 4, kind: 'stump' }];
     expect(blocksMove(cells, 2, 3)).toBe(true);
     expect(blocksMove(cells, 4, 4)).toBe(false);
@@ -126,6 +126,33 @@ describe('terrain generator', () => {
   });
 });
 
+describe('every generator theme', () => {
+  const starts = [{ x: 2, y: 3 }, { x: 2, y: 5 }, { x: 3, y: 4 }, { x: 13, y: 4 }];
+  const signature: Record<string, string[]> = {
+    wilderness: ['tree', 'rock'],
+    cave: ['rock', 'rubble'],
+    ruins: ['wall', 'pillar', 'rubble'],
+    crypt: ['tombstone', 'sarcophagus', 'pillar'],
+  };
+
+  it.each(TERRAIN_THEMES)('%s: deterministic, starts open and connected, edge never blocked, its own scenery turns up', (theme) => {
+    const kinds = new Set<string>();
+    expect(generateTerrain(createRng(3), theme, 16, 11, starts)).toEqual(generateTerrain(createRng(3), theme, 16, 11, starts));
+    for (let seed = 0; seed < 120; seed++) {
+      const cells = generateTerrain(createRng(seed), theme, 16, 11, starts);
+      const blocked = new Set(cells.filter((c) => TERRAIN_BLOCKS[c.kind]).map((c) => (c.y + 1000) * 4096 + (c.x + 1000)));
+      expect(allConnected(16, 11, blocked, starts), `${theme} seed ${seed}`).toBe(true);
+      for (const p of starts) expect(cells.some((c) => c.x === p.x && c.y === p.y)).toBe(false);
+      for (const c of cells) {
+        if (TERRAIN_BLOCKS[c.kind]) expect(c.x > 0 && c.y > 0 && c.x < 15 && c.y < 10).toBe(true);
+        kinds.add(c.kind);
+      }
+      expect(cells.length).toBeLessThan(16 * 11 * 0.45);
+    }
+    for (const k of signature[theme]) expect(kinds.has(k), `${theme} should make ${k}`).toBe(true);
+  });
+});
+
 describe('encounters with terrain', () => {
   it('pads the board and shifts everything to match, once', () => {
     const wild = resolveEncounter(encounters['wild-rats']);
@@ -138,7 +165,7 @@ describe('encounters with terrain', () => {
 
   it('every encounter with terrain starts everyone on open, connected ground, for every party size', () => {
     const withTerrain = Object.values(encounters).filter((e) => e.terrain);
-    expect(withTerrain.map((e) => e.id)).toEqual(expect.arrayContaining(['wild-rats', 'troll-bridge', 'troll-rats']));
+    expect(withTerrain.map((e) => e.id)).toEqual(expect.arrayContaining(['wild-rats', 'troll-bridge', 'troll-rats', 'cave-rats', 'shrine-nave', 'shrine-crypt', 'crypt-dead', 'ruins-crawlers']));
     for (const e of withTerrain) {
       for (const partySize of [1, 3, 6]) {
         const def = resolveEncounter(e, { partySize, level: 3 });

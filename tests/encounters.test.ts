@@ -38,7 +38,7 @@ describe('encounters', () => {
 
   it('rejects overlapping or off-map units, unknown monsters and wrong board sizes', () => {
     const bad = (patch: Partial<EncounterDef>) => () => buildUnits({ ...resolveEncounter(cave), ...patch });
-    expect(bad({ enemies: [{ monster: 'giant-rat', x: 1, y: 2 }] })).toThrow(/overlaps/);
+    expect(bad({ enemies: [{ monster: 'giant-rat', ...resolveEncounter(cave).partyStart[0] }] })).toThrow(/overlaps/); // (the cave board is padded, so its start squares are shifted)
     expect(bad({ enemies: [{ monster: 'giant-rat', x: 99, y: 0 }] })).toThrow(/off the map/);
     expect(bad({ enemies: [{ monster: 'dragon', x: 9, y: 0 }] })).toThrow(/unknown monster/);
     expect(bad({ width: 65 })).toThrow(/board must be/);

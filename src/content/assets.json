@@ -337,7 +337,17 @@
     "log": { "sheet": "battle", "frames": [247] },
     "water": { "sheet": "battle", "frames": [37, 38] },
     "bridge": { "sheet": "battle", "frames": [130] },
-    "bridge-v": { "sheet": "battle", "frames": [166] }
+    "bridge-v": { "sheet": "battle", "frames": [166] },
+    "wall": { "sheet": "dungeon", "frames": [40, 40, 57, 59] },
+    "pillar": { "sheet": "dungeon", "frames": [6] },
+    "statue": { "sheet": "dungeon", "frames": [19] },
+    "altar": { "sheet": "dungeon", "frames": [31] },
+    "sarcophagus": { "sheet": "dungeon", "frames": [54, 55] },
+    "tombstone": { "sheet": "dungeon", "frames": [64, 65] },
+    "bookshelf": { "sheet": "dungeon", "frames": [63, 75] },
+    "barrel": { "sheet": "dungeon", "frames": [82] },
+    "table": { "sheet": "dungeon", "frames": [72] },
+    "rubble": { "sheet": "dungeon", "frames": [42] }
   },
   "cursors": {
     "default": {
