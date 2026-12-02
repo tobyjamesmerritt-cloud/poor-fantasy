@@ -1,9 +1,9 @@
 {
-  "_note": "The run-down shack (quest: Dry Taps): a Giant Bat plus bats and rats, Low budget, at most 4 more.",
+  "_note": "The run-down shack (quest: Dry Taps): a Giant Bat plus bats and rats, Low budget, at most 4 more. Hand-authored interior: the last brewer's workshop, wooden floor, walled in with one broken doorway on the west side (where the party enters and can flee).",
   "id": "old-shack",
   "width": 12,
   "height": 9,
-  "floor": "meadow-grass",
+  "floor": "shack-planks",
   "partyLevel": 1,
   "partyStart": [
     {
@@ -49,5 +49,139 @@
       "min": 1,
       "max": 4
     }
+  },
+  "terrain": {
+    "pad": {
+      "x": 2,
+      "y": 1
+    },
+    "features": [
+      {
+        "kind": "wall",
+        "x": -2,
+        "y": -1,
+        "w": 16,
+        "h": 1
+      },
+      {
+        "kind": "wall",
+        "x": -2,
+        "y": 9,
+        "w": 16,
+        "h": 1
+      },
+      {
+        "kind": "wall",
+        "x": 13,
+        "y": 0,
+        "w": 1,
+        "h": 9
+      },
+      {
+        "kind": "wall",
+        "x": -2,
+        "y": 0,
+        "w": 1,
+        "h": 4
+      },
+      {
+        "kind": "wall",
+        "x": -2,
+        "y": 5,
+        "w": 1,
+        "h": 4
+      },
+      {
+        "kind": "barrel",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "kind": "barrel",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "kind": "barrel",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "kind": "bookshelf",
+        "x": 7,
+        "y": 0,
+        "w": 4,
+        "h": 1
+      },
+      {
+        "kind": "barrel",
+        "x": 12,
+        "y": 0
+      },
+      {
+        "kind": "barrel",
+        "x": 12,
+        "y": 1
+      },
+      {
+        "kind": "table",
+        "x": 7,
+        "y": 3,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "kind": "table",
+        "x": 3,
+        "y": 8,
+        "w": 3,
+        "h": 1
+      },
+      {
+        "kind": "barrel",
+        "x": 9,
+        "y": 8
+      },
+      {
+        "kind": "barrel",
+        "x": 10,
+        "y": 8
+      },
+      {
+        "kind": "log",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "kind": "log",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "kind": "rubble",
+        "x": 3,
+        "y": 1
+      },
+      {
+        "kind": "rubble",
+        "x": 9,
+        "y": 2
+      },
+      {
+        "kind": "rubble",
+        "x": 10,
+        "y": 6
+      },
+      {
+        "kind": "rubble",
+        "x": 4,
+        "y": 6
+      },
+      {
+        "kind": "rubble",
+        "x": 6,
+        "y": 7
+      }
+    ]
   }
 }

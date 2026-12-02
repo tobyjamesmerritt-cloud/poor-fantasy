@@ -165,7 +165,7 @@ describe('encounters with terrain', () => {
 
   it('every encounter with terrain starts everyone on open, connected ground, for every party size', () => {
     const withTerrain = Object.values(encounters).filter((e) => e.terrain);
-    expect(withTerrain.map((e) => e.id)).toEqual(expect.arrayContaining(['wild-rats', 'troll-bridge', 'troll-rats', 'cave-rats', 'shrine-nave', 'shrine-crypt', 'crypt-dead', 'ruins-crawlers']));
+    expect(withTerrain.map((e) => e.id)).toEqual(expect.arrayContaining(['wild-rats', 'troll-bridge', 'troll-rats', 'cave-rats', 'shrine-nave', 'shrine-crypt', 'crypt-dead', 'ruins-crawlers', 'old-shack']));
     for (const e of withTerrain) {
       for (const partySize of [1, 3, 6]) {
         const def = resolveEncounter(e, { partySize, level: 3 });

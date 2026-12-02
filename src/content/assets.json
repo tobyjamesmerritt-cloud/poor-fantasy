@@ -12,6 +12,11 @@
       "frameWidth": 16,
       "frameHeight": 16
     },
+    "shack": {
+      "url": "assets/tiles/shack-planks.png",
+      "frameWidth": 16,
+      "frameHeight": 16
+    },
     "battle": {
       "url": "assets/tiles/tiny-battle.png",
       "frameWidth": 16,
@@ -314,6 +319,15 @@
         48,
         48,
         42
+      ]
+    },
+    "shack-planks": {
+      "sheet": "shack",
+      "frames": [
+        0,
+        1,
+        2,
+        3
       ]
     },
     "meadow-grass": {
