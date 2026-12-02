@@ -1,7 +1,7 @@
 ---
-description: Build, test and commit to main for a DND ticket. Does not push (Toby pushes).
+description: Build, test, commit to main and push for a DND ticket.
 argument-hint: DND-nn short description
-allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git -c core.autocrlf=true status:*), Bash(git -c core.autocrlf=true diff:*), Bash(git -c core.autocrlf=true log:*), Bash(git -c core.autocrlf=true add:*), Bash(git -c core.autocrlf=true commit:*), Bash(npm run build), Bash(npm test), Bash(npm run sim)
+allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git push), Bash(git push origin main), Bash(git fetch:*), Bash(git pull:*), Bash(git -c core.autocrlf=true status:*), Bash(git -c core.autocrlf=true diff:*), Bash(git -c core.autocrlf=true log:*), Bash(git -c core.autocrlf=true add:*), Bash(git -c core.autocrlf=true commit:*), Bash(npm run build), Bash(npm test), Bash(npm run sim)
 ---
 
 Commit the current changes for: $ARGUMENTS
@@ -10,7 +10,7 @@ Current state:
 - Branch: !`git branch --show-current`
 - Status: !`git status --short`
 
-Workflow (CLAUDE.md): commit on `main` with a DND key after `npm run build && npm test` pass. Toby pushes; pushing `main` deploys to GitHub Pages. Follow the steps in order and stop at the first failure.
+Workflow (CLAUDE.md): commit on `main` with a DND key after `npm run build && npm test` pass. Push `main` after the commit; pushing deploys to GitHub Pages (about 40 s). Follow the steps in order and stop at the first failure.
 
 1. Ticket key. Take `DND-nn` from the arguments. If absent, stop and ask.
 2. Scope. List the changes (`git status --short`, `git diff --stat`). Commit only files that belong to this ticket. Leave everything else unstaged, including other departments' work in progress (`audio-src/`, `docs/audio.md`, `assets/`) unless the ticket names it. If it is unclear whether a file belongs, ask.
@@ -31,13 +31,13 @@ Workflow (CLAUDE.md): commit on `main` with a DND key after `npm run build && np
    - Any failure stops the run, including a failure that existed before this ticket. Report it. Do not commit over it.
 6. Stage explicit paths only: `git add -- <path>`. Never `git add .`, `-A` or `-u`. Show `git diff --cached --stat`.
 7. Commit on the current branch (`main`). Message: `DND-nn: <concise summary>`, in the style of `git log --oneline -5`. Do not create a branch or a pull request.
-8. Do not run `git push`. Do not change Jira unless asked.
+8. Push: `git pull --rebase` if the push is rejected, then `git push origin main`. If git cannot authenticate (for example `could not read Username`), do not look for tokens or ask for one: report "committed, push failed: no GitHub credentials in this shell" and stop. Do not change Jira unless asked.
 9. Report:
    - commit hash and message
    - files committed
    - files deliberately left uncommitted, and why
    - `npm run sim` result, if run
-   - "Ready for you to push."
+   - pushed (hash on origin/main) or the push failure reason
 
 Notes:
 - Files use CRLF. Edit by read-modify-write that keeps line endings, and use `git -c core.autocrlf=true`.
