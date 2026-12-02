@@ -28,6 +28,7 @@ import { PartyScreen } from './ui/partyScreen';
 import { ShopScreen } from './ui/shopScreen';
 import { buy, equip, itemInfo, sell, unequip, useItem } from './rules/items';
 import { loadSheetSizes, spriteCssFromSizes } from './game/spriteCss';
+import { applyLocalSprites } from './game/localSprites';
 import type { CombatState } from './rules/combat';
 import { afterCombat, afterDefeat, combatMinutes, formatCoins, freshParty, isConscious } from './rules/party';
 import { awardXp, slainTreasure, takeTreasure } from './rules/rewards';
@@ -66,6 +67,9 @@ import { flagGroups, setQuestStage, toggleFlag } from './rules/debugFlags';
 import './ui/style.css';
 
 // ?seed=123 in the URL jumps straight into the test fight with those dice — paste it into bug reports.
+// local-only art tests (git-ignored local/sprites/<id>.png), before any scene loads art
+const localSprites = applyLocalSprites();
+if (localSprites.length) console.info(`Local sprite overrides: ${localSprites.join(', ')}`);
 const params = new URLSearchParams(location.search);
 let seed = params.has('seed') ? Number(params.get('seed')) : randomSeed();
 let pinnedSeed: number | null = null; // debug console "seed N": the next fight uses these dice
