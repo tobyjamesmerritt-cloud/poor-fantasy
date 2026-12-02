@@ -266,6 +266,11 @@ export class LocationScene extends Phaser.Scene {
       case 'encamp':
         this.encamp();
         break;
+      case 'openChest': {
+        const here = spotAt(this.map, this.pose.x, this.pose.y);
+        if (here?.kind === 'chest') this.openChest(here);
+        break;
+      }
       case 'templeHeal':
       case 'templeRaise': {
         const g = this.deps.game;
@@ -390,7 +395,7 @@ export class LocationScene extends Phaser.Scene {
     const spot = spotAt(this.map, x, y);
     if (!spot) return;
     if (spot.kind === 'text') return this.say(spot.description);
-    if (spot.kind === 'chest') return this.openChest(spot);
+    if (spot.kind === 'chest') return this.looted(spot) ? this.say(`${spot.name}: empty now.`) : this.showSpotPanel(spot); // a chest opens only when you choose to (its panel), not just by walking over it
     if (spot.kind === 'stairs') {
       this.say(spot.description || `You ${spot.dir === 'down' ? 'go down' : 'climb'} the stairs.`);
       this.busy = true;
@@ -426,7 +431,7 @@ export class LocationScene extends Phaser.Scene {
     return this.deps.game.flags[`looted:${this.deps.locationId}:${spot.id}`] === true;
   }
 
-  /** Step onto a chest: it opens once, and pays out a table chosen by the party's level (rules/chests.ts). */
+  /** Open the chest the party stands on: once, paying out a table chosen by the party's level (rules/chests.ts). The panel stays up to show the haul. */
   private openChest(spot: Spot): void {
     if (this.looted(spot)) return this.say(`${spot.name}: empty now.`);
     this.deps.game.flags[`looted:${this.deps.locationId}:${spot.id}`] = true;
@@ -434,7 +439,9 @@ export class LocationScene extends Phaser.Scene {
     const level = partyLevel(this.deps.game.roster);
     const haul = rollTreasure(chestTable(level), this.deps.rng);
     takeTreasure(this.deps.game, haul);
-    this.say(`${spot.description || `You open ${spot.name}.`} Inside: ${describeHaul(haul)}.`);
+    const inside = `Inside: ${describeHaul(haul)}.`;
+    this.say(`${spot.description || `You open ${spot.name}.`} ${inside}`);
+    this.deps.hud.setPlace({ name: spot.name, kind: 'Chest', description: `The lid creaks open. ${inside}`, actions: [{ label: 'Leave', command: { type: 'leavePlace' } }] });
   }
 
   private cleared(spot: Spot): boolean {
@@ -459,6 +466,13 @@ export class LocationScene extends Phaser.Scene {
           ...this.buildingActions(spot),
           { label: 'Leave', command: { type: 'leavePlace' } },
         ],
+      });
+    } else if (spot.kind === 'chest' && !this.looted(spot)) {
+      this.deps.hud.setPlace({
+        name: spot.name,
+        kind: 'Chest',
+        description: spot.description || 'A closed chest.',
+        actions: [{ label: 'Open the chest', command: { type: 'openChest' } }, { label: 'Leave it', command: { type: 'leavePlace' } }],
       });
     } else if (spot.kind === 'fight' && !this.cleared(spot)) {
       this.deps.hud.setPlace({

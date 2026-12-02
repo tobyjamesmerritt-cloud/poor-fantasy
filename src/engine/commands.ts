@@ -64,6 +64,7 @@ export type Command =
       spells?: { cantrips: string[]; spellbook: string[]; prepared: string[] };
     } // after a fight: back to where it started (location or world map)
   | { type: 'leavePlace' } // close the location panel on the map
+  | { type: 'openChest' } // location: open the unlooted chest the party stands on (from its panel)
   | { type: 'confirm' }
   | { type: 'aimSpell'; spellId: string; slot: number } // combat: pick targets on the grid next (cantrips: slot 0)
   | { type: 'openSpells'; characterId?: string } // spells dialog (camp, party screen); characterId = just that caster

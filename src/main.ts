@@ -504,12 +504,13 @@ function onFightEnd(state: CombatState): void {
   if (state.outcome === 'victory' && origin && treasure[origin] && !gameState.flags[`looted:${origin}`]) {
     gameState.flags[`looted:${origin}`] = true;
     takeTreasure(gameState, treasure[origin]);
-    notices.push(`You search the area and find: ${describeTreasure(treasure[origin])}.`);
+    const fixed = describeTreasure(treasure[origin]); // empty when the spot only has a loot table (boss hoards)
+    if (fixed) notices.push(`You search the area and find: ${fixed}.`);
     const table = treasure[origin].table;
     if (table) {
       const haul = rollTreasure(table, exploreRng);
       takeTreasure(gameState, haul);
-      notices.push(`Hidden away as well: ${describeHaul(haul)}.`);
+      notices.push(`${fixed ? 'Hidden away as well' : 'You search the area and find'}: ${describeHaul(haul)}.`);
     }
   }
   // the fallen's purses (DND-74): each slain monster with a treasure table
