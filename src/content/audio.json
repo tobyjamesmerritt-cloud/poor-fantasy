@@ -80,7 +80,8 @@
       "bus": "ui",
       "loop": false,
       "files": [
-        "ui/ui-coins_01.mp3"
+        "ui/ui-coins_01.mp3",
+        "ui/ui-coins_02.mp3"
       ],
       "cooldownMs": 150
     },
@@ -129,7 +130,11 @@
       "bus": "sfx",
       "loop": false,
       "files": [
-        "sfx/sfx-hit-slash_01.mp3"
+        "sfx/sfx-hit-slash_01.mp3",
+        "sfx/sfx-hit-slash_02.mp3",
+        "sfx/sfx-hit-slash_03.mp3",
+        "sfx/sfx-hit-slash_04.mp3",
+        "sfx/sfx-hit-slash_05.mp3"
       ]
     },
     "sfx-hit-pierce": {
@@ -229,6 +234,195 @@
       "files": [
         "ui/ui-text_01.mp3"
       ]
+    },
+    "mon-bat-attack": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-bat-attack_01.mp3"
+      ]
+    },
+    "mon-bat-death": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-bat-death_01.mp3"
+      ]
+    },
+    "mon-canine-aggro": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-canine-aggro_01.mp3"
+      ]
+    },
+    "mon-canine-attack": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-canine-attack_01.mp3",
+        "sfx/mon-canine-attack_02.mp3",
+        "sfx/mon-canine-attack_03.mp3"
+      ]
+    },
+    "mon-canine-death": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-canine-death_01.mp3"
+      ]
+    },
+    "mon-canine-hurt": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-canine-hurt_01.mp3",
+        "sfx/mon-canine-hurt_02.mp3",
+        "sfx/mon-canine-hurt_03.mp3"
+      ]
+    },
+    "mon-goblinoid-attack": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-goblinoid-attack_01.mp3",
+        "sfx/mon-goblinoid-attack_02.mp3",
+        "sfx/mon-goblinoid-attack_03.mp3",
+        "sfx/mon-goblinoid-attack_04.mp3"
+      ]
+    },
+    "mon-goblinoid-death": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-goblinoid-death_01.mp3",
+        "sfx/mon-goblinoid-death_02.mp3",
+        "sfx/mon-goblinoid-death_03.mp3",
+        "sfx/mon-goblinoid-death_04.mp3"
+      ]
+    },
+    "mon-goblinoid-hurt": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-goblinoid-hurt_01.mp3",
+        "sfx/mon-goblinoid-hurt_02.mp3",
+        "sfx/mon-goblinoid-hurt_03.mp3",
+        "sfx/mon-goblinoid-hurt_04.mp3"
+      ]
+    },
+    "mon-humanoid-attack": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-humanoid-attack_01.mp3"
+      ]
+    },
+    "mon-humanoid-death": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-humanoid-death_01.mp3",
+        "sfx/mon-humanoid-death_02.mp3",
+        "sfx/mon-humanoid-death_03.mp3"
+      ]
+    },
+    "mon-rodent-attack": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-rodent-attack_01.mp3",
+        "sfx/mon-rodent-attack_02.mp3"
+      ]
+    },
+    "mon-rodent-death": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-rodent-death_01.mp3"
+      ]
+    },
+    "mon-rodent-hurt": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/mon-rodent-hurt_01.mp3",
+        "sfx/mon-rodent-hurt_02.mp3"
+      ]
+    },
+    "sfx-bump": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-bump_01.mp3",
+        "sfx/sfx-bump_02.mp3",
+        "sfx/sfx-bump_03.mp3",
+        "sfx/sfx-bump_04.mp3"
+      ]
+    },
+    "sfx-down": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-down_01.mp3"
+      ]
+    },
+    "sfx-hit-armor": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-hit-armor_01.mp3"
+      ]
+    },
+    "sfx-hit-arrow": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-hit-arrow_01.mp3"
+      ]
+    },
+    "sfx-hit-blunt": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-hit-blunt_01.mp3"
+      ]
+    },
+    "sfx-miss": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-miss_01.mp3",
+        "sfx/sfx-miss_02.mp3"
+      ]
+    },
+    "sfx-step-stone": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-step-stone_01.mp3"
+      ]
+    },
+    "sfx-swing": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/sfx-swing_01.mp3"
+      ]
+    },
+    "spl-fire-impact": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-fire-impact_01.mp3"
+      ]
+    },
+    "spl-force-impact": {
+      "bus": "sfx",
+      "loop": false,
+      "files": [
+        "sfx/spl-force-impact_01.mp3"
+      ]
     }
   },
   "aliases": {
@@ -246,7 +440,6 @@
     "mus-dungeon-keep": "mus-combat",
     "mus-dungeon-undercroft": "mus-combat",
     "mus-combat-tough": "mus-combat",
-    "sfx-hit-blunt": "sfx-hit-slash",
     "spl-poison": "spl-necrotic"
   }
 }

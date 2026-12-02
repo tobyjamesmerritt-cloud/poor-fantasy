@@ -38,20 +38,20 @@ ui-hover,ui,ui,pointer over choice (desktop),3,no,P3,needed,,,,,very quiet; opti
 ui-open,ui,ui,popup frame opens,2,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),"UIMvmt-soft_paper_swipe,_ge-Elevenlabs.mp3",ui/ui-open_01.mp3,parchment unroll
 ui-close,ui,ui,popup frame closes / Back,2,no,P1,needed,,,,,
 ui-page,ui,ui,list page / Continue,3,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),"UIMvmt-Soft,_subtle_UI_text-Elevenlabs.mp3",ui/ui-page_01.mp3,-31 LUFS
-ui-error,ui,ui,disabled action / can't do,1,no,P2,needed,,,,,dull wood knock
-ui-alert,ui,ui,warning (wounded / OA warning),1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),"UIAlert-Ultra-clean,_premium-Elevenlabs.mp3",ui/ui-alert_01.mp3,off-style placeholder
-ui-coins,ui,ui,buy / sell / loot coins,3,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),UIClick-Classic_“money_recei-Elevenlabs.mp3,ui/ui-coins_01.mp3,need 2 more variations
-ui-equip,ui,ui,equip / unequip gear,2,no,P2,needed,,,,,leather + buckle
-ui-potion,ui,ui,drink potion,2,no,P2,needed,,,,,cork pop + gulp
-ui-save,ui,ui,game saved,1,no,P3,needed,,,,,quill scratch
-ui-journal,ui,ui,quest journal updated,1,no,P2,needed,,,,,
-ui-dice,ui,ui,skill check roll in dialog,3,no,P2,needed,,,,,bone dice on wood
+ui-error,ui,ui,disabled action / can't do,4,no,P2,raw,ElevenLabs,ElevenLabs paid (commercial),,,dull wood knock; HELD until DND-113 (trims to silence): ui-error_r01.mp3 ui-error_r02.mp3 ui-error_r03.mp3 ui-error_r04.mp3
+ui-alert,ui,ui,warning (wounded / OA warning),4,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),"UIAlert-Ultra-clean,_premium-Elevenlabs.mp3",ui/ui-alert_01.mp3,off-style placeholder; batch-2 replacement takes (DND-111); reprocess with --force; HELD until DND-113 (trims to silence): ui-alert_r01.mp3 ui-alert_r02.mp3 ui-alert_r03.mp3 ui-alert_r04.mp3
+ui-coins,ui,ui,buy / sell / loot coins,2,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),UIClick-Classic_“money_recei-Elevenlabs.mp3;ui-coins_r01.mp3,ui/ui-coins_01.mp3;ui/ui-coins_02.mp3,need 2 more variations; batch-2 takes appended; reprocess with --force
+ui-equip,ui,ui,equip / unequip gear,4,no,P2,raw,ElevenLabs,ElevenLabs paid (commercial),,,leather + buckle; HELD until DND-113 (trims to silence): ui-equip_r01.mp3 ui-equip_r02.mp3 ui-equip_r03.mp3 ui-equip_r04.mp3
+ui-potion,ui,ui,drink potion,4,no,P2,raw,ElevenLabs,ElevenLabs paid (commercial),,,cork pop + gulp; HELD until DND-113 (trims to silence): ui-potion_r01.mp3 ui-potion_r02.mp3 ui-potion_r03.mp3 ui-potion_r04.mp3
+ui-save,ui,ui,game saved,4,no,P3,raw,ElevenLabs,ElevenLabs paid (commercial),,,quill scratch; HELD until DND-113 (trims to silence): ui-save_r01.mp3 ui-save_r02.mp3 ui-save_r03.mp3 ui-save_r04.mp3
+ui-journal,ui,ui,quest journal updated,4,no,P2,raw,ElevenLabs,ElevenLabs paid (commercial),,,HELD until DND-113 (trims to silence): ui-journal_r01.mp3 ui-journal_r02.mp3 ui-journal_r03.mp3 ui-journal_r04.mp3
+ui-dice,ui,ui,skill check roll in dialog,4,no,P2,raw,ElevenLabs,ElevenLabs paid (commercial),,,bone dice on wood; HELD until DND-113 (trims to silence): ui-dice_r01.mp3 ui-dice_r02.mp3 ui-dice_r03.mp3 ui-dice_r04.mp3
 ui-text,ui,ui,dialog text reveal,1,no,P3,processed,ElevenLabs,ElevenLabs paid (commercial),"Soft,_subtle_UI_text_#2-1795958967332.mp3",ui/ui-text_01.mp3,optional; risk of fatigue
-sfx-step-stone,sfx,foley,step on stone floor,4,no,P1,needed,,,,,
+sfx-step-stone,sfx,foley,step on stone floor,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),sfx-step-stone_r02.mp3,sfx/sfx-step-stone_01.mp3,HELD until DND-113 (trims to silence): sfx-step-stone_r01.mp3
 sfx-step-wood,sfx,foley,step on wood / interior,4,no,P2,needed,,,,,
 sfx-step-dirt,sfx,foley,step on grass / dirt / road,4,no,P1,needed,,,,,
 sfx-step-water,sfx,foley,step on bridge / shallows,3,no,P3,needed,,,,,
-sfx-bump,sfx,foley,walk into a wall,2,no,P1,needed,,,,,Gold Box thud
+sfx-bump,sfx,foley,walk into a wall,4,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),sfx-bump_r01.mp3;sfx-bump_r02.mp3;sfx-bump_r03.mp3;sfx-bump_r04.mp3,sfx/sfx-bump_01.mp3;sfx/sfx-bump_02.mp3;sfx/sfx-bump_03.mp3;sfx/sfx-bump_04.mp3,Gold Box thud
 sfx-turn,sfx,foley,turn in 3D view,2,no,P3,needed,,,,,cloth rustle; optional
 sfx-door-wood,sfx,world,enter building / wooden door,2,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),wood door open close.mp3;heavy wood door open close.mp3,sfx/sfx-door-wood_01.mp3;sfx/sfx-door-wood_02.mp3,
 sfx-door-iron,sfx,world,dungeon iron door,2,no,P2,in-game,ElevenLabs,ElevenLabs paid (commercial),bolted iron door open close.mp3;heavy door open close.mp3,sfx/sfx-door-iron_01.mp3;sfx/sfx-door-iron_02.mp3,
@@ -61,14 +61,14 @@ sfx-stairs,sfx,world,takeStairs,2,no,P2,needed,,,,,
 sfx-chest-open,sfx,world,chest looted,2,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),leather strap treasure chest.mp3,sfx/sfx-chest-open_01.mp3,
 sfx-camp-make,sfx,world,encamp,1,no,P3,needed,,,,,
 sfx-rest-done,sfx,world,long rest complete,1,no,P3,needed,,,,,
-sfx-swing,sfx,combat,melee attack starts,4,no,P1,needed,,,,,whoosh by weight later
-sfx-hit-slash,sfx,combat,hit slashing,4,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),sword strike.mp3,sfx/sfx-hit-slash_01.mp3,
+sfx-swing,sfx,combat,melee attack starts,5,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),sfx-swing_r04.mp3,sfx/sfx-swing_01.mp3,whoosh by weight later; HELD until DND-113 (trims to silence): sfx-swing_r01.mp3 sfx-swing_r02.mp3 sfx-swing_r03.mp3 sfx-swing_r05.mp3
+sfx-hit-slash,sfx,combat,hit slashing,5,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),sword strike.mp3;sfx-hit-slash_r01.mp3;sfx-hit-slash_r02.mp3;sfx-hit-slash_r03.mp3;sfx-hit-slash_r04.mp3,sfx/sfx-hit-slash_01.mp3;sfx/sfx-hit-slash_02.mp3;sfx/sfx-hit-slash_03.mp3;sfx/sfx-hit-slash_04.mp3;sfx/sfx-hit-slash_05.mp3,batch-2 takes appended; reprocess with --force
 sfx-hit-pierce,sfx,combat,hit piercing,4,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),dagger strike.mp3,sfx/sfx-hit-pierce_01.mp3,
-sfx-hit-blunt,sfx,combat,hit bludgeoning,4,no,P1,needed,,,,,
-sfx-hit-armor,sfx,combat,hit on heavy armour / shield,3,no,P2,needed,,,,,
-sfx-miss,sfx,combat,attack misses,3,no,P1,needed,,,,,
+sfx-hit-blunt,sfx,combat,hit bludgeoning,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),sfx-hit-blunt_r01.mp3,sfx/sfx-hit-blunt_01.mp3,HELD until DND-113 (trims to silence): sfx-hit-blunt_r02.mp3
+sfx-hit-armor,sfx,combat,hit on heavy armour / shield,1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),sfx-hit-armor_r01.mp3,sfx/sfx-hit-armor_01.mp3,
+sfx-miss,sfx,combat,attack misses,4,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),sfx-miss_r01.mp3;sfx-miss_r04.mp3,sfx/sfx-miss_01.mp3;sfx/sfx-miss_02.mp3,HELD until DND-113 (trims to silence): sfx-miss_r02.mp3 sfx-miss_r03.mp3
 sfx-crit,sfx,combat,critical hit (layer),2,no,P2,needed,,,,,
-sfx-down,sfx,combat,party member drops to 0 HP,1,no,P1,needed,,,,,
+sfx-down,sfx,combat,party member drops to 0 HP,1,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),sfx-down_r01.mp3,sfx/sfx-down_01.mp3,
 sfx-death-save,sfx,combat,death save roll,2,no,P3,needed,,,,,heartbeat
 sfx-flee,sfx,combat,flee / rout off edge,1,no,P3,needed,,,,,
 sfx-weapon-swap,sfx,combat,swapWeapon,2,no,P3,needed,,,,,
@@ -76,7 +76,7 @@ sfx-dodge,sfx,combat,Dodge / Disengage,1,no,P3,needed,,,,,
 sfx-turn-start,ui,combat,your character's turn,1,no,P2,needed,,,,,very short brass tap
 sfx-feature-surge,sfx,combat,Action Surge / Second Wind,1,no,P3,needed,,,,,
 spl-fire-cast,sfx,spell,fire family cast,1,no,P1,in-game,ElevenLabs,ElevenLabs paid (commercial),MAGElem-Fire_ignition_sound_-Elevenlabs.mp3,sfx/spl-fire-cast_01.mp3,
-spl-fire-impact,sfx,spell,fire family impact,2,no,P1,needed,,,,,
+spl-fire-impact,sfx,spell,fire family impact,1,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),spl-fire-impact_r01.mp3,sfx/spl-fire-impact_01.mp3,
 spl-fireball,sfx,spell,fireball override,1,no,P2,in-game,ElevenLabs,ElevenLabs paid (commercial),MAGSpel-A_blazing_fireball_r-Elevenlabs.mp3,sfx/spl-fireball_01.mp3,clips +0.3
 spl-frost,sfx,spell,ray of frost / ice knife,2,no,P2,in-game,ElevenLabs,ElevenLabs paid (commercial),MAGSpel-Massive_magical_snow-Elevenlabs.mp3,sfx/spl-frost_01.mp3,clips +1.0
 spl-lightning,sfx,spell,shocking grasp / lightning bolt / thunderwave / shatter,2,no,P2,in-game,ElevenLabs,ElevenLabs paid (commercial),MAGSpel-Chain_lightning_zapp-Elevenlabs.mp3,sfx/spl-lightning_01.mp3,
@@ -91,11 +91,23 @@ spl-teleport,sfx,spell,misty step,1,no,P3,in-game,ElevenLabs,ElevenLabs paid (co
 spl-color,sfx,spell,color spray,1,no,P3,needed,,,,,
 spl-fizzle,sfx,spell,target saves / spell fails,1,no,P3,needed,,,,,
 mon-rodent,sfx,monster,giant rat: aggro/attack/hurt/death,4,no,P1,needed,,,,,one file per action
+mon-rodent-attack,sfx,monster,giant rat attack,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-rodent-attack_r01.mp3;mon-rodent-attack_r02.mp3,sfx/mon-rodent-attack_01.mp3;sfx/mon-rodent-attack_02.mp3,"per-action cue under family mon-rodent (batch 2, flow RyopqvrvAO7Be39fubmW)"
+mon-rodent-hurt,sfx,monster,giant rat hurt,2,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-rodent-hurt_r01.mp3;mon-rodent-hurt_r02.mp3,sfx/mon-rodent-hurt_01.mp3;sfx/mon-rodent-hurt_02.mp3,"per-action cue under family mon-rodent (batch 2, flow RyopqvrvAO7Be39fubmW)"
+mon-rodent-death,sfx,monster,giant rat death,1,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-rodent-death_r01.mp3,sfx/mon-rodent-death_01.mp3,"per-action cue under family mon-rodent (batch 2, flow RyopqvrvAO7Be39fubmW)"
 mon-spider,sfx,monster,giant spiders,4,no,P2,needed,,,,,
 mon-bat,sfx,monster,giant bat,4,no,P2,needed,,,,,
 mon-canine,sfx,monster,wolf / dire wolf / worg / gnoll,4,no,P1,needed,,,,,
+mon-canine-attack,sfx,monster,wolf / dog attack,3,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-canine-attack_r01.mp3;mon-canine-attack_r02.mp3;mon-canine-attack_r03.mp3,sfx/mon-canine-attack_01.mp3;sfx/mon-canine-attack_02.mp3;sfx/mon-canine-attack_03.mp3,"per-action cue under family mon-canine (batch 2, flow RyopqvrvAO7Be39fubmW)"
+mon-canine-hurt,sfx,monster,wolf / dog hurt,3,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-canine-hurt_r01.mp3;mon-canine-hurt_r02.mp3;mon-canine-hurt_r03.mp3,sfx/mon-canine-hurt_01.mp3;sfx/mon-canine-hurt_02.mp3;sfx/mon-canine-hurt_03.mp3,"per-action cue under family mon-canine (batch 2, flow RyopqvrvAO7Be39fubmW)"
+mon-canine-death,sfx,monster,wolf / dog death,1,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-canine-death_r01.mp3,sfx/mon-canine-death_01.mp3,"per-action cue under family mon-canine (batch 2, flow RyopqvrvAO7Be39fubmW)"
 mon-humanoid,sfx,monster,bandit / captain / cultist,4,no,P1,needed,,,,,male and female sets
+mon-humanoid-attack,sfx,monster,bandit / human foe attack,3,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),mon-humanoid-attack_r01.mp3,sfx/mon-humanoid-attack_01.mp3,"per-action cue under family mon-humanoid (batch 2, flow RyopqvrvAO7Be39fubmW); HELD until DND-113 (trims to silence): mon-humanoid-attack_r02.mp3 mon-humanoid-attack_r03.mp3"
+mon-humanoid-hurt,sfx,monster,bandit / human foe hurt,1,no,P2,raw,ElevenLabs,ElevenLabs paid (commercial),,,"per-action cue under family mon-humanoid (batch 2, flow RyopqvrvAO7Be39fubmW); HELD until DND-113 (trims to silence): mon-humanoid-hurt_r01.mp3"
+mon-humanoid-death,sfx,monster,bandit / human foe death,3,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),mon-humanoid-death_r01.mp3;mon-humanoid-death_r02.mp3;mon-humanoid-death_r03.mp3,sfx/mon-humanoid-death_01.mp3;sfx/mon-humanoid-death_02.mp3;sfx/mon-humanoid-death_03.mp3,"per-action cue under family mon-humanoid (batch 2, flow RyopqvrvAO7Be39fubmW)"
 mon-goblinoid,sfx,monster,goblin / hobgoblin / bugbear,4,no,P1,needed,,,,,
+mon-goblinoid-attack,sfx,monster,goblin / hobgoblin attack,4,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-goblinoid-attack_r01.mp3;mon-goblinoid-attack_r02.mp3;mon-goblinoid-attack_r03.mp3;mon-goblinoid-attack_r04.mp3,sfx/mon-goblinoid-attack_01.mp3;sfx/mon-goblinoid-attack_02.mp3;sfx/mon-goblinoid-attack_03.mp3;sfx/mon-goblinoid-attack_04.mp3,"per-action cue under family mon-goblinoid (batch 2, flow RyopqvrvAO7Be39fubmW)"
+mon-goblinoid-hurt,sfx,monster,goblin / hobgoblin hurt,4,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-goblinoid-hurt_r01.mp3;mon-goblinoid-hurt_r02.mp3;mon-goblinoid-hurt_r03.mp3;mon-goblinoid-hurt_r04.mp3,sfx/mon-goblinoid-hurt_01.mp3;sfx/mon-goblinoid-hurt_02.mp3;sfx/mon-goblinoid-hurt_03.mp3;sfx/mon-goblinoid-hurt_04.mp3,"per-action cue under family mon-goblinoid (batch 2, flow RyopqvrvAO7Be39fubmW)"
+mon-goblinoid-death,sfx,monster,goblin / hobgoblin death,4,no,P1,processed,ElevenLabs,ElevenLabs paid (commercial),mon-goblinoid-death_r01.mp3;mon-goblinoid-death_r02.mp3;mon-goblinoid-death_r03.mp3;mon-goblinoid-death_r04.mp3,sfx/mon-goblinoid-death_01.mp3;sfx/mon-goblinoid-death_02.mp3;sfx/mon-goblinoid-death_03.mp3;sfx/mon-goblinoid-death_04.mp3,"per-action cue under family mon-goblinoid (batch 2, flow RyopqvrvAO7Be39fubmW)"
 mon-skeleton,sfx,monster,skeleton,4,no,P2,needed,,,,,bone rattle not voice
 mon-zombie,sfx,monster,zombie / ghoul / ghast,4,no,P2,needed,,,,,
 mon-troll,sfx,monster,troll,4,no,P2,needed,,,,,
@@ -113,3 +125,9 @@ vo-reeve-greet,voice,npc,Reeve dialog opens,2,no,P3,needed,,,,,
 vo-innkeeper-greet,voice,npc,innkeeper panel opens,2,no,P3,needed,,,,,
 vo-shopkeeper-greet,voice,npc,shop opens,2,no,P3,needed,,,,,
 vo-troll-greet,voice,npc,troll dialog opens,3,no,P3,needed,,,,,drunk / friendly / threatening to match portraits
+mon-canine-aggro,sfx,monster,wolf / dog aggro snarl,1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),mon-canine-aggro_r01.mp3,sfx/mon-canine-aggro_01.mp3,added 2026-12-01 from Toby batch-2 download
+mon-bat-attack,sfx,monster,giant bat attack,1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),mon-bat-attack_r01.mp3,sfx/mon-bat-attack_01.mp3,added 2026-12-01 from Toby batch-2 download
+mon-bat-death,sfx,monster,giant bat death,1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),mon-bat-death_r01.mp3,sfx/mon-bat-death_01.mp3,added 2026-12-01 from Toby batch-2 download
+sfx-swing-heavy,sfx,combat,"swing, heavy weapon (mace / club)",1,no,P2,raw,ElevenLabs,ElevenLabs paid (commercial),,,added 2026-12-01 from Toby batch-2 download; HELD until DND-113 (trims to silence): sfx-swing-heavy_r01.mp3
+sfx-hit-arrow,sfx,combat,ranged hit (arrow / bolt),1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),sfx-hit-arrow_r01.mp3,sfx/sfx-hit-arrow_01.mp3,added 2026-12-01 from Toby batch-2 download
+spl-force-impact,sfx,spell,magic missile / force impact,1,no,P2,processed,ElevenLabs,ElevenLabs paid (commercial),spl-force-impact_r01.mp3,sfx/spl-force-impact_01.mp3,added 2026-12-01 from Toby batch-2 download

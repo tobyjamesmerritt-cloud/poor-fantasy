@@ -68,7 +68,8 @@ Priority when voices run out (max ~12 simultaneous): voice > stinger > combat hi
 - Pronunciations: `brand-kit/elevenlabs/pronunciation.pls`.
 
 ## 9. Pipeline
-1. **Raw drop** (git-ignored staging): `assets/sound-effects/`, `assets/sound-music/`, `assets/sounds-voice/`. Any name.
+1. **Raw drop** (git-ignored staging): `assets/sound-effects/`, `assets/sound-music/`, `assets/sounds-voice/`. **Raw naming (Toby, 2026-12-01):** `<cue-id>_r<nn>.mp3` (raw take nn, e.g. `mon-canine-hurt_r02.mp3`) — distinct from processed `<cue-id>_<nn>.mp3`. Batch 1 files keep their original names (already in `raw_file`). Exact duplicates go to `_duplicates/`; renames are logged in `_rename-log-<date>.csv`.
+   - **Requests (Toby, 2026-12-01):** audio writes a request list (`assets/audio-requests.xlsx`, git-ignored project tracking) (cue id · prompt · target raw filename) and Toby generates and saves each take under that filename; audio then curates, registers and processes.
 2. **Register:** one row per cue in `audio-src/registry.csv` (id, source, licence, prompt, status). Prompts kept in `audio-src/prompts/`.
 3. **Process** (`tools/audio-process.mjs`, DND-105): trim → mono/stereo → gain to the category target → limit → encode MP3 → verify ≤ −1 dBTP → `public/assets/audio/<bus>/<id>_<nn>.mp3`; fills the registry `files` column and sets `status` to processed. Originals stay in staging.
    - Needs ffmpeg on PATH (Windows: `winget install Gyan.FFmpeg`).
