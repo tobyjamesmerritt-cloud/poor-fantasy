@@ -8,6 +8,7 @@
 import type { Command, CommandBus } from '../engine/commands';
 import type { GameState } from '../engine/state';
 import { characterData } from '../content/characters';
+import { itemIcon } from '../content/itemIcons';
 import { canSell, itemInfo, sellPrice } from '../rules/items';
 import { formatCoins } from '../rules/party';
 import type { SpriteCss } from './hud';
@@ -147,6 +148,7 @@ export class ShopScreen {
     return el(
       'tr',
       '',
+      el('td', '', this.icon(ref)),
       el('td', '', info.name, owned ? el('span', 'muted small', ` (${owned})`) : ''),
       el('td', 'muted small', detail),
       el('td', 'num', gp(info.cost)),
@@ -158,10 +160,27 @@ export class ShopScreen {
     return el(
       'tr',
       '',
+      el('td', '', this.icon(ref)),
       el('td', '', `${this.game.inventory[ref]}× ${itemInfo(ref, characterData)?.name ?? ref}`),
       el('td', 'muted small num', canSell(ref) ? `sells for ${gp(sellPrice(ref, characterData))}` : 'quest item'),
       el('td', '', canSell(ref) ? this.button('Sell one', () => this.send({ type: 'shopSell', ref })) : ''),
     );
+  }
+
+  /** The item's 16 px icon, drawn at 2× in the row's first cell. */
+  private icon(ref: string): HTMLElement {
+    const px = 32;
+    const p = el('span', 'portrait');
+    p.style.width = p.style.height = `${px}px`;
+    const s = this.spriteCss(itemIcon(ref));
+    if (!s) return p;
+    const scale = px / s.frameWidth;
+    Object.assign(p.style, {
+      backgroundImage: `url(${s.url})`,
+      backgroundSize: `${s.sheetCols * px}px ${s.sheetRows * px}px`,
+      backgroundPosition: `-${s.col * s.frameWidth * scale}px -${s.row * s.frameWidth * scale}px`,
+    });
+    return p;
   }
 
   private button(label: string, onClick: () => void, disabledReason?: string): HTMLButtonElement {

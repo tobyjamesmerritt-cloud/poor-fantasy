@@ -15,7 +15,7 @@ import { characterData, statsOf } from '../content/characters';
 import { weaponDef } from '../rules/character';
 import { canSell, equipProblem, itemInfo } from '../rules/items';
 import { formatCoins } from '../rules/party';
-import { MISC_ICON, VALUABLE_ICON, WEAPON_ICON } from '../content/itemIcons';
+import { ARMOR_ICON, MISC_ICON, VALUABLE_ICON, WEAPON_ICON } from '../content/itemIcons';
 
 export interface PackDialogDeps {
   bus: CommandBus;
@@ -120,7 +120,7 @@ export class PackDialog {
         if (kind === 'armor') {
           const a = d.armor[id];
           const dex = a ? (a.dexMax === null ? ' + Dex' : a.dexMax ? ` + Dex (max ${a.dexMax})` : '') : '';
-          return { ref, tab: 'armour', icon: 'item-armor', name, count, detail: a ? `AC ${a.base}${dex} · ${a.category}` : '' };
+          return { ref, tab: 'armour', icon: ARMOR_ICON[id] ?? 'item-armor', name, count, detail: a ? `AC ${a.base}${dex} · ${a.category}` : '' };
         }
         if (ref === 'shield') return { ref, tab: 'armour', icon: 'item-shield', name, count, detail: '+2 AC' };
         if (kind === 'valuable') {

@@ -126,8 +126,8 @@
       "frame": 37
     },
     "item-potion": {
-      "sheet": "dungeon",
-      "frame": 115
+      "sheet": "items16",
+      "frame": 10
     },
     "item-drink": {
       "sheet": "dungeon",
@@ -142,20 +142,20 @@
       "frame": 90
     },
     "item-shield": {
-      "sheet": "dungeon",
-      "frame": 102
+      "sheet": "items16",
+      "frame": 13
     },
     "item-armor": {
-      "sheet": "dungeon",
-      "frame": 101
+      "sheet": "items16",
+      "frame": 12
     },
     "item-dagger": {
-      "sheet": "dungeon",
-      "frame": 103
+      "sheet": "items16",
+      "frame": 20
     },
     "item-sword": {
-      "sheet": "dungeon",
-      "frame": 104
+      "sheet": "items16",
+      "frame": 16
     },
     "item-scimitar": {
       "sheet": "dungeon",
@@ -170,12 +170,12 @@
       "frame": 107
     },
     "item-hammer": {
-      "sheet": "dungeon",
-      "frame": 117
+      "sheet": "items16",
+      "frame": 15
     },
     "item-axe": {
-      "sheet": "dungeon",
-      "frame": 118
+      "sheet": "items16",
+      "frame": 17
     },
     "item-greataxe": {
       "sheet": "dungeon",
@@ -186,8 +186,8 @@
       "frame": 125
     },
     "item-spear": {
-      "sheet": "dungeon",
-      "frame": 131
+      "sheet": "items16",
+      "frame": 18
     },
     "item-staff": {
       "sheet": "dungeon",
@@ -284,6 +284,18 @@
     "item-key": {
       "sheet": "items16",
       "frame": 9
+    },
+    "item-armor-light": {
+      "sheet": "items16",
+      "frame": 11
+    },
+    "item-shortsword": {
+      "sheet": "items16",
+      "frame": 14
+    },
+    "item-battleaxe": {
+      "sheet": "items16",
+      "frame": 19
     }
   },
   "floors": {

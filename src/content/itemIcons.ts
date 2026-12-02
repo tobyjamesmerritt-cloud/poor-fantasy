@@ -22,8 +22,36 @@ export const WEAPON_ICON: Record<string, string> = {
   morningstar: 'item-mace',
   flail: 'item-mace',
   handaxe: 'item-axe',
-  battleaxe: 'item-axe',
+  battleaxe: 'item-battleaxe',
+  shortsword: 'item-shortsword',
   greataxe: 'item-greataxe',
   spear: 'item-spear',
   warhammer: 'item-hammer',
 };
+
+/** Icon per armour id (shop + pack). Light armour shows leather, everything else steel (`item-armor`). */
+export const ARMOR_ICON: Record<string, string> = {
+  padded: 'item-armor-light',
+  leather: 'item-armor-light',
+  'studded-leather': 'item-armor-light',
+  hide: 'item-armor-light',
+};
+
+/** Icon per consumable id; unlisted consumables show a potion. */
+export const CONSUMABLE_ICON: Record<string, string> = {
+  'potion-of-healing': 'item-potion',
+  'potion-of-healing-greater': 'item-potion-greater',
+  ale: 'item-drink',
+};
+
+/** Icon sprite for any inventory ref (`weapon:dagger`, `armor:leather`, `shield`, `consumable:…`, `valuable:…`, `misc:…`, `scroll:…`) — shop rows and the pack. */
+export function itemIcon(ref: string): string {
+  const [kind, id = ''] = ref.split(':');
+  if (kind === 'weapon') return WEAPON_ICON[id.replace(/\+\d+$/, '')] ?? 'item-sword';
+  if (kind === 'armor') return ARMOR_ICON[id] ?? 'item-armor';
+  if (ref === 'shield') return 'item-shield';
+  if (kind === 'consumable') return CONSUMABLE_ICON[id] ?? 'item-potion';
+  if (kind === 'scroll') return 'item-scroll';
+  if (kind === 'valuable') return VALUABLE_ICON[id] ?? 'item-gem';
+  return MISC_ICON[id] ?? 'item-key';
+}
