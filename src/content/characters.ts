@@ -102,6 +102,7 @@ export interface PartyMemberDef {
   id: string;
   name: string;
   sprite: string;
+  expression?: number; // which portrait of the pair (content/portraits.ts); the combat card shows that face
   hp: number; // maximum
   ac: number;
   speed: number;
@@ -156,6 +157,7 @@ export function memberOf(sheet: CharacterSheet): PartyMemberDef {
     id: sheet.id,
     name: sheet.name,
     sprite: sheet.sprite,
+    ...(sheet.expression !== undefined ? { expression: sheet.expression } : {}),
     hp: d.hp,
     ac: d.ac,
     speed: d.speed,

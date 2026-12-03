@@ -10,6 +10,8 @@
 import type { CommandBus } from '../engine/commands';
 import type { GameState } from '../engine/state';
 import type { SpriteCss } from './hud';
+import { faceCss } from './portraits';
+import type { CharacterSheet } from '../engine/state';
 import type { PopupFrame, PopupView } from './popupFrame';
 import { characterData, statsOf } from '../content/characters';
 import { weaponDef } from '../rules/character';
@@ -260,14 +262,14 @@ export class PackDialog {
     if (i.tab === 'potions') {
       for (const { r, p, max } of this.hurt()) {
         const b = btn('', () => this.bus.dispatch({ type: 'useItem', ref: i.ref, targetId: r.id }), 'pk-chip');
-        b.append(this.portrait(r.sprite), `${r.name} `, el('span', p!.hp <= 0 ? 'pk-hp bad' : 'pk-hp', `${Math.max(0, p!.hp)}/${max}`));
+        b.append(this.portrait(r), `${r.name} `, el('span', p!.hp <= 0 ? 'pk-hp bad' : 'pk-hp', `${Math.max(0, p!.hp)}/${max}`));
         row.append(b);
       }
     } else {
       for (const r of this.roster()) {
         const why = equipProblem(r, i.ref, d);
         const b = btn('', () => this.bus.dispatch({ type: 'equipItem', characterId: r.id, ref: i.ref }), 'pk-chip');
-        b.append(this.portrait(r.sprite), r.name);
+        b.append(this.portrait(r), r.name);
         if (why) {
           b.disabled = true;
           b.title = why;
@@ -284,14 +286,15 @@ export class PackDialog {
     return wrap;
   }
 
-  private portrait(key: string): HTMLElement {
-    return this.sprite(key, 20);
+  /** A character's face (their chosen expression) as a small chip icon; the sprite for older characters. */
+  private portrait(c: CharacterSheet): HTMLElement {
+    return this.sprite(c.sprite, 20, faceCss(c));
   }
 
-  private sprite(key: string, px: number): HTMLElement {
+  private sprite(key: string, px: number, face: SpriteCss | null = null): HTMLElement {
     const p = el('span', 'portrait');
     p.style.width = p.style.height = `${px}px`;
-    const s = this.deps.spriteCss(key);
+    const s = face ?? this.deps.spriteCss(key);
     if (!s) return p;
     const scale = px / s.frameWidth;
     Object.assign(p.style, {

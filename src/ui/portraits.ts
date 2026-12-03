@@ -4,6 +4,7 @@
  * screen can ask for a face synchronously; crops are cached as small PNG data URLs.
  */
 import { assets } from '../content/assets';
+import type { SpriteCss } from './hud';
 import { EXPRESSIONS, expressionCell, expressionOf, PORTRAIT_GRID } from '../content/portraits';
 
 const sheets = new Map<string, HTMLImageElement>();
@@ -42,6 +43,13 @@ export function portraitUrl(sprite: string, expression: number): string | undefi
   const url = canvas.toDataURL('image/png');
   crops.set(key, url);
   return url;
+}
+
+/** A character's face as HUD thumbnail data (the HUD draws SpriteCss), or null when the character has no portrait sheet. */
+export function faceCss(sheet: { sprite: string; expression?: number }): SpriteCss | null {
+  const url = portraitOf(sheet);
+  const img = sheets.get(sheet.sprite);
+  return url && img ? { url, frameWidth: img.naturalWidth / PORTRAIT_GRID, col: 0, row: 0, sheetCols: 1, sheetRows: 1 } : null;
 }
 
 /** The face a character sheet shows (its chosen expression, else the top-right one). */

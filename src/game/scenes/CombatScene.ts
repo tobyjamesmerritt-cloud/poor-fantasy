@@ -43,7 +43,8 @@ import { spells } from '../../content/characters';
 import { assets, cellSize, cursorCss, spriteScale, spriteTexture } from '../../content/assets';
 import { VIEW, buildTerrain, buildUnits, encounters, type EncounterDef, type PartyMemberDef, resolveEncounter } from '../../content/encounters';
 import type { FightTweaks } from '../../rules/quests';
-import type { ActiveCard, Hud } from '../../ui/hud';
+import type { ActiveCard, Hud, SpriteCss } from '../../ui/hud';
+import { faceCss } from '../../ui/portraits';
 import type { PrefsStore } from '../../ui/prefs';
 import { commandForKey } from '../input/keyboard';
 import { preloadSheets, spriteCss, spriteScaleOf } from '../spriteCss';
@@ -327,6 +328,12 @@ export class CombatScene extends Phaser.Scene {
   }
 
   /** What a tap on a turn-order row shows (DND-83). */
+  /** HUD thumbnail for a unit: a party member's chosen face, else its sprite. */
+  private faceOf(u: Unit): SpriteCss {
+    const m = u.side === 'party' ? this.deps.members?.find((x) => x.id === u.id) : undefined;
+    return (m && faceCss(m)) || spriteCss(this.textures, u.sprite);
+  }
+
   private inspectLines(u: Unit): string[] {
     const lines = [
       `HP ${Math.max(0, u.hp)}/${u.maxHp}${u.tempHp ? ` (+${u.tempHp} temp)` : ''} · AC ${acOf(u)} · Speed ${u.speed * 5} ft`,
@@ -406,7 +413,7 @@ export class CombatScene extends Phaser.Scene {
       actionUsed: this.state.actionUsed,
       reactionUsed: !!u.reactionUsed,
       disengaged: !!this.state.disengaged,
-      sprite: spriteCss(this.textures, u.sprite),
+      sprite: this.faceOf(u),
       potions: this.state.potions,
       bonusUsed: this.state.bonusUsed,
       potionTargets: potionTargets(this.state).map((t) => ({ id: t.id, name: t.name, self: t.id === u.id })),
@@ -832,7 +839,7 @@ export class CombatScene extends Phaser.Scene {
               detail: this.inspectLines(u!),
               name: u!.name,
               side: u!.side,
-              sprite: spriteCss(this.textures, u!.sprite),
+              sprite: this.faceOf(u!),
               hpPct: Math.max(0, Math.round((u!.hp / u!.maxHp) * 100)),
               active: u === active,
               down: !isUp(u!),

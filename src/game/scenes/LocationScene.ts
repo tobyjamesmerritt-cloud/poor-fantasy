@@ -574,8 +574,9 @@ export class LocationScene extends Phaser.Scene {
     const first = game.roster.find((r) => !game.party.find((p) => p.id === r.id)?.dead) ?? game.roster[0];
     const tex = first ? spriteTexture(first.sprite) : undefined;
     if (tex) {
-      if (!this.leader) this.leader = this.add.image(cx, cy, tex.key, tex.frame).setScale(MAP_SCALE).setDepth(3.5);
-      this.leader.setTexture(tex.key, tex.frame).setPosition(cx, cy);
+      if (!this.leader) this.leader = this.add.image(cx, cy, tex.key, tex.frame).setDepth(3.5);
+      // one map square (32 px) whatever the art's own size: the new 64 px sprites would otherwise cover four squares
+      this.leader.setTexture(tex.key, tex.frame).setDisplaySize(CELL, CELL).setPosition(cx, cy);
     }
     const [fx, fy] = FACING_VECTORS[this.pose.facing];
     // a small triangle on the facing edge of the square, over the icon

@@ -96,12 +96,15 @@ export class WorldScene extends Phaser.Scene {
         this.deps.game.world = { ...this.pos };
       }
     }
-    const tex = spriteTexture('party-token')!;
+    // the party travels as its leader: the first living character's own sprite, drawn one square (32 px) big
+    const game = this.deps.game;
+    const lead = game.roster.find((r) => !game.party.find((p) => p.id === r.id)?.dead) ?? game.roster[0];
+    const tex = (lead && spriteTexture(lead.sprite)) ?? spriteTexture('party-token')!;
     // night: a dark blue wash over the land and sites (the party token stays on top, lantern-lit)
     this.night = this.add.rectangle(0, 0, this.map.width * TILE, this.map.height * TILE, NIGHT_COLOUR).setOrigin(0, 0).setDepth(4);
     this.fog = new SoftFog(this, 'fog:world', 0, 0, this.map.width, this.map.height, TILE, 4.5); // land the party hasn't seen yet
     this.fogDrawn = false;
-    this.token = this.add.image(0, 0, tex.key, tex.frame).setScale(WORLD_SCALE).setDepth(5);
+    this.token = this.add.image(0, 0, tex.key, tex.frame).setDisplaySize(TILE, TILE).setDepth(5);
     this.placeToken();
     this.drawSites();
 

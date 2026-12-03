@@ -7,7 +7,7 @@
  * Opened from "Party" above any party list, or from a character's name. Sends Commands only.
  */
 import { TEST_PORTRAIT } from './testPortrait';
-import { portraitOf } from './portraits';
+import { faceCss, portraitOf } from './portraits';
 import type { CommandBus } from '../engine/commands';
 import type { CharacterSheet, GameState } from '../engine/state';
 import { ABILITIES, ABILITY_NAMES, abilityMod, equipped, signed } from '../rules/character';
@@ -92,7 +92,7 @@ export class PartyDialog {
       return el(
         'tr',
         p?.dead ? 'muted' : '',
-        el('td', '', this.portrait(s.sprite, 32)),
+        el('td', '', this.portrait(s, 32)),
         el('td', 'pd-who', name, ` (${className(s)})`),
         el('td', 'num', String(s.level)),
         el('td', 'num', hp),
@@ -287,10 +287,11 @@ export class PartyDialog {
     };
   }
 
-  private portrait(key: string, px: number): HTMLElement {
+  /** A character's face (their chosen expression); the sprite for older characters without a portrait sheet. */
+  private portrait(c: CharacterSheet, px: number): HTMLElement {
     const p = el('div', 'portrait');
     p.style.width = p.style.height = `${px}px`;
-    const s = this.deps.spriteCss(key);
+    const s = faceCss(c) ?? this.deps.spriteCss(c.sprite);
     if (!s) return p;
     const scale = px / s.frameWidth;
     Object.assign(p.style, {
