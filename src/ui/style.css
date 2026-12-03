@@ -768,6 +768,33 @@ button.active {
 .portrait.chosen {
   outline: 2px solid var(--gold);
 }
+.face {
+  image-rendering: pixelated;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: 1px solid #444;
+  background-color: #1a1a1a;
+  flex: none;
+}
+.face.pick {
+  cursor: pointer;
+}
+.face.pick:hover {
+  border-color: var(--gold);
+}
+.face.chosen {
+  outline: 2px solid var(--gold);
+}
+.ps-expressions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.ps-expr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 0.3rem;
+}
 .ps-traits {
   margin: 0.2rem 0;
   padding-left: 1.1rem;

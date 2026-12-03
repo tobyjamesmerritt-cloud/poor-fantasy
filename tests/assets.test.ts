@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { assets, cellSize, spriteScale, validateManifest } from '../src/content/assets';
+import { assets, cellSize, hasSprite, spriteScale, validateManifest } from '../src/content/assets';
 import { encounters, party } from '../src/content/encounters';
 
 /** Width/height from a PNG's IHDR chunk. */
@@ -28,7 +28,7 @@ describe('art manifest', () => {
   });
 
   it('every party member has a known sprite, and every encounter floor exists', () => {
-    for (const u of party) expect(assets.sprites[u.sprite], u.id).toBeDefined();
+    for (const u of party) expect(hasSprite(u.sprite), u.id).toBe(true);
     for (const e of Object.values(encounters)) expect(assets.floors[e.floor], e.id).toBeDefined();
   });
 

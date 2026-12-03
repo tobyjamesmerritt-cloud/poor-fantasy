@@ -54,6 +54,8 @@ const MIGRATIONS: Record<number, (state: Record<string, unknown>) => Record<stri
   9: (s) => s,
   // v11: fog of war — explored squares per location (optional; absent = nothing seen yet)
   10: (s) => s,
+  // v12: portrait expression on the character sheet (optional; absent = the top-right face)
+  11: (s) => s,
 };
 
 const REQUIRED: (keyof GameState)[] = ['version', 'seed', 'flags', 'time', 'roster', 'party', 'bench', 'coins', 'inventory'];

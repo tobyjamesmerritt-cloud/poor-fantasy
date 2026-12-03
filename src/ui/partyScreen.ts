@@ -31,6 +31,8 @@ import {
   spellNumbers,
 } from '../rules/spells';
 import { spellPicker } from './spellPicker';
+import { DEFAULT_EXPRESSION, EXPRESSIONS, expressionOf, hasPortraits, portraitLabel } from '../content/portraits';
+import { portraitOf, portraitUrl } from './portraits';
 import {
   ABILITIES,
   ABILITY_NAMES,
@@ -186,7 +188,7 @@ export class PartyScreen {
     const now = this.game.party.find((p) => p.id === s.id) ?? null;
     return div(
       `ps-row${this.draft?.sheet.id === s.id ? ' editing' : ''}`,
-      this.portrait(s.sprite, 48),
+      this.face(s, 48),
       this.summary(s, now),
       div(
         'ps-row-buttons',
@@ -202,7 +204,7 @@ export class PartyScreen {
   private benchRow(s: CharacterSheet, state: PartyMemberState | null, full: boolean): HTMLElement {
     return div(
       `ps-row bench${this.draft?.sheet.id === s.id ? ' editing' : ''}`,
-      this.portrait(s.sprite, 48),
+      this.face(s, 48),
       this.summary(s, state),
       div(
         'ps-row-buttons',
@@ -406,6 +408,7 @@ export class PartyScreen {
         id: this.deps.newId(),
         name: '',
         sprite: PORTRAITS[(this.game.roster.length + 6) % PORTRAITS.length],
+        expression: DEFAULT_EXPRESSION,
         classId: 'fighter',
         speciesId: 'human',
         backgroundId: 'soldier',
@@ -469,16 +472,36 @@ export class PartyScreen {
     });
     nameInput.addEventListener('change', () => this.render());
 
+    // Two selectors: first WHO (a sprite + portrait-sheet pair, shown by its top-right face), then HOW they look (one of the sheet's 16 expressions).
     const portraits = div(
       'ps-portraits',
       ...PORTRAITS.map((key) => {
-        const b = this.portrait(key, 40);
+        const b = this.faceOf(key, DEFAULT_EXPRESSION, 48);
         b.classList.add('pick');
+        b.title = portraitLabel(key);
         if (key === s.sprite) b.classList.add('chosen');
-        b.addEventListener('click', update(() => (s.sprite = key)));
+        // a newly chosen portrait starts on the top-right face; choosing the one already picked keeps its expression
+        b.addEventListener('click', update(() => key !== s.sprite && ((s.sprite = key), (s.expression = DEFAULT_EXPRESSION))));
         return b;
       }),
     );
+    const expressions = hasPortraits(s.sprite)
+      ? div(
+          'ps-expressions',
+          this.portrait(s.sprite, 64), // the sprite that goes with these faces
+          div(
+            'ps-expr-grid', // laid out exactly like the 4x4 sheet
+            ...Array.from({ length: EXPRESSIONS }, (_, i) => {
+              const b = this.faceOf(s.sprite, i, 44);
+              b.classList.add('pick');
+              b.title = `Expression ${i + 1}`;
+              if (i === expressionOf(s)) b.classList.add('chosen');
+              b.addEventListener('click', update(() => (s.expression = i)));
+              return b;
+            }),
+          ),
+        )
+      : null;
 
     const classSelect = select(
       Object.entries(data.classes).map(([id, c]) => ({
@@ -559,6 +582,7 @@ export class PartyScreen {
       locked ? h('p', 'muted small', 'Class, species, background and abilities are fixed once the adventure has begun.') : null,
       field('Name', nameInput),
       field('Portrait', portraits),
+      expressions ? field('Expression', expressions) : null,
       div(
         'ps-grid',
         field('Class (Hit Die)', classSelect),
@@ -720,6 +744,20 @@ export class PartyScreen {
       d.incMode === 'spread'
         ? Object.fromEntries(bg.abilities.map((a) => [a, 1]))
         : { [d.plus2]: 2, [d.plus1]: 1 };
+  }
+
+  /** A character's face (their chosen expression) at `px`; the sprite for older characters that have no portrait sheet. */
+  private face(s: CharacterSheet, px: number): HTMLElement {
+    return portraitOf(s) ? this.faceOf(s.sprite, expressionOf(s), px) : this.portrait(s.sprite, px);
+  }
+
+  /** One face cropped from a pair's portrait sheet. */
+  private faceOf(sprite: string, expression: number, px: number): HTMLElement {
+    const p = div('face');
+    p.style.width = p.style.height = `${px}px`;
+    const url = portraitUrl(sprite, expression);
+    if (url) p.style.backgroundImage = `url(${url})`;
+    return p;
   }
 
   private portrait(key: string, px: number): HTMLElement {

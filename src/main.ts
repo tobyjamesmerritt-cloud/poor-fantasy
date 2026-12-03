@@ -28,6 +28,7 @@ import { PartyScreen } from './ui/partyScreen';
 import { ShopScreen } from './ui/shopScreen';
 import { buy, equip, itemInfo, sell, unequip, useItem } from './rules/items';
 import { loadSheetSizes, spriteCssFromSizes } from './game/spriteCss';
+import { loadPortraitSheets } from './ui/portraits';
 import { applyLocalSprites } from './game/localSprites';
 import type { CombatState } from './rules/combat';
 import { afterCombat, afterDefeat, combatMinutes, formatCoins, freshParty, isConscious } from './rules/party';
@@ -822,7 +823,7 @@ bus.subscribe((cmd) => {
       const i = gameState.roster.findIndex((r) => r.id === cmd.sheet.id);
       const b = gameState.bench.find((e) => e.sheet.id === cmd.sheet.id);
       // During play only name and portrait of an existing character may change (the screen enforces it too).
-      const edited = (old: CharacterSheet) => (newGameMode ? cmd.sheet : { ...old, name: cmd.sheet.name, sprite: cmd.sheet.sprite });
+      const edited = (old: CharacterSheet) => (newGameMode ? cmd.sheet : { ...old, name: cmd.sheet.name, sprite: cmd.sheet.sprite, expression: cmd.sheet.expression });
       if (i >= 0) {
         gameState.roster[i] = edited(gameState.roster[i]);
         const st = gameState.party.find((p) => p.id === cmd.sheet.id);
@@ -1075,8 +1076,8 @@ if (debugStart) {
   beginAdventure();
   newGameMode = false;
 }
-loadSheetSizes()
-  .catch(() => ({}))
+Promise.all([loadSheetSizes().catch(() => ({})), loadPortraitSheets()])
+  .then(([sizes]) => sizes)
   .then((sizes) => {
     sheetSizes = sizes;
     if (debugStart) return show(params.has('seed') || params.has('encounter') ? 'combat' : 'location');

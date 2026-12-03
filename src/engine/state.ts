@@ -7,7 +7,7 @@ import { assertTransition } from './modes';
 
 const START_TIME = 8 * 60; // day 1, 08:00
 
-export const SAVE_VERSION = 11; // v11 explored squares (fog of war) · v2 position · v3 locations, facing, clock · v4 persistent party, coins, rests · v5 character sheets · v6 character pool (bench) · v7 inventory, XP · v8 XP and levels on the character sheet · v9 spells (sheet choices, slots used, temp HP) · v10 party name
+export const SAVE_VERSION = 12; // v12 portrait expression on the sheet · v11 explored squares (fog of war) · v2 position · v3 locations, facing, clock · v4 persistent party, coins, rests · v5 character sheets · v6 character pool (bench) · v7 inventory, XP · v8 XP and levels on the character sheet · v9 spells (sheet choices, slots used, temp HP) · v10 party name
 
 export interface GameState {
   version: number;
@@ -38,7 +38,8 @@ export type AbilityScores = Record<Ability, number>;
 export interface CharacterSheet {
   id: string;
   name: string;
-  sprite: string; // portrait / map sprite key (content/assets.json)
+  sprite: string; // sprite + portrait-sheet pair id (content/assets.json); older saves may hold a placeholder sprite key
+  expression?: number; // which of the pair's 16 portraits (0-15, row by row); absent = 3, the top-right one
   classId: string; // content/classes.json
   speciesId: string; // content/species.json
   backgroundId: string; // content/backgrounds.json

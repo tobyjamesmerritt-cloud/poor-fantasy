@@ -67,7 +67,8 @@
   },
 
   "dialogs": {
-    "shepherd": {
+    "shepherd": {
+      "picture": "inn-interior-day",
       "entry": [
         {
           "when": {
@@ -242,6 +243,7 @@
       }
     },
     "mira-howls": {
+      "picture": "inn-interior-day",
       "entry": [
         {
           "when": {

@@ -36,6 +36,13 @@ export interface PictureDef {
   half?: string;
   full?: string;
 }
+/**
+ * A party member's portrait sheet: a 4x4 grid of 16 expressions of one character, keyed by the SAME id as
+ * the character's sprite (`images`), so the sprite and its portraits always go together.
+ */
+export interface PortraitSheetDef {
+  url: string;
+}
 export interface AssetManifest {
   /** On-screen size of one combat grid square, in canvas pixels. Every sheet's frame size must divide it. */
   cell: number;
@@ -45,6 +52,8 @@ export interface AssetManifest {
   images: Record<string, ImageDef>;
   /** Pictures by dialog `picture` id; resolved before the git-ignored `local/pictures/`. */
   pictures: Record<string, PictureDef>;
+  /** Party portrait sheets (4x4 expressions) by sprite id; every one needs the sprite of the same id. */
+  portraitSheets: Record<string, PortraitSheetDef>;
   floors: Record<string, FloorDef>;
   /** Combat terrain by kind (rules/terrain.ts): trees, rocks, water, bridges. Several frames = visual variety. */
   terrain: Record<string, FloorDef>;
@@ -66,6 +75,10 @@ export function validateManifest(m: AssetManifest): AssetManifest {
   for (const [k, s] of Object.entries(m.sprites)) checkRef(`sprite "${k}"`, s.sheet, s.frame);
   for (const [k, i] of Object.entries(m.images)) if (!i.url) errors.push(`image "${k}": url is required`);
   for (const [k, p] of Object.entries(m.pictures)) if (!p.url) errors.push(`picture "${k}": url is required`);
+  for (const [k, p] of Object.entries(m.portraitSheets)) {
+    if (!p.url) errors.push(`portrait sheet "${k}": url is required`);
+    if (!m.images[k]) errors.push(`portrait sheet "${k}": needs a sprite of the same id in "images" (sprite and portrait go together)`);
+  }
   for (const [k, f] of Object.entries(m.floors)) {
     if (f.frames.length === 0) errors.push(`floor "${k}": no frames`);
     f.frames.forEach((fr) => checkRef(`floor "${k}"`, f.sheet, fr));
@@ -81,8 +94,9 @@ export function validateManifest(m: AssetManifest): AssetManifest {
   return m;
 }
 
-const { _note: _ignored, ...data } = raw as unknown as Omit<AssetManifest, 'images' | 'pictures'> & Partial<Pick<AssetManifest, 'images' | 'pictures'>> & { _note?: string };
-export const assets: AssetManifest = validateManifest({ ...data, images: data.images ?? {}, pictures: data.pictures ?? {} });
+type Optional = 'images' | 'pictures' | 'portraitSheets';
+const { _note: _ignored, ...data } = raw as unknown as Omit<AssetManifest, Optional> & Partial<Pick<AssetManifest, Optional>> & { _note?: string };
+export const assets: AssetManifest = validateManifest({ ...data, images: data.images ?? {}, pictures: data.pictures ?? {}, portraitSheets: data.portraitSheets ?? {} });
 
 /** Phaser texture key of a single-image sprite (pose = '' or 'attack'). */
 export const imageKey = (id: string, pose = ''): string => `img:${id}${pose ? ':' + pose : ''}`;
