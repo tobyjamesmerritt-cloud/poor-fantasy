@@ -141,7 +141,7 @@ button.suggest {
 /* Every screen: the game on the left, the party panel on the right, the message log below (DND-70). */
 main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 17rem;
+  grid-template-columns: minmax(0, 1fr) 24rem;
   grid-template-rows: minmax(0, 1fr) 10rem;
   grid-template-areas: 'stage side' 'log log';
   gap: 0.5rem;
@@ -277,7 +277,7 @@ main {
 .roster-row,
 .roster-cols {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 2.2rem 3.4rem;
+  grid-template-columns: var(--face) minmax(0, 1fr) 2.4rem 3.6rem;
   gap: 0.4rem;
   align-items: center;
   font-size: 0.85rem;
@@ -308,9 +308,20 @@ main {
 .roster .hp.dead {
   color: #888;
 }
+.roster {
+  /* the side-bar faces: 2.5x the old 32 px at most, shrinking on short windows so the bar never scrolls */
+  --face: clamp(44px, calc((100vh - 380px) / 6.6), 80px);
+}
+body[data-mode='location'] .roster {
+  --face: clamp(40px, calc((100vh - 560px) / 6.6), 80px); /* the walking controls share this bar */
+}
 .roster-row .portrait {
-  width: 32px;
-  height: 32px;
+  width: var(--face);
+  height: var(--face);
+}
+.portrait.single {
+  background-size: 100% 100% !important;
+  background-position: 0 0 !important;
 }
 #turn-buttons[hidden] {
   display: none;

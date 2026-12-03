@@ -484,6 +484,20 @@ function layoutFor(key: SceneKey): void {
   if (game.scale.width !== width || game.scale.height !== height) game.scale.setGameSize(width, height);
   document.documentElement.style.setProperty('--board-ratio', String(width / height));
   document.body.dataset.mode = key;
+  if (key === 'world') fitWorldToStage();
+}
+
+/** The world map fills all the room beside the side bar and above the log, whatever the browser size: more squares show on a bigger window. */
+const WORLD_ZOOM = 1.5; // canvas pixels per screen pixel inverse: 1.5 = squares drawn 1.5x (48 px on screen for a 32 px square)
+function fitWorldToStage(): void {
+  const stage = document.getElementById('stage');
+  if (!stage || document.body.dataset.mode !== 'world') return;
+  const box = stage.getBoundingClientRect();
+  if (box.width < 50 || box.height < 50) return;
+  const width = Math.round(box.width / WORLD_ZOOM);
+  const height = Math.round(box.height / WORLD_ZOOM);
+  if (game.scale.width !== width || game.scale.height !== height) game.scale.setGameSize(width, height);
+  document.documentElement.style.setProperty('--board-ratio', String(width / height));
 }
 
 // Re-fit the canvas whenever its box changes (scene switch, window resize, text size).
@@ -491,6 +505,7 @@ new ResizeObserver(() => {
   game.scale.getParentBounds();
   game.scale.refresh();
 }).observe(document.getElementById('game')!);
+new ResizeObserver(() => fitWorldToStage()).observe(document.getElementById('stage')!);
 
 /** Fight results go back onto the persistent party. */
 

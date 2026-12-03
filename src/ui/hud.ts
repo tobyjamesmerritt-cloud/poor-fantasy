@@ -639,7 +639,7 @@ function rosterList(entries: readonly RosterEntry[], bus: CommandBus, partyName?
       return el(
         'div',
         e.state === 'dead' ? 'roster-row muted' : 'roster-row',
-        portrait(e.sprite, 32),
+        portrait(e.sprite, 80),
         el('span', 'who', nameButton(e.name, e.id, bus), e.cls ? el('small', 'muted', ` ${e.cls}`) : ''),
         el('span', 'num ac', e.ac === undefined ? '–' : String(e.ac)),
         hpCell,
@@ -650,6 +650,7 @@ function rosterList(entries: readonly RosterEntry[], bus: CommandBus, partyName?
 
 function portrait(s: SpriteCss, px: number): HTMLElement {
   const p = el('div', 'portrait');
+  if (s.sheetCols === 1 && s.sheetRows === 1) p.classList.add('single'); // one whole picture (a face): CSS may resize it
   const scale = px / s.frameWidth;
   Object.assign(p.style, {
     backgroundImage: `url(${s.url})`,
