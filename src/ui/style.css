@@ -703,7 +703,7 @@ body[data-mode='party'] #touchpad {
 }
 .ps-row {
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   gap: 0.5rem;
   align-items: center;
   padding: 0.35rem;
@@ -717,10 +717,15 @@ body[data-mode='party'] #touchpad {
 }
 .ps-row-buttons {
   display: flex;
+  flex-wrap: nowrap;
   gap: 0.2rem;
 }
 .ps-row-buttons button {
-  padding: 0.2rem 0.45rem;
+  padding: 0.15rem 0.4rem;
+  white-space: nowrap;
+}
+.ps-row {
+  padding: 0.2rem 0.35rem;
 }
 .ps-buttons {
   display: flex;
@@ -785,6 +790,44 @@ button.active {
 .face.chosen {
   outline: 2px solid var(--gold);
 }
+.ps-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.ps-top-right .ps-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+}
+.ps-top-right .ps-field {
+  flex: 0 0 auto;
+}
+#party-screen .ps-top-right select {
+  width: auto;
+  max-width: 100%;
+}
+.ps-top-right {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+#party-screen .ps-scores select {
+  width: 4.6rem;
+}
+.ps-score-cols .ps-scores {
+  width: auto;
+  flex: 0 1 auto;
+}
+.ps-score-cols .ps-scores td,
+.ps-score-cols .ps-scores th {
+  padding: 0.15rem 0.3rem;
+}
+.ps-score-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
 .ps-editor-head {
   display: flex;
   align-items: center;
@@ -793,7 +836,7 @@ button.active {
 }
 .ps-pick {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
   gap: 0.5rem;
 }
@@ -803,12 +846,30 @@ button.active {
   align-items: center;
   gap: 0.3rem;
 }
-.ps-pick-name {
-  flex-basis: 100%;
+.ps-pick-face {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 192px;
+}
+.ps-top > .ps-field {
+  flex: 0 0 auto;
 }
 .ps-arrow {
-  min-width: 2.4rem;
-  font-size: 1.2rem;
+  padding: 0.3rem 0.5rem;
+  line-height: 0;
+}
+.ps-arrow-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background: var(--gold);
+  image-rendering: pixelated;
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+}
+.ps-arrow:hover .ps-arrow-icon {
+  background: #fff;
 }
 .ps-traits {
   margin: 0.2rem 0;

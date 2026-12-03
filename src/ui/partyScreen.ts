@@ -48,9 +48,10 @@ import {
 import type { SpriteCss } from './hud';
 import { canLevelUp, checkAsi, needsAsi, xpForNext } from '../rules/levelling';
 
-function xpLine(s: CharacterSheet): string {
+/** XP for a row: "XP 0/300", or just the total at the top level. */
+function xpShort(s: CharacterSheet): string {
   const need = xpForNext(s);
-  return `XP ${s.xp ?? 0}${need ? ` / ${need} for level ${s.level + 1}` : ' (highest level for now)'}`;
+  return need ? `XP ${s.xp ?? 0}/${need}` : `XP ${s.xp ?? 0} (max)`;
 }
 
 type Method = 'roll' | 'array' | 'points';
@@ -178,9 +179,8 @@ export class PartyScreen {
     return div(
       'ps-who',
       h('div', 'name party', s.name),
-      h('div', 'small', `${characterData.species[s.speciesId].name} ${className(s)} · ${characterData.backgrounds[s.backgroundId].name}`),
-      h('div', 'small muted', `Level ${s.level} · HP ${now ? now.hp : d.hp}/${d.hp} · AC ${d.ac} · ${d.attackName} ${signed(d.attackBonus)}${status}`),
-      h('div', 'small muted', xpLine(s)),
+      h('div', 'small', `Level ${s.level} ${characterData.species[s.speciesId].name} ${className(s)} · ${characterData.backgrounds[s.backgroundId].name}`),
+      h('div', 'small muted', `HP ${now ? now.hp : d.hp}/${d.hp} · AC ${d.ac} · ${xpShort(s)}${status}`),
     );
   }
 
@@ -481,10 +481,13 @@ export class PartyScreen {
         s.expression = DEFAULT_EXPRESSION;
       });
     const stepFace = (by: number) => update(() => (s.expression = (expressionOf(s) + by + EXPRESSIONS) % EXPRESSIONS));
-    const arrow = (label: string, tip: string, onClick: () => void) => {
-      const b = button(label, onClick, undefined, 'ps-arrow');
+    // Kenney pixel arrows (CC0), tinted with the theme's gold by a CSS mask
+    const arrow = (dir: 'left' | 'right' | 'up' | 'down', tip: string, onClick: () => void) => {
+      const b = button('', onClick, undefined, 'ps-arrow');
       b.title = tip;
       b.setAttribute('aria-label', tip);
+      b.append(h('span', 'ps-arrow-icon'));
+      b.style.setProperty('--arrow', `url(${import.meta.env.BASE_URL}assets/ui/arrows/arrow-${dir}.png)`);
       return b;
     };
     const portraits = hasPortraits(s.sprite)
@@ -493,19 +496,18 @@ export class PartyScreen {
           div(
             'ps-pick-side',
             this.portrait(s.sprite, 64), // the sprite that goes with these faces
-            arrow('▲', 'Previous expression', stepFace(-1)),
+            arrow('up', 'Previous expression', stepFace(-1)),
             div('small muted', `Face ${expressionOf(s) + 1}/${EXPRESSIONS}`),
-            arrow('▼', 'Next expression', stepFace(1)),
+            arrow('down', 'Next expression', stepFace(1)),
           ),
-          arrow('◀', 'Previous character', stepPair(-1)),
-          this.faceOf(s.sprite, expressionOf(s), 192),
-          arrow('▶', 'Next character', stepPair(1)),
-          div('small muted ps-pick-name', `${portraitLabel(s.sprite)} · ${pairAt + 1}/${PORTRAITS.length}`),
+          arrow('left', 'Previous character', stepPair(-1)),
+          div('ps-pick-face', this.faceOf(s.sprite, expressionOf(s), 192), div('small muted', `${portraitLabel(s.sprite)} · ${pairAt + 1}/${PORTRAITS.length}`)),
+          arrow('right', 'Next character', stepPair(1)),
         )
       : div(
           'ps-pick',
           this.portrait(s.sprite, 64),
-          arrow('▶', 'Choose a new portrait', stepPair(1)), // an older character on a placeholder sprite: ▶ moves to the new art
+          arrow('right', 'Choose a new portrait', stepPair(1)), // an older character on a placeholder sprite: ▶ moves to the new art
         );
 
     const classSelect = select(
@@ -598,18 +600,20 @@ export class PartyScreen {
       errors.length ? h('ul', 'ps-errors', ...errors.map((e) => h('li', '', e))) : null,
       locked ? h('p', 'muted small', 'Class, species, background and abilities are fixed once the adventure has begun.') : null,
       field('Name', nameInput),
-      field('Portrait', portraits),
+      // portrait picker on the left; class, species and background (with their traits) beside it
       div(
-        'ps-grid',
-        field('Class (Hit Die)', classSelect),
-        field('Species (Speed: 5 ft = 1 square)', speciesSelect),
-        field('Background', bgSelect),
-      ),
-      div(
-        'ps-grid',
-        div('', h('div', 'small muted', `${species.name}: ${species.size}, ${species.speed} ft`), h('ul', 'ps-traits', ...species.traits.map(trait))),
+        'ps-top',
+        field('Portrait', portraits),
         div(
-          '',
+          'ps-top-right',
+          div(
+            'ps-grid',
+            field('Class (Hit Die)', classSelect),
+            field('Species', speciesSelect),
+            field('Background', bgSelect),
+          ),
+          div('small muted', `${species.name}: ${species.size}, ${species.speed} ft`),
+          h('ul', 'ps-traits', ...species.traits.map(trait)),
           h('div', 'small muted', `${bg.name}: ${bg.skills.join(', ')}`),
           h('ul', 'ps-traits', trait(bg.feat)),
           incControls,
@@ -738,7 +742,13 @@ export class PartyScreen {
             'small',
             `Your six values: ${d.pool.join(', ')}. Each ability takes one; picking a value another ability has swaps the two.`,
           ),
-      h('table', 'ps-scores', h('tr', '', h('th', '', ''), h('th', '', 'Base'), h('th', 'num', 'Bg'), h('th', 'num', 'Score'), h('th', 'num', 'Mod')), ...rows),
+      // Str Dex Con beside Int Wis Cha: two short tables use the width instead of one long one
+      div(
+        'ps-score-cols',
+        ...[rows.slice(0, 3), rows.slice(3)].map((half) =>
+          h('table', 'ps-scores', h('tr', '', h('th', '', ''), h('th', '', 'Base'), h('th', 'num', 'Bg'), h('th', 'num', 'Score'), h('th', 'num', 'Mod')), ...half),
+        ),
+      ),
       h('div', 'small muted', '★ = the class’s primary ability. Scores are suggested for the class; change any of them.'),
     );
   }
