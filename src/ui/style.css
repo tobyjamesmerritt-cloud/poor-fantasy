@@ -577,6 +577,19 @@ dialog li {
   }
 }
 
+/* Combat (wide screens): the board takes the full height; the message log moves under the side column instead of running across the bottom */
+@media (min-width: 901px) {
+  body[data-mode='combat'] main {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-rows: minmax(0, 1fr) clamp(7rem, 20vh, 11rem);
+    grid-template-areas: 'stage side' 'stage log';
+  }
+  body[data-mode='combat'][data-panel='left'] main {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-areas: 'side stage' 'log stage';
+  }
+}
+
 @media (max-width: 900px) {
   main {
     grid-template-columns: 1fr;

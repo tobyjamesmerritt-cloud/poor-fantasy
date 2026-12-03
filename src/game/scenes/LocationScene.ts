@@ -73,6 +73,7 @@ export const LOCATION_VIEW = { width: 1024, height: 512 }; // two 512-px panes
 const PANE = 512;
 const MAP_SCALE = 2; // 16-px tiles at 32 px: a 16×16 map fills its pane
 const CELL = 16 * MAP_SCALE;
+const TOKEN_PX = 64; // the party sprite on the overhead map, at its own native size (same as the world map)
 const MAX_DEPTH = 4;
 const F = PANE / 3; // focal length (~112° view). Was PANE / 4 (~127°): near walls looked stretched; PANE / 2 hides doors beside you
 const Z_NEAR = 0.25;
@@ -575,8 +576,8 @@ export class LocationScene extends Phaser.Scene {
     const tex = first ? spriteTexture(first.sprite) : undefined;
     if (tex) {
       if (!this.leader) this.leader = this.add.image(cx, cy, tex.key, tex.frame).setDepth(3.5);
-      // one map square (32 px) whatever the art's own size: the new 64 px sprites would otherwise cover four squares
-      this.leader.setTexture(tex.key, tex.frame).setDisplaySize(CELL, CELL).setPosition(cx, cy);
+      // drawn TOKEN_PX big whatever the art's own size (the new sprites are 64 px)
+      this.leader.setTexture(tex.key, tex.frame).setDisplaySize(TOKEN_PX, TOKEN_PX).setOrigin(0.5, 0.75).setPosition(cx, cy + CELL / 4); // feet on the square, head above
     }
     const [fx, fy] = FACING_VECTORS[this.pose.facing];
     // a small triangle on the facing edge of the square, over the icon

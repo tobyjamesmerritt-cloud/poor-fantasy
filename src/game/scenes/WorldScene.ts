@@ -30,6 +30,7 @@ import { preloadSheets, SoftFog } from '../spriteCss';
 const MAP_KEY = 'world';
 const WORLD_SCALE = 2; // 16-px tiles drawn at 32 px: ~18×13 squares visible
 const TILE = 16 * WORLD_SCALE;
+const TOKEN_PX = 64; // the party sprite on the map, at its own native size: 2 squares tall (48 was 1.5; 32 is one square)
 const KIND_LABEL: Record<MapLocation['kind'], string> = { town: 'Town', cave: 'Cave', ruins: 'Ruins' };
 
 export interface WorldSceneDeps {
@@ -104,7 +105,7 @@ export class WorldScene extends Phaser.Scene {
     this.night = this.add.rectangle(0, 0, this.map.width * TILE, this.map.height * TILE, NIGHT_COLOUR).setOrigin(0, 0).setDepth(4);
     this.fog = new SoftFog(this, 'fog:world', 0, 0, this.map.width, this.map.height, TILE, 4.5); // land the party hasn't seen yet
     this.fogDrawn = false;
-    this.token = this.add.image(0, 0, tex.key, tex.frame).setDisplaySize(TILE, TILE).setDepth(5);
+    this.token = this.add.image(0, 0, tex.key, tex.frame).setDisplaySize(TOKEN_PX, TOKEN_PX).setOrigin(0.5, 0.75).setDepth(5); // feet stay on the square, the head rises above it
     this.placeToken();
     this.drawSites();
 
