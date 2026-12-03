@@ -472,36 +472,41 @@ export class PartyScreen {
     });
     nameInput.addEventListener('change', () => this.render());
 
-    // Two selectors: first WHO (a sprite + portrait-sheet pair, shown by its top-right face), then HOW they look (one of the sheet's 16 expressions).
-    const portraits = div(
-      'ps-portraits',
-      ...PORTRAITS.map((key) => {
-        const b = this.faceOf(key, DEFAULT_EXPRESSION, 48);
-        b.classList.add('pick');
-        b.title = portraitLabel(key);
-        if (key === s.sprite) b.classList.add('chosen');
-        // a newly chosen portrait starts on the top-right face; choosing the one already picked keeps its expression
-        b.addEventListener('click', update(() => key !== s.sprite && ((s.sprite = key), (s.expression = DEFAULT_EXPRESSION))));
-        return b;
-      }),
-    );
-    const expressions = hasPortraits(s.sprite)
+    // Two steps: ◀ ▶ page through WHO (a sprite + portrait-sheet pair; a new pick starts on the top-right face),
+    // ▲ ▼ page through HOW they look (the pair's 16 expressions). One big face instead of a wall of thumbnails.
+    const pairAt = PORTRAITS.indexOf(s.sprite);
+    const stepPair = (by: number) =>
+      update(() => {
+        s.sprite = PORTRAITS[(Math.max(pairAt, 0) + by + PORTRAITS.length) % PORTRAITS.length];
+        s.expression = DEFAULT_EXPRESSION;
+      });
+    const stepFace = (by: number) => update(() => (s.expression = (expressionOf(s) + by + EXPRESSIONS) % EXPRESSIONS));
+    const arrow = (label: string, tip: string, onClick: () => void) => {
+      const b = button(label, onClick, undefined, 'ps-arrow');
+      b.title = tip;
+      b.setAttribute('aria-label', tip);
+      return b;
+    };
+    const portraits = hasPortraits(s.sprite)
       ? div(
-          'ps-expressions',
-          this.portrait(s.sprite, 64), // the sprite that goes with these faces
+          'ps-pick',
           div(
-            'ps-expr-grid', // laid out exactly like the 4x4 sheet
-            ...Array.from({ length: EXPRESSIONS }, (_, i) => {
-              const b = this.faceOf(s.sprite, i, 44);
-              b.classList.add('pick');
-              b.title = `Expression ${i + 1}`;
-              if (i === expressionOf(s)) b.classList.add('chosen');
-              b.addEventListener('click', update(() => (s.expression = i)));
-              return b;
-            }),
+            'ps-pick-side',
+            this.portrait(s.sprite, 64), // the sprite that goes with these faces
+            arrow('▲', 'Previous expression', stepFace(-1)),
+            div('small muted', `Face ${expressionOf(s) + 1}/${EXPRESSIONS}`),
+            arrow('▼', 'Next expression', stepFace(1)),
           ),
+          arrow('◀', 'Previous character', stepPair(-1)),
+          this.faceOf(s.sprite, expressionOf(s), 192),
+          arrow('▶', 'Next character', stepPair(1)),
+          div('small muted ps-pick-name', `${portraitLabel(s.sprite)} · ${pairAt + 1}/${PORTRAITS.length}`),
         )
-      : null;
+      : div(
+          'ps-pick',
+          this.portrait(s.sprite, 64),
+          arrow('▶', 'Choose a new portrait', stepPair(1)), // an older character on a placeholder sprite: ▶ moves to the new art
+        );
 
     const classSelect = select(
       Object.entries(data.classes).map(([id, c]) => ({
@@ -578,11 +583,22 @@ export class PartyScreen {
 
     return div(
       'ps-editor',
-      h('h2', '', d.isNew ? 'New character' : `Edit ${s.name || 'character'}`),
+      div(
+        'ps-editor-head',
+        h('h2', '', d.isNew ? 'New character' : `Edit ${s.name || 'character'}`),
+        div(
+          'ps-buttons',
+          button(d.isNew ? 'Add to party' : 'Save', () => this.send({ type: 'saveCharacter', sheet: structuredClone(s) }), errors[0], 'primary'),
+          button('Cancel', () => {
+            this.draft = null;
+            this.render();
+          }),
+        ),
+      ),
+      errors.length ? h('ul', 'ps-errors', ...errors.map((e) => h('li', '', e))) : null,
       locked ? h('p', 'muted small', 'Class, species, background and abilities are fixed once the adventure has begun.') : null,
       field('Name', nameInput),
       field('Portrait', portraits),
-      expressions ? field('Expression', expressions) : null,
       div(
         'ps-grid',
         field('Class (Hit Die)', classSelect),
@@ -613,15 +629,6 @@ export class PartyScreen {
           )
         : null,
       this.editorSpells(d, locked),
-      errors.length ? h('ul', 'ps-errors', ...errors.map((e) => h('li', '', e))) : null,
-      div(
-        'ps-buttons',
-        button(d.isNew ? 'Add to party' : 'Save', () => this.send({ type: 'saveCharacter', sheet: structuredClone(s) }), errors[0], 'primary'),
-        button('Cancel', () => {
-          this.draft = null;
-          this.render();
-        }),
-      ),
     );
   }
 

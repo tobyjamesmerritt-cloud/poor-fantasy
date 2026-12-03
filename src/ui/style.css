@@ -785,15 +785,30 @@ button.active {
 .face.chosen {
   outline: 2px solid var(--gold);
 }
-.ps-expressions {
+.ps-editor-head {
   display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
 }
-.ps-expr-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 44px);
+.ps-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.ps-pick-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 0.3rem;
+}
+.ps-pick-name {
+  flex-basis: 100%;
+}
+.ps-arrow {
+  min-width: 2.4rem;
+  font-size: 1.2rem;
 }
 .ps-traits {
   margin: 0.2rem 0;
